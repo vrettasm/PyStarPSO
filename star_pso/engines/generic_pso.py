@@ -585,8 +585,8 @@ class GenericPSO:
         # Store the function values as ndarray.
         self._stats["f_values"].append(fx_array)
 
-        # Store the optimal sampled position.
-        self._stats["x_opt"].append(x_opt)
+        # Store a copy of the optimal sample position.
+        self._stats["x_opt"].append(deepcopy(x_opt))
 
         # Store the f_max of this iteration.
         self._stats["f_opt"].append(f_max)
