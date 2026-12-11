@@ -145,23 +145,6 @@ class BinaryPSO(GenericPSO):
         self.swarm.set_positions(binary_positions)
     # _end_def_
 
-    def reset_all(self) -> None:
-        """
-        Resets the particle positions, velocities
-        and clear all the statistics dictionary.
-
-        :return: None.
-        """
-        # Reset particle velocities.
-        self.generate_random_velocities()
-
-        # Generate random binary positions.
-        self.generate_random_positions()
-
-        # Clear all the internal bookkeeping.
-        self.clear_all()
-    # _end_def_
-
     def calculate_spread(self) -> float:
         """
         Calculates a spread measure for the particle positions
