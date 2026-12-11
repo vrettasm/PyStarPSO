@@ -25,8 +25,7 @@ from numpy.typing import (NDArray, ArrayLike)
 # Custom code imports.
 from star_pso.utils import VOptions
 from star_pso.engines.generic_pso import GenericPSO
-from star_pso.utils.auxiliary import (reflect_boundary_in_place,
-                                      nb_median_euclidean_distance)
+from star_pso.utils.auxiliary import reflect_boundary_in_place
 
 # Public interface.
 __all__ = ["QuantumPSO"]
@@ -183,40 +182,6 @@ class QuantumPSO(GenericPSO):
 
         # Then assign them as new positions.
         self.swarm.set_positions(self._velocities)
-    # _end_def_
-
-    def reset_all(self) -> None:
-        """
-        Resets the particle positions, velocities
-        and clear all the statistics dictionary.
-
-        :return: None.
-        """
-        # Generate random the positions.
-        self.generate_random_positions()
-
-        # Clear all the internal bookkeeping.
-        self.clear_all()
-    # _end_def_
-
-    def calculate_spread(self) -> float:
-        """
-        Calculates a spread measure for the particle positions
-        using the normalized median Euclidean distance.
-
-        A value close to '0' indicates the swarm is converging
-        to a single value. On the contrary a value close to '1'
-        indicates the swarm is still  spread around the search
-        space.
-
-        :return: an estimated measure (float) for the spread of
-                 the particles.
-        """
-        # Extract the positions in a 2D numpy array.
-        positions = self.swarm.positions_as_array()
-
-        # Normalized median Euclidean distance.
-        return nb_median_euclidean_distance(positions, normal=True)
     # _end_def_
 
 # _end_class_
