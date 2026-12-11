@@ -48,20 +48,20 @@ class JatParticle:
         self._container: list = container
 
         # Make sure it's the correct type.
-        if not isinstance(value, float):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise TypeError(f"{self.__class__.__name__}: Value must be a float")
         # _end_if_
 
         # Assign the initial value.
-        self._value: float = value
+        self._value: float = float(value)
 
         # Make sure it's the correct type.
-        if not isinstance(best_value, float):
+        if isinstance(best_value, bool) or not isinstance(best_value, (int, float)):
             raise TypeError(f"{self.__class__.__name__}: Best value must be a float")
         # _end_if_
 
         # Assign the initial best value.
-        self._best_value: float = best_value
+        self._best_value: float = float(best_value)
     # _end_def_
 
     @property
