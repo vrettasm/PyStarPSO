@@ -643,10 +643,11 @@ class GenericPSO:
 
     def reset_all(self) -> None:
         """
-        Resets the particle positions, velocities
-        and the  statistics dictionary. Since the
-        various implementations vary  this method
-        should be implemented separately.
+        Resets the particle positions, velocities,
+        and clears the statistics dictionary.
+
+        Since the various implementations may vary
+        this method could be overwritten.
 
         :return: None.
         """
