@@ -89,8 +89,8 @@ class BareBonesPSO(GenericPSO):
         np_clip(s_array, BareBonesPSO.NUMPY_EPS, None, out=s_array)
 
         # Compute the Gaussian shift in-place.
-        self._velocities += self.rng.normal(loc=0.0, scale=s_array,
-                                            size=self._velocities.shape)
+        self._velocities += GenericPSO.rng.normal(loc=0.0, scale=s_array,
+                                                  size=self._velocities.shape)
 
         # Ensure the values stay within limits (already in-place).
         reflect_boundary_in_place(self._velocities,
