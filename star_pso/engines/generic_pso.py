@@ -47,6 +47,7 @@ from star_pso.utils import VOptions
 from star_pso.population.swarm import Swarm, SwarmParticle
 from star_pso.utils.auxiliary import (RunConfig, SpecialMode,
                                       linear_rank_probabilities,
+                                      nb_median_euclidean_distance,
                                       nb_clip_item, nb_cdist, time_it)
 
 # Public interface.
@@ -805,13 +806,22 @@ class GenericPSO:
 
     def calculate_spread(self) -> float:
         """
-        Calculates a measure of how spread are the particle
-        positions, according to the specific type of PSO.
+        Calculates a spread measure for the particle positions
+        using the normalized median Euclidean distance.
 
-        :return: None.
+        A value close to '0' indicates the swarm is converging
+        to a single value. On the contrary a value close to '1'
+        indicates the swarm is still  spread around the search
+        space.
+
+        :return: an estimated measure (float) for the spread of
+                 the particles.
         """
-        raise NotImplementedError(f"{self.__class__.__name__}: "
-                                  f"You should implement this method!")
+        # Extract the positions in a 2D numpy array.
+        positions = self.swarm.positions_as_array()
+
+        # Normalized median Euclidean distance.
+        return nb_median_euclidean_distance(positions, normal=True)
     # _end_def_
 
     def adapt_velocity_parameters(self, options: dict) -> bool:
