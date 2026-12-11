@@ -34,9 +34,9 @@ def fast_logistic(x: NDArray) -> NDArray:
     Local auxiliary function that is used to compute
     the logistic values of input array 'x'.
 
-    :param x: a numpy array with the input values.
+    :param x: a NumPy array with the input values.
 
-    :return: the numpy array with the logistic values.
+    :return: the NumPy array with the logistic values.
     """
     return 1.0 / (1.0 + np.exp(-x))
 # _end_def_
