@@ -972,7 +972,7 @@ def _reflect_columns(x: NDArray, lo: NDArray, hi: NDArray) -> None:
                 continue
 
             # Compute the bouncing period.
-            period = 2.0 * width
+            period = 2 * width
             r = (x[i, j] - lo[j]) % period
 
             if r <= width:
