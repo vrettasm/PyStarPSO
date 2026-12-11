@@ -88,7 +88,8 @@ class Particle:
 
         :return: None.
         """
-        self._position: NDArray = asarray(new_vector)
+        # Safe copy the new vector to the position.
+        copy_to(self._position, new_vector)
     # _end_def_
 
     @property
