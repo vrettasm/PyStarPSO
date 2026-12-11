@@ -20,6 +20,7 @@ from typing import Union
 from copy import deepcopy
 from operator import attrgetter
 from collections.abc import Iterator
+from operator import attrgetter, itemgetter
 
 from numpy import array
 from numpy.typing import ArrayLike, NDArray
