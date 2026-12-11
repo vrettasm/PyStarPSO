@@ -105,10 +105,10 @@ class IntegerPSO(GenericPSO):
 
         :return: None.
         """
-        # Cast bounds to int to ensure compatibility
-        # with rng.integers function.
-        lo: int = int(self.lower_bound)
-        hi: int = int(self.upper_bound)
+        # Cast bounds to int to ensure
+        # compatibility with integers.
+        lo = self.lower_bound.astype(int)
+        hi = self.upper_bound.astype(int)
 
         # Generate positions: Int(x_min, x_max) with
         # equal (uniform) probability for all values.
