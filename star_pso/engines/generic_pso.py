@@ -295,7 +295,7 @@ class GenericPSO:
         :return: None.
         """
         # Re-initialize the class variable.
-        cls.rng = default_rng(seed=new_seed)
+        GenericPSO.rng = default_rng(seed=new_seed)
 
         # Log the new seed event.
         logger.debug("%s random generator has a new seed.", cls.__name__)
