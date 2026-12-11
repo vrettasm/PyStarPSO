@@ -651,8 +651,17 @@ class GenericPSO:
 
         :return: None.
         """
-        raise NotImplementedError(f"{self.__class__.__name__}: "
-                                  f"You should implement this method!")
+        # First generate random velocities.
+        self.generate_random_velocities()
+
+        # Second generate random positions.
+        self.generate_random_positions()
+
+        # Reset the iterations counter.
+        self._iteration = 0
+
+        # Clear all data.
+        self.clear_all()
     # _end_def_
 
     def generate_random_velocities(self) -> None:
