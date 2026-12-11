@@ -117,7 +117,21 @@ class Swarm:
 
         :return: the index (int) of the best.
         """
-        return self._population.index(self.best_particle())
+        # Construct a list with the index of
+        # each particle along with its value.
+        valid: list = [
+            (i, p.value)
+            for i, p in enumerate(self._population) if not isnan(p.value)
+        ]
+
+        # Sanity check.
+        if not valid:
+            raise RuntimeError(f"{self.__class__.__name__}: "
+                               f"All particles have NaN values.")
+        # _end_if_
+
+        # Return the index of the maximum value.
+        return max(valid, key=itemgetter(1))[0]
     # _end_def_
 
     @property
