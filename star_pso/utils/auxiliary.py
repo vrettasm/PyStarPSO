@@ -1005,8 +1005,8 @@ def reflect_boundary_in_place(x: NDArray,
     x = np.asarray(x, dtype=float)
 
     # Sanity check.
-    if x.ndim != 2:
-        raise ValueError("x must be a 2D array")
+    if not isinstance(x, np.ndarray) or x.ndim != 2:
+        raise ValueError("x must be a 2D NumPy array.")
     # _end_if_
 
     # Call fast numba function.
