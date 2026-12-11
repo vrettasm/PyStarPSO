@@ -335,23 +335,6 @@ class CategoricalPSO(GenericPSO):
         # _end_for_
     # _end_def_
 
-    def reset_all(self) -> None:
-        """
-        Resets the particle positions, velocities
-        and clear all the statistics dictionary.
-
-        :return: None.
-        """
-        # Reset particle velocities.
-        self.generate_random_velocities()
-
-        # Reset particle positions.
-        self.generate_random_positions()
-
-        # Clear all the internal bookkeeping.
-        self.clear_all()
-    # _end_def_
-
     def calculate_spread(self) -> float:
         """
         Calculates a spread measure for the particle positions
