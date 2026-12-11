@@ -1,3 +1,4 @@
+""" Logging information. """
 import logging
 
 # Create a logger object for the module.
