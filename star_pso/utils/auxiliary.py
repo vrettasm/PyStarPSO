@@ -1001,9 +1001,6 @@ def reflect_boundary_in_place(x: NDArray,
 
     :return: None. The input array 'x' is modified directly.
     """
-    # Ensure input is numpy array.
-    x = np.asarray(x, dtype=float)
-
     # Sanity check.
     if not isinstance(x, np.ndarray) or x.ndim != 2:
         raise ValueError("x must be a 2D NumPy array.")
