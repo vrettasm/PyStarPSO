@@ -20,6 +20,7 @@ from copy import deepcopy
 from collections.abc import Iterator
 
 from numpy import copyto as copy_to
+from numpy import array, array_equal
 from numpy.typing import NDArray, ArrayLike
 from numpy import array, asarray, array_equal
 
