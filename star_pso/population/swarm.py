@@ -58,6 +58,17 @@ class Swarm:
 
         :return: None.
         """
+        # Sanity check.
+        if not population:
+            raise ValueError(f"{self.__class__.__name__}: "
+                             f"Population cannot be empty.")
+        # _end_if_
+
+        # Sanity check.
+        if len(population) < 2:
+            raise ValueError(f"{self.__class__.__name__}: "
+                             f"Population must have at least 2 particles.")
+        # _end_if_
 
         # Assign the population list (or a deepcopy of it).
         self._population = deepcopy(population) if copy else population
