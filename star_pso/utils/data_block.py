@@ -514,8 +514,17 @@ class DataBlock:
         # Simple copy the block type value (enum).
         setattr(new_object, "_btype", self._btype)
 
+        # Bind _copy_best to the NEW object.
+        copy_fn = (new_object._copy_to_scalar
+                   if np.isscalar(new_object._position)
+                   else new_object._copy_to_array)
+
         # Simple copy of the copy-best method (callable).
-        setattr(new_object, "_copy_best", self._copy_best)
+        setattr(new_object, "_copy_best", copy_fn)
+
+        # Copy the bound update and init callables
+        setattr(new_object, "_upd_method", self._upd_method)
+        setattr(new_object, "_init_method", self._init_method)
 
         # Return an identical data-block.
         return new_object
