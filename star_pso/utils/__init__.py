@@ -1,3 +1,5 @@
+""" Module containing various utility declarations. """
+
 from typing import Union
 from collections import namedtuple
 from numpy.typing import ArrayLike
