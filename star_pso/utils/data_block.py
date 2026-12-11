@@ -139,18 +139,24 @@ class DataBlock:
         self._valid_set = valid_set
 
         # Update methods.
-        _upd_methods: dict[int, Callable] = {BlockType.FLOAT: DataBlock.upd_float,
-                                             BlockType.BINARY: DataBlock.upd_binary,
-                                             BlockType.INTEGER: DataBlock.upd_integer,
-                                             BlockType.CATEGORICAL: DataBlock.upd_categorical}
+        _upd_methods: dict[BlockType, Callable] = {
+            BlockType.FLOAT: DataBlock.upd_float,
+            BlockType.BINARY: DataBlock.upd_binary,
+            BlockType.INTEGER: DataBlock.upd_integer,
+            BlockType.CATEGORICAL: DataBlock.upd_categorical
+        }
+
         # Early bind of update method.
         self._upd_method = _upd_methods[btype]
 
         # Initialization methods.
-        _init_methods: dict[int, Callable] = {BlockType.FLOAT: DataBlock.init_float,
-                                              BlockType.BINARY: DataBlock.init_binary,
-                                              BlockType.INTEGER: DataBlock.init_integer,
-                                              BlockType.CATEGORICAL: DataBlock.init_categorical}
+        _init_methods: dict[BlockType, Callable] = {
+            BlockType.FLOAT: DataBlock.init_float,
+            BlockType.BINARY: DataBlock.init_binary,
+            BlockType.INTEGER: DataBlock.init_integer,
+            BlockType.CATEGORICAL: DataBlock.init_categorical
+        }
+
         # Early bind of initialization method.
         self._init_method = _init_methods[btype]
     # _end_def_
