@@ -902,30 +902,34 @@ def nb_cdist(x_pos: NDArray, scaled: bool = False) -> NDArray:
 
     :return: a square [n_rows, n_rows] numpy array of distances.
     """
-
     # Get the number of rows/cols.
     n_rows, n_cols = x_pos.shape
 
-    # Check if we want the input data to be scaled.
+    # Work on a local reference so caller's x_pos is never mutated.
     if scaled:
-        # Get the absolute values first.
-        x_abs = np.abs(x_pos)
+        scale_factors = np.empty(n_cols, dtype=np.float64)
+        for j in range(n_cols):
+            max_val = 0.0
+            for i in range(n_rows):
+                val = abs(x_pos[i, j])
+                max_val = max(max_val, val)
+            # Guard against division by zero if an entire column is 0.
+            scale_factors[j] = max_val if max_val > 0.0 else 1.0
 
-        # Scale with the max(abs(x_pos)).
-        x_pos /= np.array([np.max(x_abs[:, i]) for i in range(n_cols)])
-    # _end_if_
+        data = x_pos / scale_factors
+    else:
+        data = x_pos
 
     # Create a square matrix with zeros.
-    dist_x: NDArray = np.zeros((n_rows, n_rows), dtype=float)
+    dist_x: NDArray = np.zeros((n_rows, n_rows), dtype=np.float64)
 
     # Iterate through all vectors.
     for i in range(n_rows):
         # Compute the Euclidean norm of the 'i-th' element with the rest of them.
-        dist_x[i, i + 1:] = np.sqrt(np.sum((x_pos[i] - x_pos[i + 1:, :]) ** 2, axis=1))
+        dist_x[i, i + 1:] = np.sqrt(np.sum((data[i] - data[i + 1:, :]) ** 2, axis=1))
 
         # Since the array is symmetric store the result in the 'i-th' column too.
         dist_x[:, i] = dist_x[i, :]
-    # _end_for_
 
     return dist_x
 # _end_def_
