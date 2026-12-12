@@ -199,7 +199,7 @@ class DataBlock:
     # _end_def_
 
     @property
-    def valid_set(self) -> list | tuple:
+    def valid_set(self) -> list | tuple | None:
         """
         Accessor (getter) method for the valid set.
 
