@@ -115,11 +115,6 @@ class GenericPSO:
 
     """
 
-    rng: Generator = default_rng()
-    """
-    Random Number Generator for the whole class.
-    """
-
     # Auxiliary constant.
     NUMPY_EPS: float = np.finfo(float).eps
     """
