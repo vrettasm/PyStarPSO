@@ -206,6 +206,9 @@ class GenericPSO:
         # Dictionary with statistics.
         self._stats: dict = defaultdict(list)
 
+        # Initialize instance-level Random Number Generator.
+        self._rng: Generator = default_rng()
+
         # Placeholder.
         self._items = None
 
