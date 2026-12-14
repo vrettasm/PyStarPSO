@@ -2,9 +2,11 @@ import unittest
 import numpy as np
 
 from star_pso.population.swarm import Swarm
+from star_pso.utils.run_config import RunConfig
 from star_pso.population.particle import Particle
+from star_pso.utils.auxiliary import cost_function
 from star_pso.engines.integer_pso import IntegerPSO
-from star_pso.utils.auxiliary import cost_function, RunConfig
+
 
 
 @cost_function(minimize=True)
