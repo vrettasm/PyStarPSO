@@ -269,12 +269,15 @@ class Swarm:
         # Go through all particles.
         for p in self._population:
 
+            # Extract the function value.
+            _value: float = p.value
+
             # If the current best value is
             # higher than make the updates.
-            if p.value > p.best_value:
+            if _value > p.best_value:
 
                 # Simple copy of the function value.
-                p.best_value = p.value
+                p.best_value = _value
 
                 # Copy of the current position.
                 # NOTE: 'best_position' handles
