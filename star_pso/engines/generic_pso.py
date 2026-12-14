@@ -390,11 +390,11 @@ class GenericPSO:
 
         :param value: (int).
         """
-        # Check for correct type and allow only the
-        # positive values.
-        if not isinstance(value, int) or value < 0:
-            raise RuntimeError(f"{self.__class__.__name__}: "
-                               f"Iteration value should be positive int: {value}.")
+        # Check for correct type and allow only the non-negative values.
+        if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+            raise ValueError(f"{self.__class__.__name__}: "
+                             f"Iteration value should be non-negative int: {value}.")
+
         # Update the iteration value.
         self._iteration = value
     # _end_def_
