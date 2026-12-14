@@ -15,8 +15,8 @@ Metadata:
 
 import time
 from enum import Enum
+from typing import Callable
 from numbers import Integral, Real
-from typing import Callable, Optional
 from math import (fabs, fsum, isclose, isfinite)
 from functools import (wraps, partial, lru_cache)
 
