@@ -62,13 +62,13 @@ class TestIntegerPSO(unittest.TestCase):
         """
         Test the run() method.
         """
-        # Fix the seed (for reproducibility).
-        IntegerPSO.set_seed(2026)
-
         # Create the IntegerPSO object that will perform the optimization.
         test_pso = IntegerPSO(initial_swarm = TestIntegerPSO.swarm_t0,
                               obj_func = fun_sum_abs,
                               copy = True, x_min = -100, x_max = +100)
+
+        # Fix the seed (for reproducibility).
+        test_pso.set_seed(2026)
 
         # Run the PSO.
         test_pso.run(config=RunConfig(max_it=100,
