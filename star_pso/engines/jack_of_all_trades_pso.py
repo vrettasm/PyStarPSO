@@ -115,7 +115,7 @@ class JackOfAllTradesPSO(GenericPSO):
         :return: None.
         """
         # Cache the random function locally.
-        get_uniform = GenericPSO.rng.uniform
+        get_uniform = self.rng.uniform
 
         # Local copy of swarm population.
         population: list = self.swarm.population
@@ -132,17 +132,23 @@ class JackOfAllTradesPSO(GenericPSO):
                                                      size=n_vars[j])
     # _end_def_
 
-    def generate_random_positions(self) -> None:
+    def generate_random_positions(self, reset: bool = False) -> None:
         """
         Generate random positions for the population
         of particles, by calling the btype dependent
         reset methods of each data block.
 
+        :param reset: if True, also clears historical
+                      best positions and function values.
+
         :return: None.
         """
         # Go through the whole swarm population.
         for particle in self.swarm.population:
-            particle.reset_position()
+            if reset:
+                particle.reset()
+            else:
+                particle.reset_position()
     # _end_def_
 
     def sample_categorical_values(self, positions: list[list]) -> None:
@@ -155,7 +161,7 @@ class JackOfAllTradesPSO(GenericPSO):
         :return: None.
         """
         # Cache the random function locally.
-        choose_randomly = GenericPSO.rng.choice
+        choose_randomly = self.rng.choice
 
         # Extract the categorical blocks locations.
         categorical_blocks = self._items["categorical_blocks"]
@@ -186,7 +192,7 @@ class JackOfAllTradesPSO(GenericPSO):
         # Shuffle in place. This is used to avoid introducing
         # biasing by using always the same order of blocks to
         # select first their categorical sample value.
-        GenericPSO.rng.shuffle(random_index)
+        self.rng.shuffle(random_index)
 
         # Check all particles in the swarm.
         for i, particle in enumerate(self.swarm.population):
@@ -232,11 +238,11 @@ class JackOfAllTradesPSO(GenericPSO):
         arr_shape: tuple = (self.n_rows, self.n_cols)
 
         # Pre-sample the cognitive coefficients.
-        cogntv: NDArray = GenericPSO.rng.uniform(0, params.c1,
-                                                 size=arr_shape)
+        cogntv: NDArray = self.rng.uniform(0, params.c1,
+                                           size=arr_shape)
         # Pre-sample the social coefficients.
-        social: NDArray = GenericPSO.rng.uniform(0, params.c2,
-                                                 size=arr_shape)
+        social: NDArray = self.rng.uniform(0, params.c2,
+                                           size=arr_shape)
         # Make the mode lower.
         _mode: str = params.mode.lower()
 
