@@ -337,7 +337,7 @@ class DataBlock:
     # _end_def_
 
     @staticmethod
-    def init_categorical(**kwargs) -> int:
+    def init_categorical(**kwargs) -> NDArray:
         """
         It is used to initialize randomly the positions
         of a discrete 'categorical' data blocks.
