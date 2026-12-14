@@ -18,6 +18,7 @@ Metadata:
     License: GPL-3
 """
 from copy import deepcopy
+from typing import Any, Callable
 from collections import defaultdict
 
 import numpy as np
