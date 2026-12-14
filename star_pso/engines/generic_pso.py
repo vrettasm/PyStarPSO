@@ -792,6 +792,9 @@ class GenericPSO:
 
         :return: None.
         """
+        # Extract the shape of the velocities array.
+        v_shape: tuple = self._velocities.shape
+
         # Get the local best positions (for the social attractor).
         l_best: NDArray = self.get_local_best_positions(params.mode)
 
