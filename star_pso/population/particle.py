@@ -171,6 +171,7 @@ class Particle:
 
         :return: None.
         """
+        # Copy to the position.
         copy_to(self._position, new_position)
         copy_to(self._best_position, new_position)
         self._value = -inf
