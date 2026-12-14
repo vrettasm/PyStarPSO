@@ -304,7 +304,7 @@ class GenericPSO:
         self._rng = default_rng(seed=new_seed)
 
         # Log the new seed event.
-        logger.debug("%s random generator has a new seed.", cls.__name__)
+        logger.debug("%s random generator has a new seed.", self.__class__.__name__)
     # _end_def_
 
     @staticmethod
