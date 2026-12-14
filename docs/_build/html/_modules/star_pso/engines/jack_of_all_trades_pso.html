@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>star_pso.engines.jack_of_all_trades_pso &mdash; StarPSO 0.2.1 documentation</title>
+  <title>star_pso.engines.jack_of_all_trades_pso &mdash; StarPSO 0.2.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=37f418d5"></script>
+      <script src="../../../_static/documentation_options.js?v=000c92bf"></script>
       <script src="../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -191,7 +191,7 @@
 <span class="sd">        :return: None.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># Cache the random function locally.</span>
-        <span class="n">get_uniform</span> <span class="o">=</span> <span class="n">JackOfAllTradesPSO</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span>
+        <span class="n">get_uniform</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span>
 
         <span class="c1"># Local copy of swarm population.</span>
         <span class="n">population</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">population</span>
@@ -211,17 +211,23 @@
 
 <div class="viewcode-block" id="JackOfAllTradesPSO.generate_random_positions">
 <a class="viewcode-back" href="../../../star_pso.engines.html#star_pso.engines.jack_of_all_trades_pso.JackOfAllTradesPSO.generate_random_positions">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">generate_random_positions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_random_positions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reset</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Generate random positions for the population</span>
 <span class="sd">        of particles, by calling the btype dependent</span>
 <span class="sd">        reset methods of each data block.</span>
 
+<span class="sd">        :param reset: if True, also clears historical</span>
+<span class="sd">                      best positions and function values.</span>
+
 <span class="sd">        :return: None.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># Go through the whole swarm population.</span>
         <span class="k">for</span> <span class="n">particle</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">population</span><span class="p">:</span>
-            <span class="n">particle</span><span class="o">.</span><span class="n">reset_position</span><span class="p">()</span></div>
+            <span class="k">if</span> <span class="n">reset</span><span class="p">:</span>
+                <span class="n">particle</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">particle</span><span class="o">.</span><span class="n">reset_position</span><span class="p">()</span></div>
 
     <span class="c1"># _end_def_</span>
 
@@ -237,7 +243,7 @@
 <span class="sd">        :return: None.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># Cache the random function locally.</span>
-        <span class="n">choose_randomly</span> <span class="o">=</span> <span class="n">JackOfAllTradesPSO</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span>
+        <span class="n">choose_randomly</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span>
 
         <span class="c1"># Extract the categorical blocks locations.</span>
         <span class="n">categorical_blocks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">[</span><span class="s2">&quot;categorical_blocks&quot;</span><span class="p">]</span>
@@ -271,7 +277,7 @@
         <span class="c1"># Shuffle in place. This is used to avoid introducing</span>
         <span class="c1"># biasing by using always the same order of blocks to</span>
         <span class="c1"># select first their categorical sample value.</span>
-        <span class="n">JackOfAllTradesPSO</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">random_index</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">random_index</span><span class="p">)</span>
 
         <span class="c1"># Check all particles in the swarm.</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">particle</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">population</span><span class="p">):</span>
@@ -320,11 +326,11 @@
         <span class="n">arr_shape</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_rows</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_cols</span><span class="p">)</span>
 
         <span class="c1"># Pre-sample the cognitive coefficients.</span>
-        <span class="n">cogntv</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">JackOfAllTradesPSO</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">params</span><span class="o">.</span><span class="n">c1</span><span class="p">,</span>
-                                                         <span class="n">size</span><span class="o">=</span><span class="n">arr_shape</span><span class="p">)</span>
+        <span class="n">cogntv</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">params</span><span class="o">.</span><span class="n">c1</span><span class="p">,</span>
+                                           <span class="n">size</span><span class="o">=</span><span class="n">arr_shape</span><span class="p">)</span>
         <span class="c1"># Pre-sample the social coefficients.</span>
-        <span class="n">social</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">JackOfAllTradesPSO</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">params</span><span class="o">.</span><span class="n">c2</span><span class="p">,</span>
-                                                         <span class="n">size</span><span class="o">=</span><span class="n">arr_shape</span><span class="p">)</span>
+        <span class="n">social</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">params</span><span class="o">.</span><span class="n">c2</span><span class="p">,</span>
+                                           <span class="n">size</span><span class="o">=</span><span class="n">arr_shape</span><span class="p">)</span>
         <span class="c1"># Make the mode lower.</span>
         <span class="n">_mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">params</span><span class="o">.</span><span class="n">mode</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
 
@@ -395,26 +401,6 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># Update all particle positions.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">set_positions</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_velocities</span><span class="p">)</span></div>
-
-    <span class="c1"># _end_def_</span>
-
-<div class="viewcode-block" id="JackOfAllTradesPSO.reset_all">
-<a class="viewcode-back" href="../../../star_pso.engines.html#star_pso.engines.jack_of_all_trades_pso.JackOfAllTradesPSO.reset_all">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">reset_all</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Resets the particle positions, velocities</span>
-<span class="sd">        and clear all the statistics dictionary.</span>
-
-<span class="sd">        :return: None.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Randomize particle velocities.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">generate_random_velocities</span><span class="p">()</span>
-
-        <span class="c1"># Randomize particle positions.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">generate_random_positions</span><span class="p">()</span>
-
-        <span class="c1"># Clear all the internal bookkeeping.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">clear_all</span><span class="p">()</span></div>
 
     <span class="c1"># _end_def_</span>
 

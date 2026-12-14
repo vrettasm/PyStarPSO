@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>star_pso.utils.auxiliary &mdash; StarPSO 0.2.1 documentation</title>
+  <title>star_pso.utils.auxiliary &mdash; StarPSO 0.2.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=37f418d5"></script>
+      <script src="../../../_static/documentation_options.js?v=000c92bf"></script>
       <script src="../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -88,7 +88,6 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Integral</span><span class="p">,</span> <span class="n">Real</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Optional</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">fabs</span><span class="p">,</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">isclose</span><span class="p">,</span> <span class="n">isfinite</span><span class="p">)</span>
@@ -104,12 +103,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">star_pso.population.particle</span><span class="w"> </span><span class="kn">import</span> <span class="n">Particle</span>
 
 <span class="c1"># Public interface.</span>
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;BlockType&quot;</span><span class="p">,</span> <span class="s2">&quot;SpecialMode&quot;</span><span class="p">,</span> <span class="s2">&quot;RunConfig&quot;</span><span class="p">,</span> <span class="s2">&quot;time_it&quot;</span><span class="p">,</span> <span class="s2">&quot;pareto_front&quot;</span><span class="p">,</span>
-           <span class="s2">&quot;calculate_dynamic_radius&quot;</span><span class="p">,</span> <span class="s2">&quot;identify_global_optima&quot;</span><span class="p">,</span> <span class="s2">&quot;fast_sum&quot;</span><span class="p">,</span>
-           <span class="s2">&quot;linear_rank_probabilities&quot;</span><span class="p">,</span> <span class="s2">&quot;cost_function&quot;</span><span class="p">,</span> <span class="s2">&quot;kl_divergence_item&quot;</span><span class="p">,</span>
-           <span class="s2">&quot;kl_divergence_array&quot;</span><span class="p">,</span> <span class="s2">&quot;spread_methods&quot;</span><span class="p">,</span> <span class="s2">&quot;nb_clip_array&quot;</span><span class="p">,</span> <span class="s2">&quot;nb_cdist&quot;</span><span class="p">,</span>
-           <span class="s2">&quot;nb_median_hamming_distance&quot;</span><span class="p">,</span> <span class="s2">&quot;nb_median_kl_divergence&quot;</span><span class="p">,</span> <span class="s2">&quot;nb_clip_item&quot;</span><span class="p">,</span>
-           <span class="s2">&quot;nb_median_euclidean_distance&quot;</span><span class="p">,</span> <span class="s2">&quot;nb_centroid&quot;</span><span class="p">,</span> <span class="s2">&quot;reflect_boundary_in_place&quot;</span><span class="p">,</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;BlockType&quot;</span><span class="p">,</span> <span class="s2">&quot;SpecialMode&quot;</span><span class="p">,</span> <span class="s2">&quot;time_it&quot;</span><span class="p">,</span> <span class="s2">&quot;pareto_front&quot;</span><span class="p">,</span>
+           <span class="s2">&quot;calculate_dynamic_radius&quot;</span><span class="p">,</span> <span class="s2">&quot;identify_global_optima&quot;</span><span class="p">,</span>
+           <span class="s2">&quot;fast_sum&quot;</span><span class="p">,</span> <span class="s2">&quot;linear_rank_probabilities&quot;</span><span class="p">,</span> <span class="s2">&quot;cost_function&quot;</span><span class="p">,</span>
+           <span class="s2">&quot;kl_divergence_item&quot;</span><span class="p">,</span> <span class="s2">&quot;kl_divergence_array&quot;</span><span class="p">,</span> <span class="s2">&quot;spread_methods&quot;</span><span class="p">,</span>
+           <span class="s2">&quot;nb_clip_array&quot;</span><span class="p">,</span> <span class="s2">&quot;nb_cdist&quot;</span><span class="p">,</span> <span class="s2">&quot;nb_median_hamming_distance&quot;</span><span class="p">,</span>
+           <span class="s2">&quot;nb_median_kl_divergence&quot;</span><span class="p">,</span> <span class="s2">&quot;nb_clip_item&quot;</span><span class="p">,</span> <span class="s2">&quot;nb_centroid&quot;</span><span class="p">,</span>
+           <span class="s2">&quot;nb_median_euclidean_distance&quot;</span><span class="p">,</span> <span class="s2">&quot;reflect_boundary_in_place&quot;</span><span class="p">,</span>
            <span class="s2">&quot;nb_median_taxicab_distance&quot;</span><span class="p">]</span>
 
 
@@ -136,183 +136,6 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">NORMAL</span><span class="p">,</span> <span class="n">CATEGORICAL</span><span class="p">,</span> <span class="n">JACK_OF_ALL_TRADES</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span></div>
 
-<span class="c1"># _end_class_</span>
-
-<div class="viewcode-block" id="RunConfig">
-<a class="viewcode-back" href="../../../star_pso.utils.html#star_pso.utils.auxiliary.RunConfig">[docs]</a>
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">RunConfig</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Auxiliary dataclass to handle the configuration parameters</span>
-<span class="sd">    for all the PSO engines.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="n">max_it</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    Maximum number of iterations in the optimization process.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-
-    <span class="n">adapt_params</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    If enabled it will allow the inertia, cognitive and social</span>
-<span class="sd">    parameters to adapt according to the convergence of the swarm</span>
-<span class="sd">    population to a single solution. Default is set to &quot;False&quot;.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-
-    <span class="n">parallel</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    Enables parallel computation of the fitness function.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-
-    <span class="n">verbose</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    If &#39;True&#39; it will display periodically information about</span>
-<span class="sd">    the current average fitness and spread of the population.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-
-    <span class="n">f_tol</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    Tolerance in the difference between the optimal function value</span>
-<span class="sd">    of two consecutive iterations. It is used to determine the convergence</span>
-<span class="sd">    of the swarm. If this value is None (default) then the algorithm will</span>
-<span class="sd">    terminate using the max_it value.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-
-    <span class="n">f_max_eval</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    Sets an upper limit of function evaluations. If this number is</span>
-<span class="sd">    exceeded the PSO algorithm will terminate.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-
-    <span class="n">reset_swarm</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    If enabled it will reset the positions of the swarm to uniformly</span>
-<span class="sd">    random, respecting the boundaries of each space dimension.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-
-    <span class="n">options</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    Dictionary with update equations options (&#39;w&#39;: inertia weight,</span>
-<span class="sd">    &#39;c1&#39;: cognitive coefficient, &#39;c2&#39;: social coefficient, &#39;mode&#39;:</span>
-<span class="sd">    operation mode).</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-
-    <span class="nd">@staticmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_check_velocity_parameters</span><span class="p">(</span><span class="n">options</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Checks that the options dictionary has all the additional</span>
-<span class="sd">        parameters to estimate the velocities of the optimization</span>
-<span class="sd">        algorithm:</span>
-
-<span class="sd">        - &#39;w0&#39;: inertia weight</span>
-<span class="sd">        - &#39;c1&#39;: cognitive coefficient</span>
-<span class="sd">        - &#39;c2&#39;: social coefficient</span>
-<span class="sd">        - &#39;mode&#39;: mode of operation</span>
-
-<span class="sd">        :param options: dictionary to check for missing parameters.</span>
-
-<span class="sd">        :return: None.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Sanity check 1.</span>
-        <span class="k">if</span> <span class="n">options</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span>
-
-        <span class="c1"># Sanity check 2.</span>
-        <span class="c1"># Check for the correct type.</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;&#39;options&#39; must be a dictionary.&quot;</span><span class="p">)</span>
-
-        <span class="c1"># Make sure the right keys exist.</span>
-        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;w0&quot;</span><span class="p">,</span> <span class="s2">&quot;c1&quot;</span><span class="p">,</span> <span class="s2">&quot;c2&quot;</span><span class="p">,</span> <span class="s2">&quot;mode&quot;</span><span class="p">):</span>
-            <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">options</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Option &#39;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&#39; is missing.&quot;</span><span class="p">)</span>
-    <span class="c1"># _end_def_</span>
-
-    <span class="nd">@staticmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_check_bool</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">var</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Helper method to check if a value is True or False.</span>
-
-<span class="sd">        :param name: variable name.</span>
-<span class="sd">        :param var: variable value.</span>
-<span class="sd">        :return: None.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be bool, &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">var</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
-    <span class="c1"># _end_def_</span>
-
-    <span class="nd">@staticmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_check_int_positive</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">var</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Helper method to check if a value is a positive integer.</span>
-
-<span class="sd">        :param name: variable name.</span>
-<span class="sd">        :param var: variable value.</span>
-<span class="sd">        :return: None.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Sanity check 1.</span>
-        <span class="k">if</span> <span class="n">var</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span>
-
-        <span class="c1"># Sanity check 2.</span>
-        <span class="c1"># NOTE: In Python bool is a subclass of int!</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be int, &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">var</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
-        <span class="c1"># Sanity check 3.</span>
-        <span class="k">if</span> <span class="n">var</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be positive, &quot;</span>
-                             <span class="sa">f</span><span class="s2">&quot;got </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
-    <span class="c1"># _end_def_</span>
-
-    <span class="nd">@staticmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_check_float_non_negative</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">var</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Helper method to check if a value is a non-negative float.</span>
-
-<span class="sd">        :param name: variable name.</span>
-<span class="sd">        :param var: variable value.</span>
-<span class="sd">        :return: None.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Sanity check 1.</span>
-        <span class="k">if</span> <span class="n">var</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span>
-
-        <span class="c1"># Sanity check 2.</span>
-        <span class="c1"># NOTE: In Python bool is a subclass of int!</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">))</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be float or int, &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">var</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
-        <span class="c1"># Sanity check 3.</span>
-        <span class="k">if</span> <span class="n">var</span> <span class="o">&lt;</span> <span class="mf">0.0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be non-negative, &quot;</span>
-                             <span class="sa">f</span><span class="s2">&quot;got </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
-    <span class="c1"># _end_def_</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Post initialization checks.</span>
-
-<span class="sd">        :return: None.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Check the options in the dictionary.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_check_velocity_parameters</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">)</span>
-
-        <span class="c1"># Check bool parameters.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_check_bool</span><span class="p">(</span><span class="s2">&quot;verbose&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_check_bool</span><span class="p">(</span><span class="s2">&quot;parallel&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">parallel</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_check_bool</span><span class="p">(</span><span class="s2">&quot;reset_swarm&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">reset_swarm</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_check_bool</span><span class="p">(</span><span class="s2">&quot;adapt_params&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">adapt_params</span><span class="p">)</span>
-
-        <span class="c1"># Check integer parameters.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_check_int_positive</span><span class="p">(</span><span class="s2">&quot;max_it&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_it</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_check_int_positive</span><span class="p">(</span><span class="s2">&quot;f_max_eval&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">f_max_eval</span><span class="p">)</span>
-
-        <span class="c1"># Check float parameters.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_check_float_non_negative</span><span class="p">(</span><span class="s2">&quot;f_tol&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">f_tol</span><span class="p">)</span></div>
-
-    <span class="c1"># _end_def_</span>
 <span class="c1"># _end_class_</span>
 
 <div class="viewcode-block" id="time_it">
@@ -608,7 +431,7 @@
 
 <div class="viewcode-block" id="kl_divergence_item">
 <a class="viewcode-back" href="../../../star_pso.utils.html#star_pso.utils.auxiliary.kl_divergence_item">[docs]</a>
-<span class="nd">@njit</span><span class="p">(</span><span class="n">fastmath</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nogil</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">kl_divergence_item</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">q</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Calculates the Kullback-Leibler divergence between two distributions.</span>
@@ -648,7 +471,7 @@
 
 <div class="viewcode-block" id="kl_divergence_array">
 <a class="viewcode-back" href="../../../star_pso.utils.html#star_pso.utils.auxiliary.kl_divergence_array">[docs]</a>
-<span class="nd">@njit</span><span class="p">(</span><span class="n">fastmath</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nogil</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">kl_divergence_array</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">q</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Calculates the Kullback-Leibler divergence between two distributions.</span>
@@ -799,7 +622,7 @@
 
 <div class="viewcode-block" id="nb_median_euclidean_distance">
 <a class="viewcode-back" href="../../../star_pso.utils.html#star_pso.utils.auxiliary.nb_median_euclidean_distance">[docs]</a>
-<span class="nd">@njit</span><span class="p">(</span><span class="n">fastmath</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nogil</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">nb_median_euclidean_distance</span><span class="p">(</span><span class="n">x_pos</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span>
                                  <span class="n">normal</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -854,7 +677,7 @@
 
 <div class="viewcode-block" id="nb_median_taxicab_distance">
 <a class="viewcode-back" href="../../../star_pso.utils.html#star_pso.utils.auxiliary.nb_median_taxicab_distance">[docs]</a>
-<span class="nd">@njit</span><span class="p">(</span><span class="n">fastmath</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nogil</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">nb_median_taxicab_distance</span><span class="p">(</span><span class="n">x_pos</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span>
                                <span class="n">normal</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -909,7 +732,7 @@
 
 <div class="viewcode-block" id="nb_median_kl_divergence">
 <a class="viewcode-back" href="../../../star_pso.utils.html#star_pso.utils.auxiliary.nb_median_kl_divergence">[docs]</a>
-<span class="nd">@njit</span><span class="p">(</span><span class="n">fastmath</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nogil</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">nb_median_kl_divergence</span><span class="p">(</span><span class="n">x_pos</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span>
                             <span class="n">normal</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -955,7 +778,7 @@
 
 <div class="viewcode-block" id="nb_clip_array">
 <a class="viewcode-back" href="../../../star_pso.utils.html#star_pso.utils.auxiliary.nb_clip_array">[docs]</a>
-<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nogil</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">nb_clip_array</span><span class="p">(</span><span class="n">x_new</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span>
                   <span class="n">lower_limit</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">NDArray</span><span class="p">,</span>
                   <span class="n">upper_limit</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">NDArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
@@ -979,7 +802,7 @@
 
 <div class="viewcode-block" id="nb_clip_item">
 <a class="viewcode-back" href="../../../star_pso.utils.html#star_pso.utils.auxiliary.nb_clip_item">[docs]</a>
-<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nogil</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">nb_clip_item</span><span class="p">(</span><span class="n">x_new</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">NDArray</span><span class="p">,</span>
                  <span class="n">lower_limit</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">NDArray</span><span class="p">,</span>
                  <span class="n">upper_limit</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">NDArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">:</span>
@@ -1013,7 +836,7 @@
 
 <div class="viewcode-block" id="nb_cdist">
 <a class="viewcode-back" href="../../../star_pso.utils.html#star_pso.utils.auxiliary.nb_cdist">[docs]</a>
-<span class="nd">@njit</span><span class="p">(</span><span class="n">fastmath</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nogil</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">nb_cdist</span><span class="p">(</span><span class="n">x_pos</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">scaled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    This is equivalent to the scipy.spatial.distance.cdist method</span>
@@ -1031,30 +854,34 @@
 
 <span class="sd">    :return: a square [n_rows, n_rows] numpy array of distances.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-
     <span class="c1"># Get the number of rows/cols.</span>
     <span class="n">n_rows</span><span class="p">,</span> <span class="n">n_cols</span> <span class="o">=</span> <span class="n">x_pos</span><span class="o">.</span><span class="n">shape</span>
 
-    <span class="c1"># Check if we want the input data to be scaled.</span>
+    <span class="c1"># Work on a local reference so caller&#39;s x_pos is never mutated.</span>
     <span class="k">if</span> <span class="n">scaled</span><span class="p">:</span>
-        <span class="c1"># Get the absolute values first.</span>
-        <span class="n">x_abs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">x_pos</span><span class="p">)</span>
+        <span class="n">scale_factors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n_cols</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cols</span><span class="p">):</span>
+            <span class="n">max_val</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_rows</span><span class="p">):</span>
+                <span class="n">val</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x_pos</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+                <span class="n">max_val</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">max_val</span><span class="p">,</span> <span class="n">val</span><span class="p">)</span>
+            <span class="c1"># Guard against division by zero if an entire column is 0.</span>
+            <span class="n">scale_factors</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">max_val</span> <span class="k">if</span> <span class="n">max_val</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">1.0</span>
 
-        <span class="c1"># Scale with the max(abs(x_pos)).</span>
-        <span class="n">x_pos</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">x_abs</span><span class="p">[:,</span> <span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cols</span><span class="p">)])</span>
-    <span class="c1"># _end_if_</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">x_pos</span> <span class="o">/</span> <span class="n">scale_factors</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">x_pos</span>
 
     <span class="c1"># Create a square matrix with zeros.</span>
-    <span class="n">dist_x</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_rows</span><span class="p">,</span> <span class="n">n_rows</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">dist_x</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_rows</span><span class="p">,</span> <span class="n">n_rows</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
 
     <span class="c1"># Iterate through all vectors.</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_rows</span><span class="p">):</span>
         <span class="c1"># Compute the Euclidean norm of the &#39;i-th&#39; element with the rest of them.</span>
-        <span class="n">dist_x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">x_pos</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">x_pos</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:,</span> <span class="p">:])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+        <span class="n">dist_x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">data</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:,</span> <span class="p">:])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
 
         <span class="c1"># Since the array is symmetric store the result in the &#39;i-th&#39; column too.</span>
         <span class="n">dist_x</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">dist_x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:]</span>
-    <span class="c1"># _end_for_</span>
 
     <span class="k">return</span> <span class="n">dist_x</span></div>
 
@@ -1105,7 +932,7 @@
                 <span class="k">continue</span>
 
             <span class="c1"># Compute the bouncing period.</span>
-            <span class="n">period</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">width</span>
+            <span class="n">period</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">width</span>
             <span class="n">r</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">lo</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="o">%</span> <span class="n">period</span>
 
             <span class="k">if</span> <span class="n">r</span> <span class="o">&lt;=</span> <span class="n">width</span><span class="p">:</span>
@@ -1136,12 +963,9 @@
 
 <span class="sd">    :return: None. The input array &#39;x&#39; is modified directly.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># Ensure input is numpy array.</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-
     <span class="c1"># Sanity check.</span>
-    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;x must be a 2D array&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="ow">or</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;x must be a 2D NumPy array.&quot;</span><span class="p">)</span>
     <span class="c1"># _end_if_</span>
 
     <span class="c1"># Call fast numba function.</span>

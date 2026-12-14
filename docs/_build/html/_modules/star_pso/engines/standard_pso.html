@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>star_pso.engines.standard_pso &mdash; StarPSO 0.2.1 documentation</title>
+  <title>star_pso.engines.standard_pso &mdash; StarPSO 0.2.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=37f418d5"></script>
+      <script src="../../../_static/documentation_options.js?v=000c92bf"></script>
       <script src="../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -93,8 +93,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">NDArray</span><span class="p">,</span> <span class="n">ArrayLike</span><span class="p">)</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">star_pso.engines.generic_pso</span><span class="w"> </span><span class="kn">import</span> <span class="n">GenericPSO</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">star_pso.utils.auxiliary</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">reflect_boundary_in_place</span><span class="p">,</span>
-                                      <span class="n">nb_median_euclidean_distance</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">star_pso.utils.auxiliary</span><span class="w"> </span><span class="kn">import</span> <span class="n">reflect_boundary_in_place</span>
+
 <span class="c1"># Public interface.</span>
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;StandardPSO&quot;</span><span class="p">]</span>
 
@@ -112,6 +112,9 @@
 <span class="sd">      In Proceedings of the IEEE World Congress on Computational Intelligence,</span>
 <span class="sd">      Anchorage, AK, USA, 4–9 May 1998; pp. 69–73.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># Empty slots declaration to avoid dict creation.</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x_min</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">x_max</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
@@ -161,21 +164,29 @@
 
 <div class="viewcode-block" id="StandardPSO.generate_random_positions">
 <a class="viewcode-back" href="../../../star_pso.engines.html#star_pso.engines.standard_pso.StandardPSO.generate_random_positions">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">generate_random_positions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_random_positions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reset</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Generate the population of particles positions by sampling</span>
 <span class="sd">        uniformly random numbers within the [x_min, x_max] bounds.</span>
 
+<span class="sd">        :param reset: if True, also resets historical best positions</span>
+<span class="sd">                      and values.</span>
+
 <span class="sd">        :return: None.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># Generate uniform FLOAT positions U(x_min, x_max).</span>
-        <span class="n">uniform_positions</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">GenericPSO</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span>
+        <span class="n">uniform_positions</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span>
             <span class="n">low</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">lower_bound</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">upper_bound</span><span class="p">,</span>
             <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_rows</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_cols</span><span class="p">)</span>
         <span class="p">)</span>
 
-        <span class="c1"># Assign the new positions in the swarm.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">set_positions</span><span class="p">(</span><span class="n">uniform_positions</span><span class="p">)</span></div>
+        <span class="c1"># Check the flag.</span>
+        <span class="k">if</span> <span class="n">reset</span><span class="p">:</span>
+            <span class="c1"># Reset everything.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">reset_positions</span><span class="p">(</span><span class="n">uniform_positions</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Assign the new positions in the swarm.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">set_positions</span><span class="p">(</span><span class="n">uniform_positions</span><span class="p">)</span></div>
 
     <span class="c1"># _end_def_</span>
 
@@ -196,52 +207,10 @@
         <span class="c1"># Generate initial particle velocities scaled by the search</span>
         <span class="c1"># space range. E.g.: initial velocity is bounded by +/- 10%</span>
         <span class="c1"># of the total range.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_velocities</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">GenericPSO</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_velocities</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span>
             <span class="n">low</span><span class="o">=-</span><span class="mf">0.1</span> <span class="o">*</span> <span class="n">space_range</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">0.1</span> <span class="o">*</span> <span class="n">space_range</span><span class="p">,</span>
             <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_rows</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_cols</span><span class="p">)</span>
         <span class="p">)</span></div>
-
-    <span class="c1"># _end_def_</span>
-
-<div class="viewcode-block" id="StandardPSO.reset_all">
-<a class="viewcode-back" href="../../../star_pso.engines.html#star_pso.engines.standard_pso.StandardPSO.reset_all">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">reset_all</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Resets the particle positions, velocities and the statistics dictionary.</span>
-
-<span class="sd">        :return: None.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Reset particle velocities.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">generate_random_velocities</span><span class="p">()</span>
-
-        <span class="c1"># Generate random uniform positions.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">generate_random_positions</span><span class="p">()</span>
-
-        <span class="c1"># Clear all the internal bookkeeping.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">clear_all</span><span class="p">()</span></div>
-
-    <span class="c1"># _end_def_</span>
-
-<div class="viewcode-block" id="StandardPSO.calculate_spread">
-<a class="viewcode-back" href="../../../star_pso.engines.html#star_pso.engines.standard_pso.StandardPSO.calculate_spread">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">calculate_spread</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Calculates a spread measure for the particle positions</span>
-<span class="sd">        using the normalized median Euclidean distance.</span>
-
-<span class="sd">        A value close to &#39;0&#39; indicates the swarm is converging</span>
-<span class="sd">        to a single value. On the contrary a value close to &#39;1&#39;</span>
-<span class="sd">        indicates the swarm is still  spread around the search</span>
-<span class="sd">        space.</span>
-
-<span class="sd">        :return: an estimated measure (float) for the spread of</span>
-<span class="sd">                 the particles.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Extract the positions in a 2D numpy array.</span>
-        <span class="n">positions</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">positions_as_array</span><span class="p">()</span>
-
-        <span class="c1"># Normalized median Euclidean distance.</span>
-        <span class="k">return</span> <span class="n">nb_median_euclidean_distance</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">normal</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 </div>
 
     <span class="c1"># _end_def_</span>

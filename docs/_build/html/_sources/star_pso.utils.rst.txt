@@ -22,6 +22,14 @@ star_pso.utils.data\_block module
    :undoc-members:
    :show-inheritance:
 
+star_pso.utils.run\_config module
+---------------------------------
+
+.. automodule:: star_pso.utils.run_config
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 Module contents
 ---------------
 

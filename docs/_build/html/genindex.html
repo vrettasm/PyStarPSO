@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Index &mdash; StarPSO 0.2.1 documentation</title>
+  <title>Index &mdash; StarPSO 0.2.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=37f418d5"></script>
+      <script src="_static/documentation_options.js?v=000c92bf"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -101,7 +101,7 @@
 <h2 id="A">A</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="star_pso.utils.html#star_pso.utils.auxiliary.RunConfig.adapt_params">adapt_params (star_pso.utils.auxiliary.RunConfig attribute)</a>
+      <li><a href="star_pso.utils.html#star_pso.utils.run_config.RunConfig.adapt_params">adapt_params (star_pso.utils.run_config.RunConfig attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -159,11 +159,9 @@
 </li>
       <li><a href="star_pso.utils.html#star_pso.utils.auxiliary.calculate_dynamic_radius">calculate_dynamic_radius() (in module star_pso.utils.auxiliary)</a>
 </li>
-      <li><a href="star_pso.engines.html#star_pso.engines.bare_bones_pso.BareBonesPSO.calculate_spread">calculate_spread() (star_pso.engines.bare_bones_pso.BareBonesPSO method)</a>
+      <li><a href="star_pso.engines.html#star_pso.engines.binary_pso.BinaryPSO.calculate_spread">calculate_spread() (star_pso.engines.binary_pso.BinaryPSO method)</a>
 
       <ul>
-        <li><a href="star_pso.engines.html#star_pso.engines.binary_pso.BinaryPSO.calculate_spread">(star_pso.engines.binary_pso.BinaryPSO method)</a>
-</li>
         <li><a href="star_pso.engines.html#star_pso.engines.categorical_pso.CategoricalPSO.calculate_spread">(star_pso.engines.categorical_pso.CategoricalPSO method)</a>
 </li>
         <li><a href="star_pso.engines.html#star_pso.engines.generic_pso.GenericPSO.calculate_spread">(star_pso.engines.generic_pso.GenericPSO method)</a>
@@ -171,10 +169,6 @@
         <li><a href="star_pso.engines.html#star_pso.engines.integer_pso.IntegerPSO.calculate_spread">(star_pso.engines.integer_pso.IntegerPSO method)</a>
 </li>
         <li><a href="star_pso.engines.html#star_pso.engines.jack_of_all_trades_pso.JackOfAllTradesPSO.calculate_spread">(star_pso.engines.jack_of_all_trades_pso.JackOfAllTradesPSO method)</a>
-</li>
-        <li><a href="star_pso.engines.html#star_pso.engines.quantum_pso.QuantumPSO.calculate_spread">(star_pso.engines.quantum_pso.QuantumPSO method)</a>
-</li>
-        <li><a href="star_pso.engines.html#star_pso.engines.standard_pso.StandardPSO.calculate_spread">(star_pso.engines.standard_pso.StandardPSO method)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -231,9 +225,11 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="star_pso.engines.html#star_pso.engines.generic_pso.GenericPSO.f_evals">f_evals (star_pso.engines.generic_pso.GenericPSO property)</a>
 </li>
-      <li><a href="star_pso.utils.html#star_pso.utils.auxiliary.RunConfig.f_max_eval">f_max_eval (star_pso.utils.auxiliary.RunConfig attribute)</a>
+      <li><a href="star_pso.utils.html#star_pso.utils.run_config.RunConfig.f_max_eval">f_max_eval (star_pso.utils.run_config.RunConfig attribute)</a>
 </li>
-      <li><a href="star_pso.utils.html#star_pso.utils.auxiliary.RunConfig.f_tol">f_tol (star_pso.utils.auxiliary.RunConfig attribute)</a>
+      <li><a href="star_pso.utils.html#star_pso.utils.run_config.RunConfig.f_tol">f_tol (star_pso.utils.run_config.RunConfig attribute)</a>
+</li>
+      <li><a href="star_pso.utils.html#star_pso.utils.run_config.RunConfig.f_tol_patience">f_tol_patience (star_pso.utils.run_config.RunConfig attribute)</a>
 </li>
       <li><a href="star_pso.engines.html#star_pso.engines.binary_pso.fast_logistic">fast_logistic() (in module star_pso.engines.binary_pso)</a>
 </li>
@@ -415,7 +411,7 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="star_pso.engines.html#star_pso.engines.generic_pso.GenericPSO.MAX_CPUs">MAX_CPUs (star_pso.engines.generic_pso.GenericPSO attribute)</a>
 </li>
-      <li><a href="star_pso.utils.html#star_pso.utils.auxiliary.RunConfig.max_it">max_it (star_pso.utils.auxiliary.RunConfig attribute)</a>
+      <li><a href="star_pso.utils.html#star_pso.utils.run_config.RunConfig.max_it">max_it (star_pso.utils.run_config.RunConfig attribute)</a>
 </li>
       <li><a href="star_pso.utils.html#star_pso.utils.VOptions.mode">mode (star_pso.utils.VOptions attribute)</a>
 </li>
@@ -481,6 +477,8 @@
 </li>
         <li><a href="star_pso.utils.html#module-star_pso.utils.data_block">star_pso.utils.data_block</a>
 </li>
+        <li><a href="star_pso.utils.html#module-star_pso.utils.run_config">star_pso.utils.run_config</a>
+</li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -532,7 +530,7 @@
 <h2 id="O">O</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="star_pso.utils.html#star_pso.utils.auxiliary.RunConfig.options">options (star_pso.utils.auxiliary.RunConfig attribute)</a>
+      <li><a href="star_pso.utils.html#star_pso.utils.run_config.RunConfig.options">options (star_pso.utils.run_config.RunConfig attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -540,7 +538,7 @@
 <h2 id="P">P</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="star_pso.utils.html#star_pso.utils.auxiliary.RunConfig.parallel">parallel (star_pso.utils.auxiliary.RunConfig attribute)</a>
+      <li><a href="star_pso.utils.html#star_pso.utils.run_config.RunConfig.parallel">parallel (star_pso.utils.run_config.RunConfig attribute)</a>
 </li>
       <li><a href="star_pso.utils.html#star_pso.utils.data_block.Params">Params (class in star_pso.utils.data_block)</a>
 </li>
@@ -584,45 +582,39 @@
 </li>
       <li><a href="star_pso.utils.html#star_pso.utils.auxiliary.reflect_boundary_in_place">reflect_boundary_in_place() (in module star_pso.utils.auxiliary)</a>
 </li>
-      <li><a href="star_pso.engines.html#star_pso.engines.bare_bones_pso.BareBonesPSO.reset_all">reset_all() (star_pso.engines.bare_bones_pso.BareBonesPSO method)</a>
+      <li><a href="star_pso.population.html#star_pso.population.jat_particle.JatParticle.reset">reset() (star_pso.population.jat_particle.JatParticle method)</a>
 
       <ul>
-        <li><a href="star_pso.engines.html#star_pso.engines.binary_pso.BinaryPSO.reset_all">(star_pso.engines.binary_pso.BinaryPSO method)</a>
+        <li><a href="star_pso.population.html#star_pso.population.particle.Particle.reset">(star_pso.population.particle.Particle method)</a>
 </li>
-        <li><a href="star_pso.engines.html#star_pso.engines.categorical_pso.CategoricalPSO.reset_all">(star_pso.engines.categorical_pso.CategoricalPSO method)</a>
-</li>
-        <li><a href="star_pso.engines.html#star_pso.engines.generic_pso.GenericPSO.reset_all">(star_pso.engines.generic_pso.GenericPSO method)</a>
-</li>
-        <li><a href="star_pso.engines.html#star_pso.engines.integer_pso.IntegerPSO.reset_all">(star_pso.engines.integer_pso.IntegerPSO method)</a>
-</li>
-        <li><a href="star_pso.engines.html#star_pso.engines.jack_of_all_trades_pso.JackOfAllTradesPSO.reset_all">(star_pso.engines.jack_of_all_trades_pso.JackOfAllTradesPSO method)</a>
-</li>
-        <li><a href="star_pso.engines.html#star_pso.engines.quantum_pso.QuantumPSO.reset_all">(star_pso.engines.quantum_pso.QuantumPSO method)</a>
-</li>
-        <li><a href="star_pso.engines.html#star_pso.engines.standard_pso.StandardPSO.reset_all">(star_pso.engines.standard_pso.StandardPSO method)</a>
+        <li><a href="star_pso.utils.html#star_pso.utils.data_block.DataBlock.reset">(star_pso.utils.data_block.DataBlock method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="star_pso.engines.html#star_pso.engines.generic_pso.GenericPSO.reset_all">reset_all() (star_pso.engines.generic_pso.GenericPSO method)</a>
+</li>
       <li><a href="star_pso.population.html#star_pso.population.jat_particle.JatParticle.reset_position">reset_position() (star_pso.population.jat_particle.JatParticle method)</a>
 
       <ul>
         <li><a href="star_pso.utils.html#star_pso.utils.data_block.DataBlock.reset_position">(star_pso.utils.data_block.DataBlock method)</a>
 </li>
       </ul></li>
-      <li><a href="star_pso.utils.html#star_pso.utils.auxiliary.RunConfig.reset_swarm">reset_swarm (star_pso.utils.auxiliary.RunConfig attribute)</a>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="star_pso.population.html#star_pso.population.swarm.Swarm.reset_positions">reset_positions() (star_pso.population.swarm.Swarm method)</a>
+</li>
+      <li><a href="star_pso.utils.html#star_pso.utils.run_config.RunConfig.reset_swarm">reset_swarm (star_pso.utils.run_config.RunConfig attribute)</a>
 </li>
       <li><a href="star_pso.benchmarks.html#star_pso.benchmarks.test_function.TestFunction.rng">rng (star_pso.benchmarks.test_function.TestFunction attribute)</a>
 
       <ul>
-        <li><a href="star_pso.engines.html#star_pso.engines.generic_pso.GenericPSO.rng">(star_pso.engines.generic_pso.GenericPSO attribute)</a>
+        <li><a href="star_pso.engines.html#star_pso.engines.generic_pso.GenericPSO.rng">(star_pso.engines.generic_pso.GenericPSO property)</a>
 </li>
         <li><a href="star_pso.utils.html#star_pso.utils.data_block.DataBlock.rng">(star_pso.utils.data_block.DataBlock attribute)</a>
 </li>
       </ul></li>
       <li><a href="star_pso.engines.html#star_pso.engines.generic_pso.GenericPSO.run">run() (star_pso.engines.generic_pso.GenericPSO method)</a>
 </li>
-      <li><a href="star_pso.utils.html#star_pso.utils.auxiliary.RunConfig">RunConfig (class in star_pso.utils.auxiliary)</a>
+      <li><a href="star_pso.utils.html#star_pso.utils.run_config.RunConfig">RunConfig (class in star_pso.utils.run_config)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -675,7 +667,7 @@
       <li><a href="star_pso.benchmarks.html#star_pso.benchmarks.test_function.TestFunction.set_seed">set_seed() (star_pso.benchmarks.test_function.TestFunction class method)</a>
 
       <ul>
-        <li><a href="star_pso.engines.html#star_pso.engines.generic_pso.GenericPSO.set_seed">(star_pso.engines.generic_pso.GenericPSO class method)</a>
+        <li><a href="star_pso.engines.html#star_pso.engines.generic_pso.GenericPSO.set_seed">(star_pso.engines.generic_pso.GenericPSO method)</a>
 </li>
         <li><a href="star_pso.utils.html#star_pso.utils.data_block.DataBlock.set_seed">(star_pso.utils.data_block.DataBlock class method)</a>
 </li>
@@ -905,6 +897,13 @@
         <li><a href="star_pso.utils.html#module-star_pso.utils.data_block">module</a>
 </li>
       </ul></li>
+      <li>
+    star_pso.utils.run_config
+
+      <ul>
+        <li><a href="star_pso.utils.html#module-star_pso.utils.run_config">module</a>
+</li>
+      </ul></li>
       <li><a href="star_pso.engines.html#star_pso.engines.generic_pso.GenericPSO.stats">stats (star_pso.engines.generic_pso.GenericPSO property)</a>
 </li>
       <li><a href="star_pso.population.html#star_pso.population.swarm.Swarm">Swarm (class in star_pso.population.swarm)</a>
@@ -1003,7 +1002,7 @@
 </li>
       <li><a href="star_pso.engines.html#star_pso.engines.generic_pso.GenericPSO.velocities">velocities (star_pso.engines.generic_pso.GenericPSO property)</a>
 </li>
-      <li><a href="star_pso.utils.html#star_pso.utils.auxiliary.RunConfig.verbose">verbose (star_pso.utils.auxiliary.RunConfig attribute)</a>
+      <li><a href="star_pso.utils.html#star_pso.utils.run_config.RunConfig.verbose">verbose (star_pso.utils.run_config.RunConfig attribute)</a>
 </li>
       <li><a href="star_pso.benchmarks.html#star_pso.benchmarks.vincent.Vincent">Vincent (class in star_pso.benchmarks.vincent)</a>
 </li>

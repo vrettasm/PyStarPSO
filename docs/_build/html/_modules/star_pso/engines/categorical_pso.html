@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>star_pso.engines.categorical_pso &mdash; StarPSO 0.2.1 documentation</title>
+  <title>star_pso.engines.categorical_pso &mdash; StarPSO 0.2.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=37f418d5"></script>
+      <script src="../../../_static/documentation_options.js?v=000c92bf"></script>
       <script src="../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -91,7 +91,6 @@
 <span class="sd">&quot;&quot;&quot;</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_property</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NDArray</span>
@@ -119,6 +118,9 @@
 <span class="sd">      Conference (GECCO) 16, ACM Press, Denver, Colorado, USA, pp. 53-60.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="c1"># Local slots.</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;_valid_sets&quot;</span><span class="p">,</span> <span class="s2">&quot;_size_of_sets&quot;</span><span class="p">)</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">variable_sets</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">permutation_mode</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
                  <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
@@ -139,6 +141,11 @@
 
         <span class="c1"># Local copy of the variable sets.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_valid_sets</span> <span class="o">=</span> <span class="n">variable_sets</span>
+
+        <span class="c1"># Precompute the sizes once..</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_size_of_sets</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+            <span class="nb">len</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_valid_sets</span>
+        <span class="p">)</span>
 
         <span class="c1"># First we declare the velocities to be</span>
         <span class="c1"># an [n_rows x n_cols] array of objects.</span>
@@ -161,16 +168,14 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_special_mode</span> <span class="o">=</span> <span class="n">SpecialMode</span><span class="o">.</span><span class="n">CATEGORICAL</span>
     <span class="c1"># _end_def_</span>
 
-    <span class="nd">@cached_property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">size_of_sets</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">size_of_sets</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Compile a list with the sizes of the valid sets.</span>
-<span class="sd">        To avoid recomputing the list over and over again</span>
-<span class="sd">        we decorate it with @cached_property.</span>
+<span class="sd">        Return the precomputed sizes of the valid sets.</span>
 
-<span class="sd">        :return: a list with the sizes of the valid sets.</span>
+<span class="sd">        :return: a tuple[int] with the sizes.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_valid_sets</span><span class="p">]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size_of_sets</span>
     <span class="c1"># _end_def_</span>
 
 <div class="viewcode-block" id="CategoricalPSO.generate_random_velocities">
@@ -186,7 +191,7 @@
         <span class="n">size_k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">size_of_sets</span>
 
         <span class="c1"># Cache the random function locally.</span>
-        <span class="n">sample_uniform</span> <span class="o">=</span> <span class="n">GenericPSO</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span>
+        <span class="n">sample_uniform</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span>
 
         <span class="c1"># Cache the split function locally.</span>
         <span class="n">split_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">split</span>
@@ -211,7 +216,7 @@
 
 <div class="viewcode-block" id="CategoricalPSO.generate_random_positions">
 <a class="viewcode-back" href="../../../star_pso.engines.html#star_pso.engines.categorical_pso.CategoricalPSO.generate_random_positions">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">generate_random_positions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_random_positions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reset</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Generate the population of particles positions</span>
 <span class="sd">        by setting their probabilities to 1/L (for all</span>
@@ -224,11 +229,19 @@
             <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">size_k</span><span class="p">)</span> <span class="o">/</span> <span class="n">size_k</span> <span class="k">for</span> <span class="n">size_k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">size_of_sets</span>
         <span class="p">]</span>
 
-        <span class="c1"># Reset the probabilities to uniform values.</span>
-        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_rows</span><span class="p">):</span>
-            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_cols</span><span class="p">):</span>
-                <span class="c1"># Set the variables uniformly.</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">row_template</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span></div>
+        <span class="c1"># Build independent position arrays for each particle.</span>
+        <span class="n">new_positions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">NDArray</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">vec</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span> <span class="k">for</span> <span class="n">vec</span> <span class="ow">in</span> <span class="n">row_template</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_rows</span><span class="p">)</span>
+        <span class="p">]</span>
+
+        <span class="c1"># Check the flag.</span>
+        <span class="k">if</span> <span class="n">reset</span><span class="p">:</span>
+            <span class="c1"># Reset current positions, best positions, and values.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">reset_positions</span><span class="p">(</span><span class="n">new_positions</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Assign only the new positions in the swarm.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">set_positions</span><span class="p">(</span><span class="n">new_positions</span><span class="p">)</span></div>
 
     <span class="c1"># _end_def_</span>
 
@@ -246,7 +259,7 @@
         <span class="n">local_sets</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_valid_sets</span>
 
         <span class="c1"># Cache the random function locally.</span>
-        <span class="n">choose_randomly</span> <span class="o">=</span> <span class="n">GenericPSO</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span>
+        <span class="n">choose_randomly</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span>
 
         <span class="c1"># Loop over all positions.</span>
         <span class="k">for</span> <span class="n">x_pos</span> <span class="ow">in</span> <span class="n">positions</span><span class="p">:</span>
@@ -283,7 +296,7 @@
         <span class="c1"># Shuffle in place. This is used to avoid introducing</span>
         <span class="c1"># biasing by using always the same order of blocks to</span>
         <span class="c1"># select first their categorical sample value.</span>
-        <span class="n">CategoricalPSO</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">random_index</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">random_index</span><span class="p">)</span>
 
         <span class="c1"># Loop over all positions.</span>
         <span class="k">for</span> <span class="n">x_pos</span> <span class="ow">in</span> <span class="n">positions</span><span class="p">:</span>
@@ -332,10 +345,10 @@
         <span class="n">arr_shape</span><span class="p">:</span> <span class="nb">tuple</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_rows</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_cols</span><span class="p">)</span>
 
         <span class="c1"># Pre-sample the cognitive coefficients.</span>
-        <span class="n">cogntv</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">GenericPSO</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">params</span><span class="o">.</span><span class="n">c1</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">arr_shape</span><span class="p">)</span>
+        <span class="n">cogntv</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">params</span><span class="o">.</span><span class="n">c1</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">arr_shape</span><span class="p">)</span>
 
         <span class="c1"># Pre-sample the social coefficients.</span>
-        <span class="n">social</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">GenericPSO</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">params</span><span class="o">.</span><span class="n">c2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">arr_shape</span><span class="p">)</span>
+        <span class="n">social</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">params</span><span class="o">.</span><span class="n">c2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">arr_shape</span><span class="p">)</span>
 
         <span class="c1"># Get the global best.</span>
         <span class="k">if</span> <span class="n">params</span><span class="o">.</span><span class="n">mode</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;fipso&quot;</span><span class="p">:</span>
@@ -415,7 +428,7 @@
                 <span class="c1"># element with positive probability.</span>
                 <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">x_j</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">1.0e-8</span><span class="p">:</span>
                     <span class="c1"># Select a random position from the particle&#39;s length.</span>
-                    <span class="n">random_position</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">GenericPSO</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x_j</span><span class="p">))</span>
+                    <span class="n">random_position</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x_j</span><span class="p">))</span>
 
                     <span class="c1"># Set it to one.</span>
                     <span class="n">x_j</span><span class="p">[</span><span class="n">random_position</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
@@ -425,26 +438,6 @@
                 <span class="n">x_j</span> <span class="o">/=</span> <span class="n">fast_sum</span><span class="p">(</span><span class="n">x_j</span><span class="p">)</span></div>
 
         <span class="c1"># _end_for_</span>
-    <span class="c1"># _end_def_</span>
-
-<div class="viewcode-block" id="CategoricalPSO.reset_all">
-<a class="viewcode-back" href="../../../star_pso.engines.html#star_pso.engines.categorical_pso.CategoricalPSO.reset_all">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">reset_all</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Resets the particle positions, velocities</span>
-<span class="sd">        and clear all the statistics dictionary.</span>
-
-<span class="sd">        :return: None.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Reset particle velocities.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">generate_random_velocities</span><span class="p">()</span>
-
-        <span class="c1"># Reset particle positions.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">generate_random_positions</span><span class="p">()</span>
-
-        <span class="c1"># Clear all the internal bookkeeping.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">clear_all</span><span class="p">()</span></div>
-
     <span class="c1"># _end_def_</span>
 
 <div class="viewcode-block" id="CategoricalPSO.calculate_spread">
@@ -463,7 +456,9 @@
 <span class="sd">                 the particles.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># Extract the positions in a 2D numpy array.</span>
-        <span class="n">positions</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">positions_as_array</span><span class="p">()</span>
+        <span class="n">positions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+            <span class="n">p</span><span class="o">.</span><span class="n">position</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">population</span>
+        <span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
 
         <span class="c1"># Feature data holder.</span>
         <span class="n">field</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>

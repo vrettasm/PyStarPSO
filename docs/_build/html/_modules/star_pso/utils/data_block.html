@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>star_pso.utils.data_block &mdash; StarPSO 0.2.1 documentation</title>
+  <title>star_pso.utils.data_block &mdash; StarPSO 0.2.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=37f418d5"></script>
+      <script src="../../../_static/documentation_options.js?v=000c92bf"></script>
       <script src="../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -217,18 +217,24 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_valid_set</span> <span class="o">=</span> <span class="n">valid_set</span>
 
         <span class="c1"># Update methods.</span>
-        <span class="n">_upd_methods</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Callable</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">BlockType</span><span class="o">.</span><span class="n">FLOAT</span><span class="p">:</span> <span class="n">DataBlock</span><span class="o">.</span><span class="n">upd_float</span><span class="p">,</span>
-                                             <span class="n">BlockType</span><span class="o">.</span><span class="n">BINARY</span><span class="p">:</span> <span class="n">DataBlock</span><span class="o">.</span><span class="n">upd_binary</span><span class="p">,</span>
-                                             <span class="n">BlockType</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">:</span> <span class="n">DataBlock</span><span class="o">.</span><span class="n">upd_integer</span><span class="p">,</span>
-                                             <span class="n">BlockType</span><span class="o">.</span><span class="n">CATEGORICAL</span><span class="p">:</span> <span class="n">DataBlock</span><span class="o">.</span><span class="n">upd_categorical</span><span class="p">}</span>
+        <span class="n">_upd_methods</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">BlockType</span><span class="p">,</span> <span class="n">Callable</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">BlockType</span><span class="o">.</span><span class="n">FLOAT</span><span class="p">:</span> <span class="n">DataBlock</span><span class="o">.</span><span class="n">upd_float</span><span class="p">,</span>
+            <span class="n">BlockType</span><span class="o">.</span><span class="n">BINARY</span><span class="p">:</span> <span class="n">DataBlock</span><span class="o">.</span><span class="n">upd_binary</span><span class="p">,</span>
+            <span class="n">BlockType</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">:</span> <span class="n">DataBlock</span><span class="o">.</span><span class="n">upd_integer</span><span class="p">,</span>
+            <span class="n">BlockType</span><span class="o">.</span><span class="n">CATEGORICAL</span><span class="p">:</span> <span class="n">DataBlock</span><span class="o">.</span><span class="n">upd_categorical</span>
+        <span class="p">}</span>
+
         <span class="c1"># Early bind of update method.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_upd_method</span> <span class="o">=</span> <span class="n">_upd_methods</span><span class="p">[</span><span class="n">btype</span><span class="p">]</span>
 
         <span class="c1"># Initialization methods.</span>
-        <span class="n">_init_methods</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Callable</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">BlockType</span><span class="o">.</span><span class="n">FLOAT</span><span class="p">:</span> <span class="n">DataBlock</span><span class="o">.</span><span class="n">init_float</span><span class="p">,</span>
-                                              <span class="n">BlockType</span><span class="o">.</span><span class="n">BINARY</span><span class="p">:</span> <span class="n">DataBlock</span><span class="o">.</span><span class="n">init_binary</span><span class="p">,</span>
-                                              <span class="n">BlockType</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">:</span> <span class="n">DataBlock</span><span class="o">.</span><span class="n">init_integer</span><span class="p">,</span>
-                                              <span class="n">BlockType</span><span class="o">.</span><span class="n">CATEGORICAL</span><span class="p">:</span> <span class="n">DataBlock</span><span class="o">.</span><span class="n">init_categorical</span><span class="p">}</span>
+        <span class="n">_init_methods</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">BlockType</span><span class="p">,</span> <span class="n">Callable</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">BlockType</span><span class="o">.</span><span class="n">FLOAT</span><span class="p">:</span> <span class="n">DataBlock</span><span class="o">.</span><span class="n">init_float</span><span class="p">,</span>
+            <span class="n">BlockType</span><span class="o">.</span><span class="n">BINARY</span><span class="p">:</span> <span class="n">DataBlock</span><span class="o">.</span><span class="n">init_binary</span><span class="p">,</span>
+            <span class="n">BlockType</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">:</span> <span class="n">DataBlock</span><span class="o">.</span><span class="n">init_integer</span><span class="p">,</span>
+            <span class="n">BlockType</span><span class="o">.</span><span class="n">CATEGORICAL</span><span class="p">:</span> <span class="n">DataBlock</span><span class="o">.</span><span class="n">init_categorical</span>
+        <span class="p">}</span>
+
         <span class="c1"># Early bind of initialization method.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_init_method</span> <span class="o">=</span> <span class="n">_init_methods</span><span class="p">[</span><span class="n">btype</span><span class="p">]</span>
     <span class="c1"># _end_def_</span>
@@ -274,7 +280,7 @@
     <span class="c1"># _end_def_</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">valid_set</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">valid_set</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span> <span class="o">|</span> <span class="nb">tuple</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Accessor (getter) method for the valid set.</span>
 
@@ -435,14 +441,14 @@
 <div class="viewcode-block" id="DataBlock.init_categorical">
 <a class="viewcode-back" href="../../../star_pso.utils.html#star_pso.utils.data_block.DataBlock.init_categorical">[docs]</a>
     <span class="nd">@staticmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">init_categorical</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">init_categorical</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        It is used to initialize randomly the positions</span>
 <span class="sd">        of a discrete &#39;categorical&#39; data blocks.</span>
 
 <span class="sd">        :param kwargs: contains the required parameters.</span>
 
-<span class="sd">        :return: a new random (integer) position.</span>
+<span class="sd">        :return: a new array like with equal probabilities.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># Get the number of variables.</span>
         <span class="n">n_vars</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;n_vars&quot;</span><span class="p">]</span>
@@ -559,6 +565,46 @@
         <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="n">b</span><span class="p">)</span>
     <span class="c1"># _end_def_</span>
 
+<div class="viewcode-block" id="DataBlock.reset">
+<a class="viewcode-back" href="../../../star_pso.utils.html#star_pso.utils.data_block.DataBlock.reset">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_position</span><span class="p">:</span> <span class="n">ScalarOrArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Resets the data block&#39;s current position and</span>
+<span class="sd">        synchronizes its historical best position to</span>
+<span class="sd">        the new value.</span>
+
+<span class="sd">        :param new_position: Optional explicit position value.</span>
+<span class="sd">                             If None, samples a new random position.</span>
+<span class="sd">        :return: None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># Check input.</span>
+        <span class="k">if</span> <span class="n">new_position</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># Reset to random positions.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reset_position</span><span class="p">()</span>
+
+            <span class="c1"># Update also the best position.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_copy_best</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_position</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">new_position</span><span class="p">):</span>
+            <span class="c1"># Copy to position.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_position</span> <span class="o">=</span> <span class="n">new_position</span>
+
+            <span class="c1"># Copy to best_position.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_best_position</span> <span class="o">=</span> <span class="n">new_position</span>
+
+            <span class="c1"># Ensure the copy method is correct.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_copy_best</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copy_to_scalar</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Copy to position.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_position</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="n">new_position</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+            <span class="c1"># Copy to best_position.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_best_position</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="n">new_position</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+            <span class="c1"># Ensure the copy method is correct.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_copy_best</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copy_to_array</span></div>
+
+    <span class="c1"># _end_def_</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Compares the data block of self with the other and</span>
@@ -607,23 +653,29 @@
         <span class="n">memo</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="bp">self</span><span class="p">)]</span> <span class="o">=</span> <span class="n">new_object</span>
 
         <span class="c1"># Deep copy the position (ScalarOrArray).</span>
-        <span class="nb">setattr</span><span class="p">(</span><span class="n">new_object</span><span class="p">,</span> <span class="s2">&quot;_position&quot;</span><span class="p">,</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_position</span><span class="p">))</span>
+        <span class="n">new_object</span><span class="o">.</span><span class="n">_position</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_position</span><span class="p">)</span>
 
         <span class="c1"># Deep copy the best position (ScalarOrArray).</span>
-        <span class="nb">setattr</span><span class="p">(</span><span class="n">new_object</span><span class="p">,</span> <span class="s2">&quot;_best_position&quot;</span><span class="p">,</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_best_position</span><span class="p">))</span>
+        <span class="n">new_object</span><span class="o">.</span><span class="n">_best_position</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_best_position</span><span class="p">)</span>
 
         <span class="c1"># Deep copy the valid set (list/tuple).</span>
-        <span class="nb">setattr</span><span class="p">(</span><span class="n">new_object</span><span class="p">,</span> <span class="s2">&quot;_valid_set&quot;</span><span class="p">,</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_valid_set</span><span class="p">))</span>
+        <span class="n">new_object</span><span class="o">.</span><span class="n">_valid_set</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_valid_set</span><span class="p">)</span>
 
         <span class="c1"># Simple copy the lower/upper bounds (float).</span>
-        <span class="nb">setattr</span><span class="p">(</span><span class="n">new_object</span><span class="p">,</span> <span class="s2">&quot;_lower_bound&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lower_bound</span><span class="p">)</span>
-        <span class="nb">setattr</span><span class="p">(</span><span class="n">new_object</span><span class="p">,</span> <span class="s2">&quot;_upper_bound&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_upper_bound</span><span class="p">)</span>
+        <span class="n">new_object</span><span class="o">.</span><span class="n">_lower_bound</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lower_bound</span>
+        <span class="n">new_object</span><span class="o">.</span><span class="n">_upper_bound</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_upper_bound</span>
 
         <span class="c1"># Simple copy the block type value (enum).</span>
-        <span class="nb">setattr</span><span class="p">(</span><span class="n">new_object</span><span class="p">,</span> <span class="s2">&quot;_btype&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_btype</span><span class="p">)</span>
+        <span class="n">new_object</span><span class="o">.</span><span class="n">_btype</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_btype</span>
 
-        <span class="c1"># Simple copy of the copy-best method (callable).</span>
-        <span class="nb">setattr</span><span class="p">(</span><span class="n">new_object</span><span class="p">,</span> <span class="s2">&quot;_copy_best&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copy_best</span><span class="p">)</span>
+        <span class="c1"># Bind _copy_best to the NEW object.</span>
+        <span class="n">new_object</span><span class="o">.</span><span class="n">_copy_best</span> <span class="o">=</span> <span class="p">(</span><span class="n">new_object</span><span class="o">.</span><span class="n">_copy_to_scalar</span>
+                                 <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">new_object</span><span class="o">.</span><span class="n">_position</span><span class="p">)</span>
+                                 <span class="k">else</span> <span class="n">new_object</span><span class="o">.</span><span class="n">_copy_to_array</span><span class="p">)</span>
+
+        <span class="c1"># Copy the bound update and init callables</span>
+        <span class="n">new_object</span><span class="o">.</span><span class="n">_upd_method</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_upd_method</span>
+        <span class="n">new_object</span><span class="o">.</span><span class="n">_init_method</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_init_method</span>
 
         <span class="c1"># Return an identical data-block.</span>
         <span class="k">return</span> <span class="n">new_object</span></div>

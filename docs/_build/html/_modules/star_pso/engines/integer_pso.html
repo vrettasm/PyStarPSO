@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>star_pso.engines.integer_pso &mdash; StarPSO 0.2.1 documentation</title>
+  <title>star_pso.engines.integer_pso &mdash; StarPSO 0.2.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=37f418d5"></script>
+      <script src="../../../_static/documentation_options.js?v=000c92bf"></script>
       <script src="../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -87,7 +87,7 @@
 <span class="sd">    License: GPL-3</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">rint</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">rint</span><span class="p">,</span> <span class="n">array_equal</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">NDArray</span><span class="p">,</span> <span class="n">ArrayLike</span><span class="p">)</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">star_pso.engines.generic_pso</span><span class="w"> </span><span class="kn">import</span> <span class="n">GenericPSO</span>
@@ -108,6 +108,9 @@
 <span class="sd">    similarly to the StandardPSO, but rounds the positions to the nearest integer.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="c1"># Empty slots declaration to avoid dict creation.</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x_min</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">x_max</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Default initializer of the IntegerPSO class.</span>
@@ -119,6 +122,14 @@
 
         <span class="c1"># Call the super initializer with the input parameters.</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">lower_bound</span><span class="o">=</span><span class="n">x_min</span><span class="p">,</span> <span class="n">upper_bound</span><span class="o">=</span><span class="n">x_max</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+        <span class="c1"># Ensure bounds are exact integers without altering them.</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">array_equal</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lower_bound</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lower_bound</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span> <span class="ow">and</span>
+                <span class="n">array_equal</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">upper_bound</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">upper_bound</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: &quot;</span>
+                             <span class="sa">f</span><span class="s2">&quot;&#39;x_min&#39; and &#39;x_max&#39; must contain integer values.&quot;</span>
+            <span class="p">)</span>
+        <span class="c1"># _end_if_</span>
 
         <span class="c1"># Update the items placeholder with the bounds range.</span>
         <span class="c1"># Note that the bounds are validated (normalized) in</span>
@@ -139,14 +150,22 @@
 
 <span class="sd">        :return: None.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Round the new positions and convert them to type int.</span>
-        <span class="n">new_positions</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">rint</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">positions_as_array</span><span class="p">()</span> <span class="o">+</span>
-                                      <span class="bp">self</span><span class="o">.</span><span class="n">_velocities</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+        <span class="c1"># Get the swarm positions (as they are in float).</span>
+        <span class="n">new_pos_float</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">positions_as_array</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+
+        <span class="c1"># In-place increment with the velocities.</span>
+        <span class="n">new_pos_float</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_velocities</span>
+
+        <span class="c1"># Round them in-place.</span>
+        <span class="n">rint</span><span class="p">(</span><span class="n">new_pos_float</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">new_pos_float</span><span class="p">)</span>
+
+        <span class="c1"># Finally convert them to int.</span>
+        <span class="n">new_positions</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_pos_float</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
 
         <span class="c1"># Ensure the particle stays within bounds.</span>
         <span class="n">reflect_boundary_in_place</span><span class="p">(</span><span class="n">new_positions</span><span class="p">,</span>
-                                  <span class="bp">self</span><span class="o">.</span><span class="n">lower_bound</span><span class="p">,</span>
-                                  <span class="bp">self</span><span class="o">.</span><span class="n">upper_bound</span><span class="p">)</span>
+                                  <span class="bp">self</span><span class="o">.</span><span class="n">lower_bound</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span>
+                                  <span class="bp">self</span><span class="o">.</span><span class="n">upper_bound</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span>
 
         <span class="c1"># Update all particle positions.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">set_positions</span><span class="p">(</span><span class="n">new_positions</span><span class="p">)</span></div>
@@ -170,7 +189,7 @@
         <span class="c1"># Generate initial particle velocities scaled by the search</span>
         <span class="c1"># space range. E.g.: initial velocity is bounded by +/- 10%</span>
         <span class="c1"># of the total range.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_velocities</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">GenericPSO</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_velocities</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span>
             <span class="n">low</span><span class="o">=-</span><span class="mf">0.1</span> <span class="o">*</span> <span class="n">space_range</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">0.1</span> <span class="o">*</span> <span class="n">space_range</span><span class="p">,</span>
             <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_rows</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_cols</span><span class="p">)</span>
         <span class="p">)</span></div>
@@ -179,7 +198,7 @@
 
 <div class="viewcode-block" id="IntegerPSO.generate_random_positions">
 <a class="viewcode-back" href="../../../star_pso.engines.html#star_pso.engines.integer_pso.IntegerPSO.generate_random_positions">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">generate_random_positions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_random_positions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reset</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Generate the population of particles positions by sampling</span>
 <span class="sd">        uniformly random integer numbers within the [x_min, x_max]</span>
@@ -187,10 +206,10 @@
 
 <span class="sd">        :return: None.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Cast bounds to int to ensure compatibility</span>
-        <span class="c1"># with rng.integers function.</span>
-        <span class="n">lo</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lower_bound</span><span class="p">)</span>
-        <span class="n">hi</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">upper_bound</span><span class="p">)</span>
+        <span class="c1"># Cast bounds to int to ensure</span>
+        <span class="c1"># compatibility with integers.</span>
+        <span class="n">lo</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lower_bound</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+        <span class="n">hi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">upper_bound</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
 
         <span class="c1"># Generate positions: Int(x_min, x_max) with</span>
         <span class="c1"># equal (uniform) probability for all values.</span>
@@ -199,28 +218,13 @@
             <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_rows</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_cols</span><span class="p">)</span>
         <span class="p">)</span>
 
-        <span class="c1"># Assign the new positions in the swarm.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">set_positions</span><span class="p">(</span><span class="n">integer_positions</span><span class="p">)</span></div>
-
-    <span class="c1"># _end_def_</span>
-
-<div class="viewcode-block" id="IntegerPSO.reset_all">
-<a class="viewcode-back" href="../../../star_pso.engines.html#star_pso.engines.integer_pso.IntegerPSO.reset_all">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">reset_all</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Resets the particle positions, velocities</span>
-<span class="sd">        and clear all the statistics dictionary.</span>
-
-<span class="sd">        :return: None.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Reset particle velocities.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">generate_random_velocities</span><span class="p">()</span>
-
-        <span class="c1"># Generate random integer positions.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">generate_random_positions</span><span class="p">()</span>
-
-        <span class="c1"># Clear all the internal bookkeeping.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">clear_all</span><span class="p">()</span></div>
+        <span class="c1"># Check the flag.</span>
+        <span class="k">if</span> <span class="n">reset</span><span class="p">:</span>
+            <span class="c1"># Reset everything.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">reset_positions</span><span class="p">(</span><span class="n">integer_positions</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Assign the new positions in the swarm.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">set_positions</span><span class="p">(</span><span class="n">integer_positions</span><span class="p">)</span></div>
 
     <span class="c1"># _end_def_</span>
 

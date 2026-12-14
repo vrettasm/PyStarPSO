@@ -6,14 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Engines &mdash; StarPSO 0.2.1 documentation</title>
+  <title>Engines &mdash; StarPSO 0.2.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=37f418d5"></script>
+      <script src="_static/documentation_options.js?v=000c92bf"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -236,7 +236,7 @@ the particles.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="star_pso.engines.binary_pso.BinaryPSO.generate_random_positions">
-<span class="sig-name descname"><span class="pre">generate_random_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/binary_pso.html#BinaryPSO.generate_random_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.binary_pso.BinaryPSO.generate_random_positions" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">generate_random_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/binary_pso.html#BinaryPSO.generate_random_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.binary_pso.BinaryPSO.generate_random_positions" title="Link to this definition"></a></dt>
 <dd><p>Generate the population of particles positions by
 sampling discrete binary random numbers within the
 {0, 1} set.</p>
@@ -252,18 +252,6 @@ sampling discrete binary random numbers within the
 <span class="sig-name descname"><span class="pre">generate_random_velocities</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/binary_pso.html#BinaryPSO.generate_random_velocities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.binary_pso.BinaryPSO.generate_random_velocities" title="Link to this definition"></a></dt>
 <dd><p>Generate the population of velocities by sampling uniformly
 random numbers within predefined lower and upper bounds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="star_pso.engines.binary_pso.BinaryPSO.reset_all">
-<span class="sig-name descname"><span class="pre">reset_all</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/binary_pso.html#BinaryPSO.reset_all"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.binary_pso.BinaryPSO.reset_all" title="Link to this definition"></a></dt>
-<dd><p>Resets the particle positions, velocities
-and clear all the statistics dictionary.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None.</p>
@@ -305,10 +293,10 @@ and clear all the statistics dictionary.</p>
 the logistic values of input array ‘x’.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>x</strong> – a numpy array with the input values.</p>
+<dd class="field-odd"><p><strong>x</strong> – a NumPy array with the input values.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>the numpy array with the logistic values.</p>
+<dd class="field-even"><p>the NumPy array with the logistic values.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -347,25 +335,8 @@ optimization algorithm with weighted mean best position”, Applied Mathematics
 and Computation vol. 205 pp: 751–759, doi: 10.1016/j.amc.2008.05.135.</p></li>
 </ul>
 <dl class="py method">
-<dt class="sig sig-object py" id="star_pso.engines.quantum_pso.QuantumPSO.calculate_spread">
-<span class="sig-name descname"><span class="pre">calculate_spread</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="_modules/star_pso/engines/quantum_pso.html#QuantumPSO.calculate_spread"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.quantum_pso.QuantumPSO.calculate_spread" title="Link to this definition"></a></dt>
-<dd><p>Calculates a spread measure for the particle positions
-using the normalized median Euclidean distance.</p>
-<p>A value close to ‘0’ indicates the swarm is converging
-to a single value. On the contrary a value close to ‘1’
-indicates the swarm is still  spread around the search
-space.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>an estimated measure (float) for the spread of
-the particles.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="star_pso.engines.quantum_pso.QuantumPSO.generate_random_positions">
-<span class="sig-name descname"><span class="pre">generate_random_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/quantum_pso.html#QuantumPSO.generate_random_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.quantum_pso.QuantumPSO.generate_random_positions" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">generate_random_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/quantum_pso.html#QuantumPSO.generate_random_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.quantum_pso.QuantumPSO.generate_random_positions" title="Link to this definition"></a></dt>
 <dd><p>Generate the population of particles positions by
 sampling uniform random numbers within the limits.</p>
 <dl class="field-list simple">
@@ -380,18 +351,6 @@ sampling uniform random numbers within the limits.</p>
 <span class="sig-name descname"><span class="pre">generate_random_velocities</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/quantum_pso.html#QuantumPSO.generate_random_velocities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.quantum_pso.QuantumPSO.generate_random_velocities" title="Link to this definition"></a></dt>
 <dd><p>Generate the population of velocities by sampling uniformly
 random numbers within predefined lower and upper bounds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="star_pso.engines.quantum_pso.QuantumPSO.reset_all">
-<span class="sig-name descname"><span class="pre">reset_all</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/quantum_pso.html#QuantumPSO.reset_all"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.quantum_pso.QuantumPSO.reset_all" title="Link to this definition"></a></dt>
-<dd><p>Resets the particle positions, velocities
-and clear all the statistics dictionary.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None.</p>
@@ -460,25 +419,8 @@ Intelligence Symposium. SIS’03 (Cat. No.03EX706), Indianapolis, IN, USA, 2003,
 pp. 80-87, doi: 10.1109/SIS.2003.1202251.</p></li>
 </ul>
 <dl class="py method">
-<dt class="sig sig-object py" id="star_pso.engines.bare_bones_pso.BareBonesPSO.calculate_spread">
-<span class="sig-name descname"><span class="pre">calculate_spread</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="_modules/star_pso/engines/bare_bones_pso.html#BareBonesPSO.calculate_spread"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.bare_bones_pso.BareBonesPSO.calculate_spread" title="Link to this definition"></a></dt>
-<dd><p>Calculates a spread measure for the particle positions
-using the normalized median Euclidean distance.</p>
-<p>A value close to ‘0’ indicates the swarm is converging
-to a single value. On the contrary a value close to ‘1’
-indicates the swarm is still  spread around the search
-space.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>an estimated measure (float) for the spread of
-the particles.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="star_pso.engines.bare_bones_pso.BareBonesPSO.generate_random_positions">
-<span class="sig-name descname"><span class="pre">generate_random_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/bare_bones_pso.html#BareBonesPSO.generate_random_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.bare_bones_pso.BareBonesPSO.generate_random_positions" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">generate_random_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/bare_bones_pso.html#BareBonesPSO.generate_random_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.bare_bones_pso.BareBonesPSO.generate_random_positions" title="Link to this definition"></a></dt>
 <dd><p>Generate the population of particles positions by
 sampling uniform random numbers within the limits.</p>
 <dl class="field-list simple">
@@ -493,18 +435,6 @@ sampling uniform random numbers within the limits.</p>
 <span class="sig-name descname"><span class="pre">generate_random_velocities</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/bare_bones_pso.html#BareBonesPSO.generate_random_velocities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.bare_bones_pso.BareBonesPSO.generate_random_velocities" title="Link to this definition"></a></dt>
 <dd><p>Generate the population of velocities by sampling uniformly
 random numbers within predefined lower and upper bounds.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="star_pso.engines.bare_bones_pso.BareBonesPSO.reset_all">
-<span class="sig-name descname"><span class="pre">reset_all</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/bare_bones_pso.html#BareBonesPSO.reset_all"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.bare_bones_pso.BareBonesPSO.reset_all" title="Link to this definition"></a></dt>
-<dd><p>Resets the particle positions, velocities
-and clear all the statistics dictionary.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None.</p>
@@ -593,7 +523,7 @@ the particles.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="star_pso.engines.categorical_pso.CategoricalPSO.generate_random_positions">
-<span class="sig-name descname"><span class="pre">generate_random_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/categorical_pso.html#CategoricalPSO.generate_random_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.categorical_pso.CategoricalPSO.generate_random_positions" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">generate_random_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/categorical_pso.html#CategoricalPSO.generate_random_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.categorical_pso.CategoricalPSO.generate_random_positions" title="Link to this definition"></a></dt>
 <dd><p>Generate the population of particles positions
 by setting their probabilities to 1/L (for all
 possible L states).</p>
@@ -609,18 +539,6 @@ possible L states).</p>
 <span class="sig-name descname"><span class="pre">generate_random_velocities</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/categorical_pso.html#CategoricalPSO.generate_random_velocities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.categorical_pso.CategoricalPSO.generate_random_velocities" title="Link to this definition"></a></dt>
 <dd><p>Generates random uniform velocities
 for the categorical variable positions.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="star_pso.engines.categorical_pso.CategoricalPSO.reset_all">
-<span class="sig-name descname"><span class="pre">reset_all</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/categorical_pso.html#CategoricalPSO.reset_all"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.categorical_pso.CategoricalPSO.reset_all" title="Link to this definition"></a></dt>
-<dd><p>Resets the particle positions, velocities
-and clear all the statistics dictionary.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None.</p>
@@ -657,13 +575,11 @@ same valid set of values.</p>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="star_pso.engines.categorical_pso.CategoricalPSO.size_of_sets">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">size_of_sets</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#star_pso.engines.categorical_pso.CategoricalPSO.size_of_sets" title="Link to this definition"></a></dt>
-<dd><p>Compile a list with the sizes of the valid sets.
-To avoid recomputing the list over and over again
-we decorate it with &#64;cached_property.</p>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">size_of_sets</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#star_pso.engines.categorical_pso.CategoricalPSO.size_of_sets" title="Link to this definition"></a></dt>
+<dd><p>Return the precomputed sizes of the valid sets.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>a list with the sizes of the valid sets.</p>
+<dd class="field-odd"><p>a tuple[int] with the sizes.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -772,11 +688,16 @@ the PSO parameters.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="star_pso.engines.generic_pso.GenericPSO.calculate_spread">
 <span class="sig-name descname"><span class="pre">calculate_spread</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="_modules/star_pso/engines/generic_pso.html#GenericPSO.calculate_spread"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.generic_pso.GenericPSO.calculate_spread" title="Link to this definition"></a></dt>
-<dd><p>Calculates a measure of how spread are the particle
-positions, according to the specific type of PSO.</p>
+<dd><p>Calculates a spread measure for the particle positions
+using the normalized median Euclidean distance.</p>
+<p>A value close to ‘0’ indicates the swarm is converging
+to a single value. On the contrary a value close to ‘1’
+indicates the swarm is still  spread around the search
+space.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
+<dd class="field-odd"><p>an estimated measure (float) for the spread of
+the particles.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -871,13 +792,17 @@ that only the current position is used.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="star_pso.engines.generic_pso.GenericPSO.generate_random_positions">
-<span class="sig-name descname"><span class="pre">generate_random_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/generic_pso.html#GenericPSO.generate_random_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.generic_pso.GenericPSO.generate_random_positions" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">generate_random_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/generic_pso.html#GenericPSO.generate_random_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.generic_pso.GenericPSO.generate_random_positions" title="Link to this definition"></a></dt>
 <dd><p>Generate a population of random positions for the particles.
 Each different class that inherits from here should know how
 to implement it.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>reset</strong> – if True, also resets historical best positions
+and values.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1012,10 +937,10 @@ found.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="star_pso.engines.generic_pso.GenericPSO.reset_all">
 <span class="sig-name descname"><span class="pre">reset_all</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/generic_pso.html#GenericPSO.reset_all"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.generic_pso.GenericPSO.reset_all" title="Link to this definition"></a></dt>
-<dd><p>Resets the particle positions, velocities
-and the  statistics dictionary. Since the
-various implementations vary  this method
-should be implemented separately.</p>
+<dd><p>Resets the particle positions, velocities,
+and clears the statistics dictionary.</p>
+<p>Since the various implementations may vary
+this method could be overwritten.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None.</p>
@@ -1023,15 +948,15 @@ should be implemented separately.</p>
 </dl>
 </dd></dl>
 
-<dl class="py attribute">
+<dl class="py property">
 <dt class="sig sig-object py" id="star_pso.engines.generic_pso.GenericPSO.rng">
-<span class="sig-name descname"><span class="pre">rng</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Generator</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Generator(PCG64)</span> <span class="pre">at</span> <span class="pre">0x1314E84A0</span></em><a class="headerlink" href="#star_pso.engines.generic_pso.GenericPSO.rng" title="Link to this definition"></a></dt>
-<dd><p>Random Number Generator for the whole class.</p>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">rng</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Generator</span></em><a class="headerlink" href="#star_pso.engines.generic_pso.GenericPSO.rng" title="Link to this definition"></a></dt>
+<dd><p>Accessor of the instance Random Number Generator.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="star_pso.engines.generic_pso.GenericPSO.run">
-<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="star_pso.utils.html#star_pso.utils.auxiliary.RunConfig" title="star_pso.utils.auxiliary.RunConfig"><span class="pre">RunConfig</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/generic_pso.html#GenericPSO.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.generic_pso.GenericPSO.run" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="star_pso.utils.html#star_pso.utils.run_config.RunConfig" title="star_pso.utils.run_config.RunConfig"><span class="pre">RunConfig</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/generic_pso.html#GenericPSO.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.generic_pso.GenericPSO.run" title="Link to this definition"></a></dt>
 <dd><p>Main method of the GenericPSO class that implements
 the optimization routine.</p>
 <dl class="field-list simple">
@@ -1046,7 +971,7 @@ the optimization routine.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="star_pso.engines.generic_pso.GenericPSO.set_seed">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">set_seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">new_seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/generic_pso.html#GenericPSO.set_seed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.generic_pso.GenericPSO.set_seed" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">set_seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">new_seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/generic_pso.html#GenericPSO.set_seed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.generic_pso.GenericPSO.set_seed" title="Link to this definition"></a></dt>
 <dd><p>Sets a new seed for the random number generator.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1171,7 +1096,7 @@ the particles.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="star_pso.engines.integer_pso.IntegerPSO.generate_random_positions">
-<span class="sig-name descname"><span class="pre">generate_random_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/integer_pso.html#IntegerPSO.generate_random_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.integer_pso.IntegerPSO.generate_random_positions" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">generate_random_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/integer_pso.html#IntegerPSO.generate_random_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.integer_pso.IntegerPSO.generate_random_positions" title="Link to this definition"></a></dt>
 <dd><p>Generate the population of particles positions by sampling
 uniformly random integer numbers within the [x_min, x_max]
 bounds.</p>
@@ -1189,18 +1114,6 @@ bounds.</p>
 random numbers within predefined bounds that depend on the
 search space range. In this case we fix that to +/-10 % of
 the total range.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="star_pso.engines.integer_pso.IntegerPSO.reset_all">
-<span class="sig-name descname"><span class="pre">reset_all</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/integer_pso.html#IntegerPSO.reset_all"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.integer_pso.IntegerPSO.reset_all" title="Link to this definition"></a></dt>
-<dd><p>Resets the particle positions, velocities
-and clear all the statistics dictionary.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None.</p>
@@ -1282,13 +1195,17 @@ the particles.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="star_pso.engines.jack_of_all_trades_pso.JackOfAllTradesPSO.generate_random_positions">
-<span class="sig-name descname"><span class="pre">generate_random_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/jack_of_all_trades_pso.html#JackOfAllTradesPSO.generate_random_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.jack_of_all_trades_pso.JackOfAllTradesPSO.generate_random_positions" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">generate_random_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/jack_of_all_trades_pso.html#JackOfAllTradesPSO.generate_random_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.jack_of_all_trades_pso.JackOfAllTradesPSO.generate_random_positions" title="Link to this definition"></a></dt>
 <dd><p>Generate random positions for the population
 of particles, by calling the btype dependent
 reset methods of each data block.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>reset</strong> – if True, also clears historical
+best positions and function values.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1297,18 +1214,6 @@ reset methods of each data block.</p>
 <dt class="sig sig-object py" id="star_pso.engines.jack_of_all_trades_pso.JackOfAllTradesPSO.generate_random_velocities">
 <span class="sig-name descname"><span class="pre">generate_random_velocities</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/jack_of_all_trades_pso.html#JackOfAllTradesPSO.generate_random_velocities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.jack_of_all_trades_pso.JackOfAllTradesPSO.generate_random_velocities" title="Link to this definition"></a></dt>
 <dd><p>Generates random uniform velocities for the data blocks.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="star_pso.engines.jack_of_all_trades_pso.JackOfAllTradesPSO.reset_all">
-<span class="sig-name descname"><span class="pre">reset_all</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/jack_of_all_trades_pso.html#JackOfAllTradesPSO.reset_all"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.jack_of_all_trades_pso.JackOfAllTradesPSO.reset_all" title="Link to this definition"></a></dt>
-<dd><p>Resets the particle positions, velocities
-and clear all the statistics dictionary.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None.</p>
@@ -1411,30 +1316,17 @@ In Proceedings of the IEEE World Congress on Computational Intelligence,
 Anchorage, AK, USA, 4–9 May 1998; pp. 69–73.</p></li>
 </ul>
 <dl class="py method">
-<dt class="sig sig-object py" id="star_pso.engines.standard_pso.StandardPSO.calculate_spread">
-<span class="sig-name descname"><span class="pre">calculate_spread</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="_modules/star_pso/engines/standard_pso.html#StandardPSO.calculate_spread"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.standard_pso.StandardPSO.calculate_spread" title="Link to this definition"></a></dt>
-<dd><p>Calculates a spread measure for the particle positions
-using the normalized median Euclidean distance.</p>
-<p>A value close to ‘0’ indicates the swarm is converging
-to a single value. On the contrary a value close to ‘1’
-indicates the swarm is still  spread around the search
-space.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>an estimated measure (float) for the spread of
-the particles.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="star_pso.engines.standard_pso.StandardPSO.generate_random_positions">
-<span class="sig-name descname"><span class="pre">generate_random_positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/standard_pso.html#StandardPSO.generate_random_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.standard_pso.StandardPSO.generate_random_positions" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">generate_random_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/standard_pso.html#StandardPSO.generate_random_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.standard_pso.StandardPSO.generate_random_positions" title="Link to this definition"></a></dt>
 <dd><p>Generate the population of particles positions by sampling
 uniformly random numbers within the [x_min, x_max] bounds.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>reset</strong> – if True, also resets historical best positions
+and values.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1446,17 +1338,6 @@ uniformly random numbers within the [x_min, x_max] bounds.</p>
 random numbers within predefined bounds that depend on the
 search space range. In this case we fix that to +/-10 % of
 the total range.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="star_pso.engines.standard_pso.StandardPSO.reset_all">
-<span class="sig-name descname"><span class="pre">reset_all</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/star_pso/engines/standard_pso.html#StandardPSO.reset_all"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.engines.standard_pso.StandardPSO.reset_all" title="Link to this definition"></a></dt>
-<dd><p>Resets the particle positions, velocities and the statistics dictionary.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>None.</p>
@@ -1480,6 +1361,7 @@ the total range.</p>
 </section>
 <section id="module-star_pso.engines">
 <span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-star_pso.engines" title="Link to this heading"></a></h2>
+<p>Logging information.</p>
 </section>
 </section>
 
