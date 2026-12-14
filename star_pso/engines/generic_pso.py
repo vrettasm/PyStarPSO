@@ -488,7 +488,9 @@ class GenericPSO:
         # not mutate the swarm's internal state.
         positions: list | NDArray = (
             self._swarm.positions_as_array()
-            if use_array else self._swarm.positions_as_list()
+            if use_array else [
+                deepcopy(p.position) for p in self._swarm.population
+            ]
         )
 
         # Compute the boolean flag.
