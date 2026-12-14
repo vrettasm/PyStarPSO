@@ -162,6 +162,21 @@ class Particle:
         self._value = new_value
     # _end_def_
 
+    def reset(self, new_position: ArrayLike) -> None:
+        """
+        Resets the particle's current and historical best
+        positions and clears function values back to -inf.
+
+        :param new_position: (ArrayLike) new initial position.
+
+        :return: None.
+        """
+        copy_to(self._position, new_position)
+        copy_to(self._best_position, new_position)
+        self._value = -inf
+        self._best_value = -inf
+    # _end_def_
+
     def __deepcopy__(self, memo: dict) -> Particle:
         """
         This custom method overrides the default deepcopy method.
