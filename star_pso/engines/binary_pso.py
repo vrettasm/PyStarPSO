@@ -25,10 +25,9 @@ from numpy.typing import NDArray
 
 from star_pso.utils import VOptions
 from star_pso.engines.generic_pso import GenericPSO
-from star_pso.utils.auxiliary import (reflect_boundary_in_place,
-                                      nb_median_hamming_distance)
+from star_pso.utils.auxiliary import nb_median_hamming_distance
 
-@njit(cache=True, nogil=True, fastmath=True)
+@njit(cache=True, fastmath=True)
 def fast_logistic(x: NDArray) -> NDArray:
     """
     Local auxiliary function that is used to compute
@@ -59,6 +58,9 @@ class BinaryPSO(GenericPSO):
       pp: 4104–4108.
     """
 
+    # Empty slots declaration to avoid dict creation.
+    __slots__ = ()
+
     def __init__(self, v_min: float = -10.0, v_max: float = 10.0, **kwargs) -> None:
         """
         Default initializer of the BinaryPSO class.
@@ -87,10 +89,11 @@ class BinaryPSO(GenericPSO):
         # Call the method of the parent class.
         super().update_velocities(params)
 
-        # Reflect velocities in [v_min, v_max].
-        reflect_boundary_in_place(self._velocities,
-                                  self.lower_bound,
-                                  self.upper_bound)
+        # Clamp velocities in [v_min, v_max].
+        np.clip(self._velocities,
+                self.lower_bound,
+                self.upper_bound,
+                out=self._velocities)
     # _end_def_
 
     def update_positions(self) -> None:
@@ -105,8 +108,8 @@ class BinaryPSO(GenericPSO):
         # Generate random values and compare them in one step.
         # This creates a boolean array. Then cast it to uint8.
         new_positions: NDArray = (
-                logistic_values > GenericPSO.rng.random(size=logistic_values.shape,
-                                                        dtype=float)
+                logistic_values > self.rng.random(size=logistic_values.shape,
+                                                  dtype=float)
         ).astype(np.uint8)
 
         # Update all particle positions.
@@ -120,14 +123,14 @@ class BinaryPSO(GenericPSO):
 
         :return: None.
         """
-        # Generate uniform FLOAT positions U(x_min, x_max).
-        self._velocities: NDArray = GenericPSO.rng.uniform(
+        # Generate uniform FLOAT positions U(v_min, v_max).
+        self._velocities: NDArray = self.rng.uniform(
             low=self.lower_bound, high=self.upper_bound,
             size=(self.n_rows, self.n_cols)
         )
     # _end_def_
 
-    def generate_random_positions(self) -> None:
+    def generate_random_positions(self, reset: bool = False) -> None:
         """
         Generate the population of particles positions by
         sampling discrete binary random numbers within the
@@ -136,13 +139,18 @@ class BinaryPSO(GenericPSO):
         :return: None.
         """
         # Generate random BINARY positions Bin(0, 1).
-        binary_positions: NDArray = GenericPSO.rng.integers(
+        binary_positions: NDArray = self.rng.integers(
             low=0, high=2, size=(self.n_rows, self.n_cols),
             dtype=np.uint8
         )
 
-        # Assign the new positions in the swarm.
-        self.swarm.set_positions(binary_positions)
+        # Check the flag.
+        if reset:
+            # Reset everything.
+            self.swarm.reset_positions(binary_positions)
+        else:
+            # Then assign them as new positions.
+            self.swarm.set_positions(binary_positions)
     # _end_def_
 
     def calculate_spread(self) -> float:
