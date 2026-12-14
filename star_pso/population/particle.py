@@ -198,16 +198,16 @@ class Particle:
         memo[id(self)] = new_object
 
         # Deep copy the position vector.
-        setattr(new_object, "_position", deepcopy(self._position, memo))
+        new_object._position = deepcopy(self._position, memo)
 
         # Deep copy the best position vector.
-        setattr(new_object, "_best_position", deepcopy(self._best_position, memo))
+        new_object._best_position = deepcopy(self._best_position, memo)
 
         # Simply copy the value (float).
-        setattr(new_object, "_value", self._value)
+        new_object._value = self._value
 
         # Simply copy the best value (float).
-        setattr(new_object, "_best_value", self._best_value)
+        new_object._best_value = self._best_value
 
         # Return an identical particle.
         return new_object
