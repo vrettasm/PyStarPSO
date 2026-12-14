@@ -640,6 +640,13 @@ class GenericPSO:
                  its function value and the iteration it was
                  found.
         """
+        # Sanity check.
+        if not self._stats["f_opt"]:
+            raise RuntimeError(f"{self.__class__.__name__}: "
+                               f"No optimization statistics available. "
+                               f"Call run() first.")
+        # _end_if_
+
         # Find the index of the maximum value.
         i_opt: int = np_argmax(self._stats["f_opt"])
 
