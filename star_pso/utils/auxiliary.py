@@ -92,9 +92,15 @@ class RunConfig:
     f_tol: Optional[float] = None
     '''
     Tolerance in the difference between the optimal function value
-    of two consecutive iterations. It is used to determine the convergence
-    of the swarm. If this value is None (default) then the algorithm will
-    terminate using the max_it value.
+    of consecutive iterations. Used with 'f_tol_patience' to determine
+    convergence. If this value is None (default) then the algorithm
+    will terminate using the max_it value.
+    '''
+
+    f_tol_patience: int = 10
+    '''
+    Number of consecutive iterations the optimal value must remain
+    within 'f_tol' before declaring convergence. Default is 10.
     '''
 
     f_max_eval: Optional[int] = None
