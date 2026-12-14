@@ -59,6 +59,9 @@ class JackOfAllTradesPSO(GenericPSO):
         encapsulates the data and the functionality of each variable type.
     """
 
+    # Empty slots declaration to avoid dict creation.
+    __slots__ = ()
+
     def __init__(self, permutation_mode: bool = False, **kwargs) -> None:
         """
         Default initializer of the JackOfAllTradesPSO class.
