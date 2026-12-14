@@ -44,8 +44,9 @@ from joblib import Parallel, delayed
 # Custom code imports.
 from star_pso.engines import logger
 from star_pso.utils import VOptions
+from star_pso.utils.run_config import RunConfig
 from star_pso.population.swarm import Swarm, SwarmParticle
-from star_pso.utils.auxiliary import (RunConfig, SpecialMode,
+from star_pso.utils.auxiliary import (SpecialMode,
                                       linear_rank_probabilities,
                                       nb_median_euclidean_distance,
                                       nb_clip_item, nb_cdist, time_it)
