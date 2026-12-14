@@ -233,6 +233,7 @@ class RunConfig:
         # Check integer parameters.
         self._check_int_positive("max_it", self.max_it)
         self._check_int_positive("f_max_eval", self.f_max_eval)
+        self._check_int_positive("f_tol_patience", self.f_tol_patience)
 
         # Check float parameters.
         self._check_float_non_negative("f_tol", self.f_tol)
