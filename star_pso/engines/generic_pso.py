@@ -827,10 +827,15 @@ class GenericPSO:
                                             params.c2,
                                             size=v_shape)
 
-        # Generate and apply social component.
-        self._velocities += GenericPSO.rng.uniform(
-            0.0, params.c2, size=self._velocities.shape
-        ) * (l_best - x_current)
+        # Subtract social: (l_best - x_current).
+        diff_social: NDArray = np.subtract(l_best,
+                                           x_current,
+                                           dtype=np.float64)
+        # Multiply in-place.
+        diff_social *= rand_c2
+
+        # Final update the new velocity equations (in-place).
+        self._velocities += diff_social
     # _end_def_
 
     def update_positions(self) -> None:
