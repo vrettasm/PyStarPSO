@@ -15,7 +15,7 @@ Metadata:
     License: GPL-3
 """
 
-from numpy import rint
+from numpy import rint, array_equal
 from numpy.typing import (NDArray, ArrayLike)
 
 from star_pso.engines.generic_pso import GenericPSO
@@ -34,6 +34,9 @@ class IntegerPSO(GenericPSO):
     similarly to the StandardPSO, but rounds the positions to the nearest integer.
     """
 
+    # Empty slots declaration to avoid dict creation.
+    __slots__ = ()
+
     def __init__(self, x_min: ArrayLike, x_max: ArrayLike, **kwargs) -> None:
         """
         Default initializer of the IntegerPSO class.
@@ -45,6 +48,14 @@ class IntegerPSO(GenericPSO):
 
         # Call the super initializer with the input parameters.
         super().__init__(lower_bound=x_min, upper_bound=x_max, **kwargs)
+
+        # Ensure bounds are exact integers without altering them.
+        if not (array_equal(self.lower_bound, self.lower_bound.astype(int)) and
+                array_equal(self.upper_bound, self.upper_bound.astype(int))):
+            raise ValueError(f"{self.__class__.__name__}: "
+                             f"'x_min' and 'x_max' must contain integer values."
+            )
+        # _end_if_
 
         # Update the items placeholder with the bounds range.
         # Note that the bounds are validated (normalized) in
@@ -77,8 +88,8 @@ class IntegerPSO(GenericPSO):
 
         # Ensure the particle stays within bounds.
         reflect_boundary_in_place(new_positions,
-                                  self.lower_bound,
-                                  self.upper_bound)
+                                  self.lower_bound.astype(int),
+                                  self.upper_bound.astype(int))
 
         # Update all particle positions.
         self.swarm.set_positions(new_positions)
@@ -99,13 +110,13 @@ class IntegerPSO(GenericPSO):
         # Generate initial particle velocities scaled by the search
         # space range. E.g.: initial velocity is bounded by +/- 10%
         # of the total range.
-        self._velocities: NDArray = GenericPSO.rng.uniform(
+        self._velocities: NDArray = self.rng.uniform(
             low=-0.1 * space_range, high=0.1 * space_range,
             size=(self.n_rows, self.n_cols)
         )
     # _end_def_
 
-    def generate_random_positions(self) -> None:
+    def generate_random_positions(self, reset: bool = False) -> None:
         """
         Generate the population of particles positions by sampling
         uniformly random integer numbers within the [x_min, x_max]
@@ -125,8 +136,13 @@ class IntegerPSO(GenericPSO):
             size=(self.n_rows, self.n_cols)
         )
 
-        # Assign the new positions in the swarm.
-        self.swarm.set_positions(integer_positions)
+        # Check the flag.
+        if reset:
+            # Reset everything.
+            self.swarm.reset_positions(integer_positions)
+        else:
+            # Assign the new positions in the swarm.
+            self.swarm.set_positions(integer_positions)
     # _end_def_
 
     def calculate_spread(self) -> float:
