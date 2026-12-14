@@ -85,21 +85,29 @@ class StandardPSO(GenericPSO):
         self.swarm.set_positions(new_positions)
     # _end_def_
 
-    def generate_random_positions(self) -> None:
+    def generate_random_positions(self, reset: bool = False) -> None:
         """
         Generate the population of particles positions by sampling
         uniformly random numbers within the [x_min, x_max] bounds.
 
+        :param reset: if True, also resets historical best positions
+                      and values.
+
         :return: None.
         """
         # Generate uniform FLOAT positions U(x_min, x_max).
-        uniform_positions: NDArray = GenericPSO.rng.uniform(
+        uniform_positions: NDArray = self.rng.uniform(
             low=self.lower_bound, high=self.upper_bound,
             size=(self.n_rows, self.n_cols)
         )
 
-        # Assign the new positions in the swarm.
-        self.swarm.set_positions(uniform_positions)
+        # Check the flag.
+        if reset:
+            # Reset everything.
+            self.swarm.reset_positions(uniform_positions)
+        else:
+            # Assign the new positions in the swarm.
+            self.swarm.set_positions(uniform_positions)
     # _end_def_
 
     def generate_random_velocities(self) -> None:
