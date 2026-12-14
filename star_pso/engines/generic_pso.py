@@ -630,6 +630,9 @@ class GenericPSO:
         # Clear function counter.
         self._f_evals = 0
 
+        # Clear iteration.
+        self._iteration = 0
+
         # Log the clearing.
         logger.debug(
             "%s 'f_eval_counter' and 'stats' dictionary have been cleared.",
