@@ -344,7 +344,7 @@ class DataBlock:
 
         :param kwargs: contains the required parameters.
 
-        :return: a new random (integer) position.
+        :return: a new array like with equal probabilities.
         """
         # Get the number of variables.
         n_vars: int = kwargs["n_vars"]
