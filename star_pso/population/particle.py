@@ -173,6 +173,8 @@ class Particle:
         """
         # Copy to the position.
         copy_to(self._position, new_position)
+
+        # Copy to the best_position.
         copy_to(self._best_position, new_position)
         self._value = -inf
         self._best_value = -inf
