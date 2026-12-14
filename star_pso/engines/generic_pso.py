@@ -135,7 +135,7 @@ class GenericPSO:
     __slots__ = ("_swarm", "_velocities", "_objective_func", "_upper_bound",
                  "_lower_bound", "_stats", "_items", "_f_evals", "_n_cpus",
                  "_n_rows", "_n_cols", "_special_mode", "_iteration",
-                 "_allow_parameters_to_update")
+                 "_allow_parameters_to_update", "_rng")
 
     def __init__(self, initial_swarm: Swarm, obj_func: Callable,
                  lower_bound: ArrayLike, upper_bound: ArrayLike,
