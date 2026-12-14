@@ -43,6 +43,9 @@ class QuantumPSO(GenericPSO):
       and Computation vol. 205 pp: 751–759, doi: 10.1016/j.amc.2008.05.135.
     """
 
+    # Empty slots declaration to avoid dict creation.
+    __slots__ = ()
+
     def __init__(self, x_min: ArrayLike, x_max: ArrayLike, **kwargs) -> None:
         """
         Default initializer of the QuantumPSO class.
@@ -90,10 +93,10 @@ class QuantumPSO(GenericPSO):
         g_best: NDArray = self.swarm.best_particle().position
 
         # Pre-sample the 'phi' parameters.
-        param_phi: NDArray = GenericPSO.rng.random(size=arr_shape)
+        param_phi: NDArray = self.rng.random(size=arr_shape)
 
         # Pre-sample the 'u' parameters.
-        param_u: NDArray = GenericPSO.rng.random(size=arr_shape)
+        param_u: NDArray = self.rng.random(size=arr_shape)
 
         # Handle zero values in param_u (in-place)
         # without generating a boolean mask array.
@@ -101,49 +104,43 @@ class QuantumPSO(GenericPSO):
                 a_min=QuantumPSO.NUMPY_EPS,
                 a_max=1.0, out=param_u)
 
-        # Perform in-place operations on
-        # p_best to save memory allocation.
-        p_best *= param_phi
+        # Write (p_best * param_phi) directly into existing memory.
+        np.multiply(p_best, param_phi, out=self._velocities)
 
-        # Reuse param_phi to calculate:
-        #  (1.0 - param_phi) * g_best
-        param_phi *= -1.0
-        param_phi += 1.0
+        # Reuse param_phi in-place to compute (1.0 - param_phi) * g_best.
+        np.subtract(1.0, param_phi, out=param_phi)
         param_phi *= g_best
 
-        # p_best now holds the full cognitive component.
-        p_best += param_phi
+        # Accumulate local attractor phi into self._velocities in-place.
+        self._velocities += param_phi
 
-        # Compute the p_offset using in-place operations
-        # on existing arrays.
+        # Compute quantum step in-place using param_u and m_best.
         np.log(param_u, out=param_u)
         m_best -= x_current
+        np.abs(m_best, out=m_best)
         m_best *= param_u
         m_best *= beta_coefficient
 
-        # Generate random signs (-1.0 or 1.0) directly.
-        direction: NDArray = GenericPSO.rng.integers(0, 2,
-                                                     size=arr_shape,
-                                                     dtype=np.int8)
-        # [0, 1 -> 0, 2]
+        # Apply random {-1, +1} signs and add to self._velocities.
+        direction: NDArray = self.rng.integers(0, 2,
+                                               size=arr_shape,
+                                               dtype=np.int8)
+        # [0, 1 -> 0, 2].
         direction <<= 1
 
-        # [0, 2 -> -1, 1]
+        # [0, 2 -> -1, 1].
         direction -= 1
 
         # Apply random signs to the offset.
         m_best *= direction
 
         # Final velocity computation.
-        p_best += m_best
+        self._velocities += m_best
 
-        # Ensure we stay within limits.
-        reflect_boundary_in_place(p_best,
-                                  self.lower_bound,
-                                  self.upper_bound)
-
-        # Assign the new "velocities".
-        self._velocities = p_best
+        # Enforce search bounds in-place.
+        reflect_boundary_in_place(
+            self._velocities, self.lower_bound, self.upper_bound
+        )
     # _end_def_
 
     def update_positions(self) -> None:
@@ -164,13 +161,13 @@ class QuantumPSO(GenericPSO):
         :return: None.
         """
         # Generate uniform FLOAT positions U(x_min, x_max).
-        self._velocities: NDArray = GenericPSO.rng.uniform(
+        self._velocities: NDArray = self.rng.uniform(
             low=self.lower_bound, high=self.upper_bound,
             size=(self.n_rows, self.n_cols)
         )
     # _end_def_
 
-    def generate_random_positions(self) -> None:
+    def generate_random_positions(self, reset: bool = False) -> None:
         """
         Generate the population of particles positions by
         sampling uniform random numbers within the limits.
@@ -180,8 +177,13 @@ class QuantumPSO(GenericPSO):
         # First generate the velocities.
         self.generate_random_velocities()
 
-        # Then assign them as new positions.
-        self.swarm.set_positions(self._velocities)
+        # Check the flag.
+        if reset:
+            # Reset everything.
+            self.swarm.reset_positions(self._velocities)
+        else:
+            # Then assign them as new positions.
+            self.swarm.set_positions(self._velocities)
     # _end_def_
 
 # _end_class_
