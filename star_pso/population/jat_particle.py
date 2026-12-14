@@ -185,6 +185,39 @@ class JatParticle:
         self._best_value: float = new_value
     # _end_def_
 
+    def reset(self, new_position: list | None = None) -> None:
+        """
+        Resets the particle's current and historical best positions
+        and clears function values back to -inf.
+
+        :param new_position: (list | None) optional list of new initial
+                             positions for each data block. If None,
+                             blocks are re-initialized randomly.
+        :return: None.
+        """
+        # Check input.
+        if new_position is None:
+            for block in self._container:
+                block.reset()
+        else:
+            # Ensure the lengths are consistent.
+            if len(new_position) != len(self._container):
+                raise ValueError(
+                    f"{self.__class__.__name__}: "
+                    f"Expected {len(self._container)} positions, "
+                    f"got {len(new_position)}."
+                )
+
+            # Reset each block separatelty.
+            for block, pos in zip(self._container, new_position):
+                block.reset(pos)
+        # _end_if_
+
+        # Reset the (best) value to -inf.
+        self._value = -inf
+        self._best_value = -inf
+    # _end_def_
+
     def reset_position(self) -> None:
         """
         Iterate through all the data blocks in
