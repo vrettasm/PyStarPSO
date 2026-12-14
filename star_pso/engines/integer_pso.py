@@ -63,9 +63,17 @@ class IntegerPSO(GenericPSO):
 
         :return: None.
         """
-        # Round the new positions and convert them to type int.
-        new_positions: NDArray = rint(self.swarm.positions_as_array() +
-                                      self._velocities).astype(int)
+        # Get the swarm positions (as they are in float).
+        new_pos_float: NDArray[float] = self.swarm.positions_as_array().astype(float)
+
+        # In-place increment with the velocities.
+        new_pos_float += self._velocities
+
+        # Round them in-place.
+        rint(new_pos_float, out=new_pos_float)
+
+        # Finally convert them to int.
+        new_positions: NDArray[int] = new_pos_float.astype(int)
 
         # Ensure the particle stays within bounds.
         reflect_boundary_in_place(new_positions,
