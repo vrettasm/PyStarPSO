@@ -313,13 +313,13 @@ class JatParticle:
         memo[id(self)] = new_object
 
         # Deep copy the container list.
-        setattr(new_object, "_container", deepcopy(self._container, memo))
+        new_object._container = deepcopy(self._container, memo)
 
         # Simply copy the value (float).
-        setattr(new_object, "_value", self._value)
+        new_object._value = self._value
 
         # Simply copy the best value (float).
-        setattr(new_object, "_best_value", self._best_value)
+        new_object._best_value = self._best_value
 
         # Return an identical particle.
         return new_object
