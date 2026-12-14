@@ -807,10 +807,25 @@ class GenericPSO:
         # Update the new velocity equations (in-place).
         self._velocities *= params.w0
 
-        # Generate and apply cognitive component.
-        self._velocities += GenericPSO.rng.uniform(
-            0.0, params.c1, size=self._velocities.shape
-        ) * (x_best - x_current)
+        # Cognitive component: U(0, c1).
+        rand_c1: NDArray = self.rng.uniform(0.0,
+                                            params.c1,
+                                            size=v_shape)
+
+        # Subtract cognitive: (x_best - x_current).
+        diff_cognitive: NDArray = np.subtract(x_best,
+                                              x_current,
+                                              dtype=np.float64)
+        # Multiply in-place.
+        diff_cognitive *= rand_c1
+
+        # Update the new velocity equations (in-place).
+        self._velocities += diff_cognitive
+
+        # Social component: U(0, c2).
+        rand_c2: NDArray = self.rng.uniform(0.0,
+                                            params.c2,
+                                            size=v_shape)
 
         # Generate and apply social component.
         self._velocities += GenericPSO.rng.uniform(
