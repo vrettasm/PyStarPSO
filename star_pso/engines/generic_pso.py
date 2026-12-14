@@ -695,7 +695,7 @@ class GenericPSO:
                                   f"You should implement this method!")
     # _end_def_
 
-    def generate_random_positions(self) -> None:
+    def generate_random_positions(self, reset: bool = False) -> None:
         """
         Generate a population of random positions for the particles.
         Each different class that inherits from here should know how
