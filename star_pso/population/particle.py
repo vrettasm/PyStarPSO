@@ -153,7 +153,7 @@ class Particle:
     @value.setter
     def value(self, new_value: float) -> None:
         """
-        Updates the best function value in the particle object.
+        Updates the function value in the particle object.
 
         :param new_value: (float) new best function value.
 
