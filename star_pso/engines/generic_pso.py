@@ -483,7 +483,9 @@ class GenericPSO:
         use_array: bool = mode in (SpecialMode.CATEGORICAL,
                                    SpecialMode.NORMAL)
 
-        # Compute the correct type of positions.
+        # Compute the correct type of positions. Ensuring a copy
+        # is made when returning a list so in-place sampling does
+        # not mutate the swarm's internal state.
         positions: list | NDArray = (
             self._swarm.positions_as_array()
             if use_array else self._swarm.positions_as_list()
