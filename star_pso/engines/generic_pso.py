@@ -804,7 +804,7 @@ class GenericPSO:
         # Extract the best (historical) positions.
         x_best: NDArray = self.swarm.best_positions_as_array()
 
-        # Update the new velocity equations (inplace).
+        # Update the new velocity equations (in-place).
         self._velocities *= params.w0
 
         # Generate and apply cognitive component.
