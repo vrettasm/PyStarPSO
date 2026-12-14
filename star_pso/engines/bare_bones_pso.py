@@ -17,7 +17,7 @@ Email:
 Metadata:
     License: GPL-3
 """
-
+from numpy import add as np_add
 from numpy import abs as np_abs
 from numpy import clip as np_clip
 from numpy.typing import NDArray, ArrayLike
@@ -41,6 +41,9 @@ class BareBonesPSO(GenericPSO):
       Intelligence Symposium. SIS'03 (Cat. No.03EX706), Indianapolis, IN, USA, 2003,
       pp. 80-87, doi: 10.1109/SIS.2003.1202251.
     """
+
+    # Empty slots declaration to avoid dict creation.
+    __slots__ = ()
 
     def __init__(self, x_min: ArrayLike, x_max: ArrayLike, **kwargs) -> None:
         """
@@ -79,8 +82,9 @@ class BareBonesPSO(GenericPSO):
         # Extract the best (historical) positions.
         p_best: NDArray = self.swarm.best_positions_as_array()
 
-        # Compute mean directly into the target attribute.
-        self._velocities = 0.5 * (p_best + g_best)
+        # Compute mean directly into the _velocities.
+        np_add(p_best, g_best, out=self._velocities)
+        self._velocities *= 0.5
 
         # Compute standard deviation using the same memory space
         # if possible. We create s_array, but we can perform the
@@ -89,8 +93,8 @@ class BareBonesPSO(GenericPSO):
         np_clip(s_array, BareBonesPSO.NUMPY_EPS, None, out=s_array)
 
         # Compute the Gaussian shift in-place.
-        self._velocities += GenericPSO.rng.normal(loc=0.0, scale=s_array,
-                                                  size=self._velocities.shape)
+        self._velocities += self.rng.normal(loc=0.0, scale=s_array,
+                                            size=self._velocities.shape)
 
         # Ensure the values stay within limits (already in-place).
         reflect_boundary_in_place(self._velocities,
@@ -116,13 +120,13 @@ class BareBonesPSO(GenericPSO):
         :return: None.
         """
         # Generate uniform FLOAT positions U(x_min, x_max).
-        self._velocities: NDArray = GenericPSO.rng.uniform(
+        self._velocities: NDArray = self.rng.uniform(
             low=self.lower_bound, high=self.upper_bound,
             size=(self.n_rows, self.n_cols)
         )
     # _end_def_
 
-    def generate_random_positions(self) -> None:
+    def generate_random_positions(self, reset: bool = False) -> None:
         """
         Generate the population of particles positions by
         sampling uniform random numbers within the limits.
@@ -132,8 +136,13 @@ class BareBonesPSO(GenericPSO):
         # First generate the velocities.
         self.generate_random_velocities()
 
-        # Then assign them as new positions.
-        self.swarm.set_positions(self._velocities)
+        # Check the flag.
+        if reset:
+            # Reset everything.
+            self.swarm.reset_positions(self._velocities)
+        else:
+            # Assign them as new positions.
+            self.swarm.set_positions(self._velocities)
     # _end_def_
 
 # _end_class_
