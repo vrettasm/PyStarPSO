@@ -296,6 +296,19 @@ class Swarm:
             particle.position = x_new
     # _end_def_
 
+    def reset_positions(self, new_positions: NDArray) -> None:
+        """
+        Resets all particles in the swarm to new initial positions,
+        clearing their historical best positions and fitness values.
+
+        :param new_positions: (NDArray) the new initial positions.
+
+        :return: None.
+        """
+        for particle, x_new in zip(self._population, new_positions):
+            particle.reset(x_new)
+    # _end_def_
+
     def __len__(self) -> int:
         """
         Accessor of the total size of the population.
