@@ -588,6 +588,12 @@ class GenericPSO:
                 x_opt = x_pos
         # _end_for_
 
+        # Guard against all-NaN evaluations.
+        if x_opt is None:
+            raise RuntimeError(f"{self.__class__.__name__}: "
+                               f"All particles evaluated to NaN.")
+        # _end_if_
+
         # Store the function values as ndarray.
         self._stats["f_values"].append(fx_array)
 
