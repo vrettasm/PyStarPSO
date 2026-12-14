@@ -992,6 +992,9 @@ class GenericPSO:
         # times regardless of the total number of iterations.
         its_time_to_print = config.max_it // 10 if config.max_it > 10 else 2
 
+        # Counter for consecutive iterations within f_tol.
+        stagnation_count: int = 0
+
         # Repeat for 'max_it' times.
         for i in range(config.max_it):
             # Update the iteration.
@@ -1036,16 +1039,30 @@ class GenericPSO:
                 break
             # _end_if_
 
-            # Check for convergence.
-            if config.f_tol is not None and isclose(f_new, f_opt,
-                                                    abs_tol=config.f_tol):
-                # Update optimal function.
-                f_opt = f_new
+            # Check for convergence (with patience).
+            if config.f_tol is not None:
 
-                # Log the warning message.
-                logger.warning("%s converged in %d iterations",
-                               self.__class__.__name__, i + 1)
-                break
+                # Check if the consecutive values are close.
+                if isclose(f_new, f_opt, abs_tol=config.f_tol):
+                    # Increase counter by one.
+                    stagnation_count += 1
+                else:
+                    # Reset counter to zero.
+                    stagnation_count = 0
+
+                # Only if stagnation is True exit.
+                if stagnation_count >= config.f_tol_patience:
+                    # Update optimal function.
+                    f_opt = f_new
+
+                    # Log the warning message.
+                    logger.warning(
+                        "%s converged in %d iterations (no improvement > %.2e for %d steps).",
+                        self.__class__.__name__, i + 1, config.f_tol, config.f_tol_patience
+                    )
+
+                    # Early exit.
+                    break
             # _end_if_
 
             # Check for adapting the parameters.
