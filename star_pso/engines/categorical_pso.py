@@ -17,7 +17,7 @@ Email:
 Metadata:
     License: GPL-3
 """
-
+from copy import deepcopy
 from collections import defaultdict
 
 import numpy as np
@@ -66,7 +66,7 @@ class CategoricalPSO(GenericPSO):
                          upper_bound=1.0, **kwargs)
 
         # Local copy of the variable sets.
-        self._valid_sets = variable_sets
+        self._valid_sets = deepcopy(variable_sets)
 
         # Precompute the sizes once..
         self._size_of_sets: tuple[int, ...] = tuple(
