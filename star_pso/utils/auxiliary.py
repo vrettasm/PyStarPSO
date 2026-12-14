@@ -513,7 +513,7 @@ def linear_rank_probabilities(pop_size: Integral, eta: Real = 1.5) -> tuple:
     return probs, fsum(probs)
 # _end_def_
 
-@njit(fastmath=True, nogil=True)
+@njit(cache=True)
 def kl_divergence_item(p: NDArray, q: NDArray) -> float:
     """
     Calculates the Kullback-Leibler divergence between two distributions.
@@ -550,7 +550,7 @@ def kl_divergence_item(p: NDArray, q: NDArray) -> float:
     return res
 # _end_def_
 
-@njit(fastmath=True, nogil=True)
+@njit(cache=True)
 def kl_divergence_array(p: NDArray, q: NDArray) -> NDArray:
     """
     Calculates the Kullback-Leibler divergence between two distributions.
@@ -692,7 +692,7 @@ def nb_centroid(x_pos: NDArray) -> NDArray:
     return centroid
 # _end_for_
 
-@njit(fastmath=True, nogil=True)
+@njit(cache=True)
 def nb_median_euclidean_distance(x_pos: NDArray,
                                  normal: bool = False) -> float:
     """
@@ -744,7 +744,7 @@ def nb_median_euclidean_distance(x_pos: NDArray,
     return float(np.median(x_dist))
 # _end_def_
 
-@njit(fastmath=True, nogil=True)
+@njit(cache=True)
 def nb_median_taxicab_distance(x_pos: NDArray,
                                normal: bool = False) -> float:
     """
@@ -796,7 +796,7 @@ def nb_median_taxicab_distance(x_pos: NDArray,
     return float(np.median(x_dist))
 # _end_def_
 
-@njit(fastmath=True, nogil=True)
+@njit(cache=True)
 def nb_median_kl_divergence(x_pos: NDArray,
                             normal: bool = False) -> float:
     """
@@ -839,7 +839,7 @@ def nb_median_kl_divergence(x_pos: NDArray,
     return float(np.median(kl_dist))
 # _end_def_
 
-@njit(cache=True, nogil=True)
+@njit(cache=True)
 def nb_clip_array(x_new: NDArray,
                   lower_limit: float | NDArray,
                   upper_limit: float | NDArray) -> NDArray:
@@ -860,7 +860,7 @@ def nb_clip_array(x_new: NDArray,
                       upper_limit)
 # _end_def_
 
-@njit(cache=True, nogil=True)
+@njit(cache=True)
 def nb_clip_item(x_new: float | NDArray,
                  lower_limit: float | NDArray,
                  upper_limit: float | NDArray) -> int | float:
@@ -891,7 +891,7 @@ Create a dictionary with block types as keys and their
 corresponding spread estimation methods as values.
 """
 
-@njit(fastmath=True, nogil=True)
+@njit(cache=True)
 def nb_cdist(x_pos: NDArray, scaled: bool = False) -> NDArray:
     """
     This is equivalent to the scipy.spatial.distance.cdist method
