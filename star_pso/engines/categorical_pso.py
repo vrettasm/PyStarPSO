@@ -19,7 +19,6 @@ Metadata:
 """
 
 from collections import defaultdict
-from functools import cached_property
 
 import numpy as np
 from numpy.typing import NDArray
@@ -45,6 +44,9 @@ class CategoricalPSO(GenericPSO):
       Conference (GECCO) 16, ACM Press, Denver, Colorado, USA, pp. 53-60.
     """
 
+    # Local slots.
+    __slots__ = ("_valid_sets", "_size_of_sets")
+
     def __init__(self, variable_sets: list, permutation_mode: bool = False,
                  **kwargs) -> None:
         """
@@ -65,6 +67,11 @@ class CategoricalPSO(GenericPSO):
 
         # Local copy of the variable sets.
         self._valid_sets = variable_sets
+
+        # Precompute the sizes once..
+        self._size_of_sets: tuple[int, ...] = tuple(
+            len(k) for k in self._valid_sets
+        )
 
         # First we declare the velocities to be
         # an [n_rows x n_cols] array of objects.
@@ -87,16 +94,14 @@ class CategoricalPSO(GenericPSO):
         self._special_mode = SpecialMode.CATEGORICAL
     # _end_def_
 
-    @cached_property
-    def size_of_sets(self) -> list[int]:
+    @property
+    def size_of_sets(self) -> tuple[int, ...]:
         """
-        Compile a list with the sizes of the valid sets.
-        To avoid recomputing the list over and over again
-        we decorate it with @cached_property.
+        Return the precomputed sizes of the valid sets.
 
-        :return: a list with the sizes of the valid sets.
+        :return: a tuple[int] with the sizes.
         """
-        return [len(k) for k in self._valid_sets]
+        return self._size_of_sets
     # _end_def_
 
     def generate_random_velocities(self) -> None:
@@ -110,7 +115,7 @@ class CategoricalPSO(GenericPSO):
         size_k = self.size_of_sets
 
         # Cache the random function locally.
-        sample_uniform = GenericPSO.rng.uniform
+        sample_uniform = self.rng.uniform
 
         # Cache the split function locally.
         split_array = np.split
@@ -132,7 +137,7 @@ class CategoricalPSO(GenericPSO):
             self._velocities[:, j] = column_data
     # _end_def_
 
-    def generate_random_positions(self) -> None:
+    def generate_random_positions(self, reset: bool = False) -> None:
         """
         Generate the population of particles positions
         by setting their probabilities to 1/L (for all
@@ -145,11 +150,19 @@ class CategoricalPSO(GenericPSO):
             np.ones(size_k) / size_k for size_k in self.size_of_sets
         ]
 
-        # Reset the probabilities to uniform values.
-        for i in range(self.n_rows):
-            for j in range(self.n_cols):
-                # Set the variables uniformly.
-                self.swarm[i][j] = row_template[j].copy()
+        # Build independent position arrays for each particle.
+        new_positions: list[NDArray] = [
+            np.array([vec.copy() for vec in row_template], dtype=object)
+            for _ in range(self.n_rows)
+        ]
+
+        # Check the flag.
+        if reset:
+            # Reset current positions, best positions, and values.
+            self.swarm.reset_positions(new_positions)
+        else:
+            # Assign only the new positions in the swarm.
+            self.swarm.set_positions(new_positions)
     # _end_def_
 
     def sample_categorical_values(self, positions: list) -> None:
@@ -164,7 +177,7 @@ class CategoricalPSO(GenericPSO):
         local_sets = self._valid_sets
 
         # Cache the random function locally.
-        choose_randomly = GenericPSO.rng.choice
+        choose_randomly = self.rng.choice
 
         # Loop over all positions.
         for x_pos in positions:
@@ -198,7 +211,7 @@ class CategoricalPSO(GenericPSO):
         # Shuffle in place. This is used to avoid introducing
         # biasing by using always the same order of blocks to
         # select first their categorical sample value.
-        CategoricalPSO.rng.shuffle(random_index)
+        self.rng.shuffle(random_index)
 
         # Loop over all positions.
         for x_pos in positions:
@@ -244,10 +257,10 @@ class CategoricalPSO(GenericPSO):
         arr_shape: tuple = (self.n_rows, self.n_cols)
 
         # Pre-sample the cognitive coefficients.
-        cogntv: NDArray = GenericPSO.rng.uniform(0, params.c1, size=arr_shape)
+        cogntv: NDArray = self.rng.uniform(0, params.c1, size=arr_shape)
 
         # Pre-sample the social coefficients.
-        social: NDArray = GenericPSO.rng.uniform(0, params.c2, size=arr_shape)
+        social: NDArray = self.rng.uniform(0, params.c2, size=arr_shape)
 
         # Get the global best.
         if params.mode.lower() == "fipso":
@@ -324,7 +337,7 @@ class CategoricalPSO(GenericPSO):
                 # element with positive probability.
                 if np.abs(x_j).max() < 1.0e-8:
                     # Select a random position from the particle's length.
-                    random_position: int = GenericPSO.rng.integers(len(x_j))
+                    random_position: int = self.rng.integers(len(x_j))
 
                     # Set it to one.
                     x_j[random_position] = 1.0
@@ -349,7 +362,9 @@ class CategoricalPSO(GenericPSO):
                  the particles.
         """
         # Extract the positions in a 2D numpy array.
-        positions = self.swarm.positions_as_array()
+        positions = np.array([
+            p.position for p in self.swarm.population
+        ], dtype=object)
 
         # Feature data holder.
         field: dict = defaultdict(list)
