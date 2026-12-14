@@ -516,7 +516,7 @@ class DataBlock:
         # Local cached function for improved speed.
         check_equal: Callable = self._check_equality
 
-        return(
+        return (
             check_equal(self._btype, other._btype)
             and check_equal(self._valid_set, other._valid_set)
             and check_equal(self._lower_bound, other._lower_bound)
