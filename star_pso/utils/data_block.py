@@ -457,6 +457,43 @@ class DataBlock:
         return bool(a == b)
     # _end_def_
 
+    def reset(self, new_position: ScalarOrArray | None = None) -> None:
+        """
+        Resets the data block's current position and
+        synchronizes its historical best position to
+        the new value.
+
+        :param new_position: Optional explicit position value.
+                             If None, samples a new random position.
+        :return: None.
+        """
+        # Check input.
+        if new_position is None:
+            # Reset to random positions.
+            self.reset_position()
+
+            # Update also the best position.
+            self._copy_best(self._position)
+        elif np.isscalar(new_position):
+            # Copy to position.
+            self._position = new_position
+
+            # Copy to best_position.
+            self._best_position = new_position
+
+            # Ensure the copy method is correct.
+            self._copy_best = self._copy_to_scalar
+        else:
+            # Copy to position.
+            self._position = array(new_position, copy=True)
+
+            # Copy to best_position.
+            self._best_position = array(new_position, copy=True)
+
+            # Ensure the copy method is correct.
+            self._copy_best = self._copy_to_array
+    # _end_def_
+
     def __eq__(self, other: object) -> bool:
         """
         Compares the data block of self with the other and
