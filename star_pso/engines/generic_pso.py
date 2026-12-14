@@ -656,7 +656,7 @@ class GenericPSO:
         self.generate_random_velocities()
 
         # Second generate random positions.
-        self.generate_random_positions()
+        self.generate_random_positions(reset=True)
 
         # Reset the iterations counter.
         self._iteration = 0
