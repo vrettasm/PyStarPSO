@@ -701,6 +701,9 @@ class GenericPSO:
         Each different class that inherits from here should know how
         to implement it.
 
+        :param reset: if True, also resets historical best positions
+                      and values.
+
         :return: None.
         """
         raise NotImplementedError(f"{self.__class__.__name__}: "
