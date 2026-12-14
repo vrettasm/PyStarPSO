@@ -176,6 +176,8 @@ class Particle:
 
         # Copy to the best_position.
         copy_to(self._best_position, new_position)
+
+        # Reset the (best) value to -inf.
         self._value = -inf
         self._best_value = -inf
     # _end_def_
