@@ -284,8 +284,15 @@ class GenericPSO:
         logger.debug("%s disabled parameters update.", self.__class__.__name__)
     # _end_def_
 
-    @classmethod
-    def set_seed(cls, new_seed=None) -> None:
+    @property
+    def rng(self) -> Generator:
+        """
+        Accessor of the instance Random Number Generator.
+        """
+        return self._rng
+    # _end_def_
+
+    def set_seed(self, new_seed=None) -> None:
         """
         Sets a new seed for the random number generator.
 
