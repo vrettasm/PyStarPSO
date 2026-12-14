@@ -117,7 +117,7 @@ class StandardPSO(GenericPSO):
         # Generate initial particle velocities scaled by the search
         # space range. E.g.: initial velocity is bounded by +/- 10%
         # of the total range.
-        self._velocities: NDArray = GenericPSO.rng.uniform(
+        self._velocities: NDArray = self.rng.uniform(
             low=-0.1 * space_range, high=0.1 * space_range,
             size=(self.n_rows, self.n_cols)
         )
