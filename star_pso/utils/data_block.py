@@ -432,32 +432,7 @@ class DataBlock:
         return self._btype
     # _end_def_
 
-    # Helper function that compares
-    # scalars and Iterables (lists).
-    @staticmethod
-    def _check_equality(a, b) -> bool:
-        """
-        Compare two objects and return True if equal.
-        Handles scalar booleans and general iterables.
-
-        :param a: 1st object to compare.
-        :param b: 2nd object to compare.
-
-        :return: the bool outcome of a == b.
-        """
-        # Handle None explicitly.
-        if a is None or b is None:
-            return a is b
-
-        # Use exact NumPy array equality when either operand is ndarray.
-        if isinstance(a, np.ndarray) or isinstance(b, np.ndarray):
-            return bool(np.array_equal(a, b))
-
-        # Fallback for standard scalars or simple lists / tuples.
-        return bool(a == b)
-    # _end_def_
-
-    def reset(self, new_position: ScalarOrArray | None = None) -> None:
+    def reset(self, new_position: Optional[ScalarOrArray] = None) -> None:
         """
         Resets the data block's current position and
         synchronizes its historical best position to
