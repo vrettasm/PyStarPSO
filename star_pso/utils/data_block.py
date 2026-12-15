@@ -21,7 +21,7 @@ from __future__ import annotations
 from math import exp
 from copy import deepcopy
 from numbers import Number
-from typing import (Callable, NamedTuple)
+from typing import (Optional, Callable, NamedTuple)
 
 import numpy as np
 from numpy import array
@@ -38,19 +38,186 @@ class Params(NamedTuple):
     """
         Create a tuple to pack some input parameters:
 
+        - rng: random number generator
         - v_new: new velocity
         - x_old: old position
         - lower_bound: lower bounds for position (or velocity)
         - upper_bound: upper bounds for position (or velocity)
     """
+    rng: Generator
     v_new: ScalarOrArray
     x_old: ScalarOrArray
     lower_bound: NDArray | None
     upper_bound: NDArray | None
 # _end_class_
 
+# Auxiliary functions.
+def upd_float(params: Params) -> float:
+    """
+    It is used to update the positions of continuous
+    'float' data blocks.
+
+    :param params: tuple which contains the parameters
+                   for the update equation.
+
+    :return: a new (float) position.
+    """
+    # Ensure the new position stays within bounds.
+    return nb_clip_item(params.x_old + params.v_new,
+                        params.lower_bound,
+                        params.upper_bound)
+# _end_def_
+
+def upd_integer(params: Params) -> int:
+    """
+    It is used to update the positions of discrete 'int'
+    data blocks.
+
+    :param params: tuple which contains the parameters
+                   for the update equation.
+
+    :return: a new (int) position.
+    """
+    # Round the new position and convert it to int.
+    x_new = np.rint(params.x_old + params.v_new).astype(int)
+
+    # Ensure the new position stays within bounds.
+    return nb_clip_item(x_new,
+                        params.lower_bound,
+                        params.upper_bound)
+# _end_def_
+
+def upd_binary(params: Params) -> int:
+    """
+    It is used to update the positions of discrete
+    'binary' data blocks.
+
+    :param params: tuple with the parameters
+                   (for the update equation).
+
+    :return: a new (binary) value.
+    """
+    # Compute the sigmoid function value.
+    threshold: float = 1.0 / (1.0 + exp(-params.v_new))
+
+    # Assign the binary value using U(0,1).
+    return 1 if threshold > params.rng.random() else 0
+# _end_def_
+
+def upd_categorical(params: Params) -> ArrayLike:
+    """
+    It is used to update the positions of discrete
+    'categorical' data blocks.
+
+    :param params: tuple with the parameters
+                   (for the update equation).
+
+    :return: a new array like with probabilities.
+    """
+    # Ensure the velocities are within limits.
+    v_new = nb_clip_array(params.v_new, -0.5, +0.5)
+
+    # Ensure the vector stays within limits.
+    x_new = nb_clip_array(params.x_old + v_new, 0.0, 1.0)
+
+    # Sum all the new variables.
+    total = np.sum(x_new, dtype=float)
+
+    # Check if the probabilities are very small.
+    if total <= 1.0e-12:
+        # Ensure there will be at least one
+        # element with positive probability.
+        x_new[params.rng.integers(len(x_new))] = 1.0
+
+        return x_new
+    # _end_if_
+
+    # Normalize (to account for probabilities).
+    return x_new / total
+# _end_def_
+
+# Early binding of all the update methods.
+_upd_methods: dict[BlockType, Callable] = {
+    BlockType.FLOAT: upd_float,
+    BlockType.BINARY: upd_binary,
+    BlockType.INTEGER: upd_integer,
+    BlockType.CATEGORICAL: upd_categorical
+}
+
+def init_float(**kwargs) -> float:
+    """
+    It is used to initialize randomly the positions
+    of a continuous 'float' data blocks.
+
+    :param kwargs: contains the required parameters.
+
+    :return: a new random (float) position.
+    """
+    # Extract the random number generator.
+    rng = kwargs["rng"]
+
+    # Ensure the random position stays within bounds.
+    return rng.uniform(kwargs["lower_bound"],
+                       kwargs["upper_bound"])
+# _end_def_
+
+def init_integer(**kwargs) -> int:
+    """
+    It is used to initialize randomly the positions
+    of a discrete 'int' data blocks.
+
+    :param kwargs: contains the required parameters.
+
+    :return: a new random (integer) position.
+    """
+    # Extract the random number generator.
+    rng = kwargs["rng"]
+
+    # Ensure the random position stays within bounds.
+    return rng.integers(kwargs["lower_bound"],
+                        kwargs["upper_bound"],
+                        endpoint=True, dtype=int)
+# _end_def_
+
+def init_binary(**kwargs) -> int:
+    """
+    It is used to initialize randomly the positions
+    of a discrete 'binary' data blocks.
+
+    :param kwargs: contains the required parameters.
+
+    :return: a new random (binary) position.
+    """
+    # Fast alternative for a single bit generation.
+    return 1 if kwargs["rng"].random() < 0.5 else 0
+# _end_def_
+
+def init_categorical(**kwargs) -> NDArray:
+    """
+    It is used to initialize randomly the positions
+    of a discrete 'categorical' data blocks.
+
+    :param kwargs: contains the required parameters.
+
+    :return: a new array like with equal probabilities.
+    """
+    # Get the number of variables.
+    n_vars: int = kwargs["n_vars"]
+
+    # Set the variables uniformly.
+    return np.ones(n_vars)/n_vars
+# _end_def_
+
+# Early binding of all the init methods.
+_init_methods: dict[BlockType, Callable] = {
+    BlockType.FLOAT: init_float,
+    BlockType.BINARY: init_binary,
+    BlockType.INTEGER: init_integer,
+    BlockType.CATEGORICAL: init_categorical
+}
+
 # Public interface.
-__all__ = ["DataBlock", "Params"]
+__all__ = ["DataBlock"]
 
 
 class DataBlock:
@@ -129,6 +296,10 @@ class DataBlock:
             if np.any(self._lower_bound > self._upper_bound):
                 raise ValueError(f"{self.__class__.__name__}: "
                                  f"Lower and Upper boundaries are set incorrectly.")
+
+            # If everything is OK, prevent accidental writing.
+            self._lower_bound.flags.writeable = False
+            self._upper_bound.flags.writeable = False
         else:
             # Set them to default.
             self._lower_bound = None
@@ -138,24 +309,8 @@ class DataBlock:
         # Get the valid set (categorical variables).
         self._valid_set = valid_set
 
-        # Update methods.
-        _upd_methods: dict[BlockType, Callable] = {
-            BlockType.FLOAT: DataBlock.upd_float,
-            BlockType.BINARY: DataBlock.upd_binary,
-            BlockType.INTEGER: DataBlock.upd_integer,
-            BlockType.CATEGORICAL: DataBlock.upd_categorical
-        }
-
         # Early bind of update method.
         self._upd_method = _upd_methods[btype]
-
-        # Initialization methods.
-        _init_methods: dict[BlockType, Callable] = {
-            BlockType.FLOAT: DataBlock.init_float,
-            BlockType.BINARY: DataBlock.init_binary,
-            BlockType.INTEGER: DataBlock.init_integer,
-            BlockType.CATEGORICAL: DataBlock.init_categorical
-        }
 
         # Early bind of initialization method.
         self._init_method = _init_methods[btype]
@@ -208,151 +363,6 @@ class DataBlock:
         return self._valid_set
     # _end_def_
 
-    @staticmethod
-    def upd_float(params: Params) -> float:
-        """
-        It is used to update the positions of continuous
-        'float' data blocks.
-
-        :param params: tuple which contains the parameters
-                       for the update equation.
-
-        :return: a new (float) position.
-        """
-        # Ensure the new position stays within bounds.
-        return nb_clip_item(params.x_old + params.v_new,
-                            params.lower_bound,
-                            params.upper_bound)
-    # _end_def_
-
-    @staticmethod
-    def upd_integer(params: Params) -> int:
-        """
-        It is used to update the positions of discrete 'int'
-        data blocks.
-
-        :param params: tuple which contains the parameters
-                       for the update equation.
-
-        :return: a new (int) position.
-        """
-        # Round the new position and convert it to int.
-        x_new = np.rint(params.x_old + params.v_new).astype(int)
-
-        # Ensure the new position stays within bounds.
-        return nb_clip_item(x_new,
-                            params.lower_bound,
-                            params.upper_bound)
-    # _end_def_
-
-    @classmethod
-    def upd_binary(cls, params: Params) -> int:
-        """
-        It is used to update the positions of discrete
-        'binary' data blocks.
-
-        :param params: tuple which contains the parameters
-                       for the update equation.
-
-        :return: a new (binary) position.
-        """
-        # Compute the sigmoid function value.
-        threshold: float = 1.0 / (1.0 + exp(-params.v_new))
-
-        # Assign the binary value using U(0,1).
-        return 1 if threshold > cls.rng.random() else 0
-    # _end_def_
-
-    @classmethod
-    def upd_categorical(cls, params: Params) -> ArrayLike:
-        """
-        It is used to update the positions of discrete
-        'categorical' data blocks.
-
-        :param params: tuple which contains the parameters
-                       for the update equation.
-
-        :return: a new array like with probabilities.
-        """
-        # Ensure the velocities are within limits.
-        v_new = nb_clip_array(params.v_new, -0.5, +0.5)
-
-        # Ensure the vector stays within limits.
-        x_new = nb_clip_array(params.x_old + v_new, 0.0, 1.0)
-
-        # Ensure there will be at least one
-        # element with positive probability.
-        if np.allclose(x_new, 0.0):
-            x_new[cls.rng.integers(len(x_new))] = 1.0
-        # _end_if_
-
-        # Normalize (to account for probabilities).
-        return x_new / np.sum(x_new, dtype=float)
-    # _end_def_
-
-    @classmethod
-    def init_float(cls, **kwargs) -> float:
-        """
-        It is used to initialize randomly the positions
-        of a continuous 'float' data blocks.
-
-        :param kwargs: contains the required parameters.
-
-        :return: a new random (float) position.
-        """
-        # Ensure the random position stays within bounds.
-        return cls.rng.uniform(kwargs["lower_bound"],
-                               kwargs["upper_bound"])
-    # _end_def_
-
-    @classmethod
-    def init_integer(cls, **kwargs) -> int:
-        """
-        It is used to initialize randomly the positions
-        of a discrete 'int' data blocks.
-
-        :param kwargs: contains the required parameters.
-
-        :return: a new random (integer) position.
-        """
-        # Ensure the random position stays within bounds.
-        return cls.rng.integers(kwargs["lower_bound"],
-                                kwargs["upper_bound"],
-                                endpoint=True, dtype=int)
-    # _end_def_
-
-    @classmethod
-    def init_binary(cls, **kwargs) -> int:
-        """
-        It is used to initialize randomly the positions
-        of a discrete 'binary' data blocks.
-
-        :param kwargs: contains the required parameters.
-
-        :return: a new random (integer) position.
-        """
-        # Ensure the random position stays within bounds.
-        return cls.rng.integers(low=0, high=1, endpoint=True,
-                                size=kwargs["n_vars"], dtype=int).item()
-    # _end_def_
-
-    @staticmethod
-    def init_categorical(**kwargs) -> NDArray:
-        """
-        It is used to initialize randomly the positions
-        of a discrete 'categorical' data blocks.
-
-        :param kwargs: contains the required parameters.
-
-        :return: a new array like with equal probabilities.
-        """
-        # Get the number of variables.
-        n_vars: int = kwargs["n_vars"]
-
-        # Set the variables uniformly.
-        return np.ones(n_vars)/n_vars
-    # _end_def_
-
     def reset_position(self) -> None:
         """
         This method provides a public interface for the reset
@@ -364,7 +374,7 @@ class DataBlock:
         n_vars = 1 if np.isscalar(self._position) else len(self._position)
 
         # Assign the function value to the new position.
-        self._position = self._init_method(n_vars=n_vars,
+        self._position = self._init_method(rng=self.rng, n_vars=n_vars,
                                            lower_bound=self._lower_bound,
                                            upper_bound=self._upper_bound)
     # _end_def_
@@ -389,8 +399,9 @@ class DataBlock:
 
         :return: None.
         """
-        # Pack the parameters in a tuple.
-        params = Params(v_new=v_new,
+        # Pack the parameters.
+        params = Params(rng=self.rng,
+                        v_new=v_new,
                         x_old=self._position,
                         lower_bound=self._lower_bound,
                         upper_bound=self._upper_bound)
@@ -469,6 +480,35 @@ class DataBlock:
             self._copy_best = self._copy_to_array
     # _end_def_
 
+    # Helper function.
+    @staticmethod
+    def _values_equal(a: Optional[ScalarOrArray],
+                      b: Optional[ScalarOrArray]) -> bool:
+        """
+        Compare two objects and return True if equal.
+        Handles scalar booleans and general iterables.
+
+        :param a: 1st object to compare.
+        :param b: 2nd object to compare.
+
+        :return: the bool outcome of a == b.
+        """
+        # Quick exit if both objects are the same.
+        if a is b:
+            return True
+
+        # Quick exit if either of them is None.
+        if a is None or b is None:
+            return False
+
+        # Use exact NumPy array equality when either operand is ndarray.
+        if isinstance(a, np.ndarray) or isinstance(b, np.ndarray):
+            return np.array_equal(a, b)
+
+        # Fallback for standard scalars or simple lists / tuples.
+        return bool(a == b)
+    # _end_def_
+
     def __eq__(self, other: object) -> bool:
         """
         Compares the data block of self with the other and
@@ -483,20 +523,22 @@ class DataBlock:
             return NotImplemented
         # _end_if_
 
-        # Check if they are the same instance.
+        # Quick exit.
         if self is other:
             return True
         # _end_if_
 
-        # Local cached function for improved speed.
-        check_equal: Callable = self._check_equality
+        # Check the scalar / list fields first.
+        if self._btype != other._btype or self._valid_set != other._valid_set:
+            return False
+        # _end_if_
 
+        # Compare the rest of the fields.
         return (
-            check_equal(self._btype, other._btype)
-            and check_equal(self._valid_set, other._valid_set)
-            and check_equal(self._lower_bound, other._lower_bound)
-            and check_equal(self._upper_bound, other._upper_bound)
-            and check_equal(self._position, other._position)
+                self._values_equal(self._position, other._position)
+                and self._values_equal(self._best_position, other._best_position)
+                and self._values_equal(self._lower_bound, other._lower_bound)
+                and self._values_equal(self._upper_bound, other._upper_bound)
         )
     # _end_def_
 
@@ -516,14 +558,24 @@ class DataBlock:
         # Don't copy self reference.
         memo[id(self)] = new_object
 
-        # Deep copy the position (ScalarOrArray).
-        new_object._position = deepcopy(self._position)
+        # Check if position is scalar.
+        position_is_scalar: bool = np.isscalar(self._position)
 
-        # Deep copy the best position (ScalarOrArray).
-        new_object._best_position = deepcopy(self._best_position)
+        # Copy the position (ScalarOrArray).
+        new_object._position = (
+            self._position if position_is_scalar else self._position.copy()
+        )
+
+        # Check if best position is scalar.
+        best_is_scalar: bool = np.isscalar(self._best_position)
+
+        # Copy the best position (ScalarOrArray).
+        new_object._best_position = (
+            self._best_position if best_is_scalar else self._best_position.copy()
+        )
 
         # Deep copy the valid set (list/tuple).
-        new_object._valid_set = deepcopy(self._valid_set)
+        new_object._valid_set = deepcopy(self._valid_set, memo)
 
         # Simple copy the lower/upper bounds (float).
         new_object._lower_bound = self._lower_bound
@@ -537,7 +589,7 @@ class DataBlock:
                                  if np.isscalar(new_object._position)
                                  else new_object._copy_to_array)
 
-        # Copy the bound update and init callables
+        # Copy the bound update and init callables.
         new_object._upd_method = self._upd_method
         new_object._init_method = self._init_method
 
