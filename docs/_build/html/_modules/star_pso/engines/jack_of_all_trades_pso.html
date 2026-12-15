@@ -133,6 +133,9 @@
 <span class="sd">        encapsulates the data and the functionality of each variable type.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="c1"># Empty slots declaration to avoid dict creation.</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">permutation_mode</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Default initializer of the JackOfAllTradesPSO class.</span>

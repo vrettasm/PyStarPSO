@@ -369,12 +369,15 @@
         <span class="c1"># Go through all particles.</span>
         <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_population</span><span class="p">:</span>
 
+            <span class="c1"># Extract the function value.</span>
+            <span class="n">_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">value</span>
+
             <span class="c1"># If the current best value is</span>
             <span class="c1"># higher than make the updates.</span>
-            <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">value</span> <span class="o">&gt;</span> <span class="n">p</span><span class="o">.</span><span class="n">best_value</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">_value</span> <span class="o">&gt;</span> <span class="n">p</span><span class="o">.</span><span class="n">best_value</span><span class="p">:</span>
 
                 <span class="c1"># Simple copy of the function value.</span>
-                <span class="n">p</span><span class="o">.</span><span class="n">best_value</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">value</span>
+                <span class="n">p</span><span class="o">.</span><span class="n">best_value</span> <span class="o">=</span> <span class="n">_value</span>
 
                 <span class="c1"># Copy of the current position.</span>
                 <span class="c1"># NOTE: &#39;best_position&#39; handles</span>
