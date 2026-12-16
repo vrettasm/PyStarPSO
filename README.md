@@ -83,6 +83,15 @@ setting this option to the default (False), will have the best results.
 - **JackOfAllTradesPSO**: Combines various types of variables (continuous, discrete, categorical), within the same
   optimization problem, providing a flexible approach for multi-faceted real-world problems.
 
+## What is new
+
+In the latest version StarPSO includes:
+  1. Several bug fixes
+  2. Optimizations for further speed ups (using in-place array operations)
+  3. RunConig class has been refactored in a separate module
+  4. DataBlock has been refactored for improved performance
+  5. Unittests have been brought up to date with the changes in the code 
+
 ## Installation
 
 There are two options to install the software.
