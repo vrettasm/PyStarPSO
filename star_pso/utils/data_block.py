@@ -21,10 +21,10 @@ from __future__ import annotations
 from math import exp
 from copy import deepcopy
 from numbers import Number
-from typing import (Optional, Callable, NamedTuple)
+from typing import (Optional, Callable)
 
 import numpy as np
-from numpy import array
+from numpy import array, rint
 from numpy.typing import (ArrayLike, NDArray)
 from numpy.random import (default_rng, Generator)
 
@@ -33,101 +33,83 @@ from star_pso.utils.auxiliary import (BlockType,
                                       nb_clip_item,
                                       nb_clip_array)
 
-# Create a tuple to pack some inputs.
-class Params(NamedTuple):
-    """
-        Create a tuple to pack some input parameters:
-
-        - rng: random number generator
-        - v_new: new velocity
-        - x_old: old position
-        - lower_bound: lower bounds for position (or velocity)
-        - upper_bound: upper bounds for position (or velocity)
-    """
-    rng: Generator
-    v_new: ScalarOrArray
-    x_old: ScalarOrArray
-    lower_bound: NDArray | None
-    upper_bound: NDArray | None
-# _end_class_
-
 # Auxiliary functions.
-def upd_float(params: Params) -> float:
+def upd_float(**kwargs) -> float:
     """
     It is used to update the positions of continuous
     'float' data blocks.
 
-    :param params: tuple which contains the parameters
-                   for the update equation.
+    :param kwargs: contains the required parameters.
 
     :return: a new (float) position.
     """
     # Ensure the new position stays within bounds.
-    return nb_clip_item(params.x_old + params.v_new,
-                        params.lower_bound,
-                        params.upper_bound)
+    return nb_clip_item(kwargs["x_old"] + kwargs["v_new"],
+                        kwargs["lower_bound"],
+                        kwargs["upper_bound"])
 # _end_def_
 
-def upd_integer(params: Params) -> int:
+def upd_integer(**kwargs) -> int:
     """
-    It is used to update the positions of discrete 'int'
-    data blocks.
+    It is used to update the positions of discrete
+    'integer' data blocks.
 
-    :param params: tuple which contains the parameters
-                   for the update equation.
+    :param kwargs: contains the required parameters.
 
     :return: a new (int) position.
     """
-    # Round the new position and convert it to int.
-    x_new = np.rint(params.x_old + params.v_new).astype(int)
+    # Round the new position.
+    x_new = rint(kwargs["x_old"] + kwargs["v_new"])
 
     # Ensure the new position stays within bounds.
-    return nb_clip_item(x_new,
-                        params.lower_bound,
-                        params.upper_bound)
+    return nb_clip_item(x_new.astype(int),
+                        kwargs["lower_bound"],
+                        kwargs["upper_bound"])
 # _end_def_
 
-def upd_binary(params: Params) -> int:
+def upd_binary(**kwargs) -> int:
     """
     It is used to update the positions of discrete
     'binary' data blocks.
 
-    :param params: tuple with the parameters
-                   (for the update equation).
+    :param kwargs: contains the required parameters.
 
     :return: a new (binary) value.
     """
     # Compute the sigmoid function value.
-    threshold: float = 1.0 / (1.0 + exp(-params.v_new))
+    threshold: float = 1.0 / (1.0 + exp(-kwargs["v_new"]))
 
     # Assign the binary value using U(0,1).
-    return 1 if threshold > params.rng.random() else 0
+    return 1 if threshold > kwargs["rng"].random() else 0
 # _end_def_
 
-def upd_categorical(params: Params) -> ArrayLike:
+def upd_categorical(**kwargs) -> ArrayLike:
     """
     It is used to update the positions of discrete
     'categorical' data blocks.
 
-    :param params: tuple with the parameters
-                   (for the update equation).
+    :param kwargs: contains the required parameters.
 
     :return: a new array like with probabilities.
     """
     # Ensure the velocities are within limits.
-    v_new = nb_clip_array(params.v_new, -0.5, +0.5)
+    v_new = nb_clip_array(kwargs["v_new"],
+                          -0.5,
+                          +0.5)
 
-    # Ensure the vector stays within limits.
-    x_new = nb_clip_array(params.x_old + v_new, 0.0, 1.0)
+    # Ensure the positions are within limits.
+    x_new = nb_clip_array(kwargs["x_old"] + v_new,
+                          0.0,
+                          1.0)
 
     # Sum all the new variables.
     total = np.sum(x_new, dtype=float)
 
-    # Check if the probabilities are very small.
+    # Check if the new values are very small.
     if total <= 1.0e-12:
         # Ensure there will be at least one
         # element with positive probability.
-        x_new[params.rng.integers(len(x_new))] = 1.0
+        x_new[kwargs["rng"].integers(len(x_new))] = 1.0
 
         return x_new
     # _end_if_
@@ -147,42 +129,36 @@ _upd_methods: dict[BlockType, Callable] = {
 def init_float(**kwargs) -> float:
     """
     It is used to initialize randomly the positions
-    of a continuous 'float' data blocks.
+    of continuous 'float' data blocks.
 
     :param kwargs: contains the required parameters.
 
     :return: a new random (float) position.
     """
-    # Extract the random number generator.
-    rng = kwargs["rng"]
-
     # Ensure the random position stays within bounds.
-    return rng.uniform(kwargs["lower_bound"],
-                       kwargs["upper_bound"])
+    return kwargs["rng"].uniform(kwargs["lower_bound"],
+                                 kwargs["upper_bound"])
 # _end_def_
 
 def init_integer(**kwargs) -> int:
     """
     It is used to initialize randomly the positions
-    of a discrete 'int' data blocks.
+    of discrete 'integer' data blocks.
 
     :param kwargs: contains the required parameters.
 
     :return: a new random (integer) position.
     """
-    # Extract the random number generator.
-    rng = kwargs["rng"]
-
     # Ensure the random position stays within bounds.
-    return rng.integers(kwargs["lower_bound"],
-                        kwargs["upper_bound"],
-                        endpoint=True, dtype=int)
+    return kwargs["rng"].integers(kwargs["lower_bound"],
+                                  kwargs["upper_bound"],
+                                  endpoint=True, dtype=int)
 # _end_def_
 
 def init_binary(**kwargs) -> int:
     """
     It is used to initialize randomly the positions
-    of a discrete 'binary' data blocks.
+    of discrete 'binary' data blocks.
 
     :param kwargs: contains the required parameters.
 
@@ -195,7 +171,7 @@ def init_binary(**kwargs) -> int:
 def init_categorical(**kwargs) -> NDArray:
     """
     It is used to initialize randomly the positions
-    of a discrete 'categorical' data blocks.
+    of discrete 'categorical' data blocks.
 
     :param kwargs: contains the required parameters.
 
@@ -242,8 +218,8 @@ class DataBlock:
                  "_upd_method", "_init_method")
 
     def __init__(self,
-                 position: ScalarOrArray,
                  btype: BlockType,
+                 position: ScalarOrArray,
                  valid_set: list | tuple | None = None,
                  lower_bound: list | Number | None = None,
                  upper_bound: list | Number | None = None) -> None:
@@ -390,7 +366,7 @@ class DataBlock:
     # _end_def_
 
     @position.setter
-    def position(self, v_new: Number) -> None:
+    def position(self, v_new: ScalarOrArray) -> None:
         """
         This method provides the public interface for setting
         the new position calculation for all types of data blocks.
@@ -399,15 +375,12 @@ class DataBlock:
 
         :return: None.
         """
-        # Pack the parameters.
-        params = Params(rng=self.rng,
-                        v_new=v_new,
-                        x_old=self._position,
-                        lower_bound=self._lower_bound,
-                        upper_bound=self._upper_bound)
-
         # Update the position with the new values.
-        self._position = self._upd_method(params)
+        self._position = self._upd_method(rng=self.rng,
+                                          v_new=v_new,
+                                          x_old=self._position,
+                                          lower_bound=self._lower_bound,
+                                          upper_bound=self._upper_bound)
     # _end_def_
 
     @property
