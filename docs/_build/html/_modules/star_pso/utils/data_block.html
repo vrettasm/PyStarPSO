@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>star_pso.utils.data_block &mdash; StarPSO 0.2.2 documentation</title>
+  <title>star_pso.utils.data_block &mdash; StarPSO 0.3.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=000c92bf"></script>
+      <script src="../../../_static/documentation_options.js?v=e259d695"></script>
       <script src="../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -98,7 +98,7 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">array</span><span class="p">,</span> <span class="n">rint</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">ArrayLike</span><span class="p">,</span> <span class="n">NDArray</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NDArray</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.random</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">default_rng</span><span class="p">,</span> <span class="n">Generator</span><span class="p">)</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">star_pso.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScalarOrArray</span>
@@ -106,164 +106,180 @@
                                       <span class="n">nb_clip_item</span><span class="p">,</span>
                                       <span class="n">nb_clip_array</span><span class="p">)</span>
 
-<span class="c1"># Auxiliary functions.</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">upd_float</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="c1"># Factory functions that return specialized closures.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_upd_method</span><span class="p">(</span><span class="n">btype</span><span class="p">:</span> <span class="n">BlockType</span><span class="p">,</span>
+                    <span class="n">c_rng</span><span class="p">:</span> <span class="n">Generator</span><span class="p">,</span>
+                    <span class="n">lower_bound</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                    <span class="n">upper_bound</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    It is used to update the positions of continuous</span>
-<span class="sd">    &#39;float&#39; data blocks.</span>
+<span class="sd">    Create a specialized position update closure for the given</span>
+<span class="sd">    BlockType, capturing fixed bounds once at initialization.</span>
 
-<span class="sd">    :param kwargs: contains the required parameters.</span>
+<span class="sd">    :param btype: BlockType.</span>
+<span class="sd">    :param c_rng: random number generator.</span>
+<span class="sd">    :param lower_bound: lower bound.</span>
+<span class="sd">    :param upper_bound: upper bound.</span>
 
-<span class="sd">    :return: a new (float) position.</span>
+<span class="sd">    :return: a specialized position update closure.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># Ensure the new position stays within bounds.</span>
-    <span class="k">return</span> <span class="n">nb_clip_item</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;x_old&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;v_new&quot;</span><span class="p">],</span>
-                        <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;lower_bound&quot;</span><span class="p">],</span>
-                        <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;upper_bound&quot;</span><span class="p">])</span>
+    <span class="k">match</span> <span class="n">btype</span><span class="p">:</span>
+        <span class="k">case</span> <span class="n">BlockType</span><span class="o">.</span><span class="n">FLOAT</span><span class="p">:</span>
+            <span class="k">def</span><span class="w"> </span><span class="nf">_upd</span><span class="p">(</span><span class="n">x_old</span><span class="p">:</span> <span class="n">Number</span><span class="p">,</span> <span class="n">v_new</span><span class="p">:</span> <span class="n">Number</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">                </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">                It is used to update the positions</span>
+<span class="sd">                of continuous &#39;float&#39; data blocks.</span>
+
+<span class="sd">                :param x_old: old position.</span>
+<span class="sd">                :param v_new: new velocity.</span>
+<span class="sd">                :return: new float position.</span>
+<span class="sd">                &quot;&quot;&quot;</span>
+                <span class="c1"># Ensure the new position stays within bounds.</span>
+                <span class="k">return</span> <span class="n">nb_clip_item</span><span class="p">(</span><span class="n">x_old</span> <span class="o">+</span> <span class="n">v_new</span><span class="p">,</span>
+                                    <span class="n">lower_bound</span><span class="p">,</span>
+                                    <span class="n">upper_bound</span><span class="p">)</span>
+            <span class="c1"># _end_def_</span>
+        <span class="k">case</span> <span class="n">BlockType</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">:</span>
+            <span class="k">def</span><span class="w"> </span><span class="nf">_upd</span><span class="p">(</span><span class="n">x_old</span><span class="p">:</span> <span class="n">Number</span><span class="p">,</span> <span class="n">v_new</span><span class="p">:</span> <span class="n">Number</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">                </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">                It is used to update the positions</span>
+<span class="sd">                of discrete &#39;integer&#39; data blocks.</span>
+
+<span class="sd">                :param x_old: old position.</span>
+<span class="sd">                :param v_new: new velocity.</span>
+<span class="sd">                :return: new integer position.</span>
+<span class="sd">                &quot;&quot;&quot;</span>
+                <span class="c1"># Round the new position.</span>
+                <span class="n">x_new</span> <span class="o">=</span> <span class="n">rint</span><span class="p">(</span><span class="n">x_old</span> <span class="o">+</span> <span class="n">v_new</span><span class="p">)</span>
+
+                <span class="c1"># Ensure the new position stays within bounds.</span>
+                <span class="k">return</span> <span class="n">nb_clip_item</span><span class="p">(</span><span class="n">x_new</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span>
+                                    <span class="n">lower_bound</span><span class="p">,</span>
+                                    <span class="n">upper_bound</span><span class="p">)</span>
+            <span class="c1"># _end_def_</span>
+        <span class="k">case</span> <span class="n">BlockType</span><span class="o">.</span><span class="n">BINARY</span><span class="p">:</span>
+            <span class="k">def</span><span class="w"> </span><span class="nf">_upd</span><span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">v_new</span><span class="p">:</span> <span class="n">Number</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">                </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">                It is used to update the positions</span>
+<span class="sd">                of discrete &#39;binary&#39; data blocks.</span>
+
+<span class="sd">                :param _: Unused first parameter.</span>
+<span class="sd">                :param v_new: new velocity.</span>
+<span class="sd">                :return: new binary position.</span>
+<span class="sd">                &quot;&quot;&quot;</span>
+                <span class="c1"># Compute the sigmoid function value.</span>
+                <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">v_new</span><span class="p">))</span>
+
+                <span class="c1"># Return a binary value using U(0,1).</span>
+                <span class="k">return</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">threshold</span> <span class="o">&gt;</span> <span class="n">c_rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="k">else</span> <span class="mi">0</span>
+            <span class="c1"># _end_def_</span>
+        <span class="k">case</span> <span class="n">BlockType</span><span class="o">.</span><span class="n">CATEGORICAL</span><span class="p">:</span>
+            <span class="k">def</span><span class="w"> </span><span class="nf">_upd</span><span class="p">(</span><span class="n">x_old</span><span class="p">:</span> <span class="n">Number</span><span class="p">,</span> <span class="n">v_new</span><span class="p">:</span> <span class="n">Number</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
+<span class="w">                </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">                It is used to update the positions</span>
+<span class="sd">                of discrete &#39;categorical&#39; data blocks.</span>
+
+<span class="sd">                :param x_old: old position.</span>
+<span class="sd">                :param v_new: new velocity.</span>
+<span class="sd">                :return: new categorical position.</span>
+<span class="sd">                &quot;&quot;&quot;</span>
+                <span class="c1"># Ensure the velocities are within limits.</span>
+                <span class="n">v_clipped</span> <span class="o">=</span> <span class="n">nb_clip_array</span><span class="p">(</span><span class="n">v_new</span><span class="p">,</span>
+                                          <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span>
+                                          <span class="o">+</span><span class="mf">0.5</span><span class="p">)</span>
+                <span class="c1"># Ensure the positions are within limits.</span>
+                <span class="n">x_new</span> <span class="o">=</span> <span class="n">nb_clip_array</span><span class="p">(</span><span class="n">x_old</span> <span class="o">+</span> <span class="n">v_clipped</span><span class="p">,</span>
+                                      <span class="mf">0.0</span><span class="p">,</span>
+                                      <span class="mf">1.0</span><span class="p">)</span>
+                <span class="c1"># Sum all the new variables.</span>
+                <span class="n">total</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x_new</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+                <span class="c1"># Check if the new values are very small.</span>
+                <span class="k">if</span> <span class="n">total</span> <span class="o">&lt;=</span> <span class="mf">1.0e-12</span><span class="p">:</span>
+                    <span class="c1"># Ensure there will be at least one</span>
+                    <span class="c1"># element with positive probability.</span>
+                    <span class="n">x_new</span><span class="p">[</span><span class="n">c_rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x_new</span><span class="p">))]</span> <span class="o">=</span> <span class="mf">1.0</span>
+
+                    <span class="k">return</span> <span class="n">x_new</span>
+                <span class="c1"># _end_if_</span>
+
+                <span class="c1"># Normalize</span>
+                <span class="k">return</span> <span class="n">x_new</span> <span class="o">/</span> <span class="n">total</span>
+            <span class="c1"># _end_def_</span>
+        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported BlockType: </span><span class="si">{</span><span class="n">btype</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="c1"># _end_def_</span>
+    <span class="k">return</span> <span class="n">_upd</span>
 <span class="c1"># _end_def_</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">upd_integer</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="c1"># Factory functions that return specialized closures.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_init_method</span><span class="p">(</span><span class="n">btype</span><span class="p">:</span> <span class="n">BlockType</span><span class="p">,</span>
+                     <span class="n">c_rng</span><span class="p">:</span> <span class="n">Generator</span><span class="p">,</span>
+                     <span class="n">n_vars</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+                     <span class="n">lower_bound</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                     <span class="n">upper_bound</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="n">ScalarOrArray</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    It is used to update the positions of discrete</span>
-<span class="sd">    &#39;integer&#39; data blocks.</span>
+<span class="sd">    Create a specialized position initialization closure for the given</span>
+<span class="sd">    BlockType, capturing fixed bounds, dimension, and RNG at initialization.</span>
 
-<span class="sd">    :param kwargs: contains the required parameters.</span>
+<span class="sd">    :param btype: BlockType.</span>
+<span class="sd">    :param c_rng: random number generator.</span>
+<span class="sd">    :param n_vars: number of variables in the block.</span>
+<span class="sd">    :param lower_bound: lower bound(s).</span>
+<span class="sd">    :param upper_bound: upper bound(s).</span>
 
-<span class="sd">    :return: a new (int) position.</span>
+<span class="sd">    :return: a zero-argument initialization closure.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># Round the new position.</span>
-    <span class="n">x_new</span> <span class="o">=</span> <span class="n">rint</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;x_old&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;v_new&quot;</span><span class="p">])</span>
+    <span class="k">match</span> <span class="n">btype</span><span class="p">:</span>
+        <span class="k">case</span> <span class="n">BlockType</span><span class="o">.</span><span class="n">FLOAT</span><span class="p">:</span>
+            <span class="k">def</span><span class="w"> </span><span class="nf">_init</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">                </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">                It is used to initialize randomly the positions of</span>
+<span class="sd">                continuous &#39;float&#39; data blocks.</span>
 
-    <span class="c1"># Ensure the new position stays within bounds.</span>
-    <span class="k">return</span> <span class="n">nb_clip_item</span><span class="p">(</span><span class="n">x_new</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span>
-                        <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;lower_bound&quot;</span><span class="p">],</span>
-                        <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;upper_bound&quot;</span><span class="p">])</span>
+<span class="sd">                :return: a new random (float) position within range.</span>
+<span class="sd">                &quot;&quot;&quot;</span>
+                <span class="k">return</span> <span class="n">c_rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">lower_bound</span><span class="p">,</span>
+                                     <span class="n">upper_bound</span><span class="p">)</span>
+            <span class="c1"># _end_def_</span>
+        <span class="k">case</span> <span class="n">BlockType</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">:</span>
+            <span class="k">def</span><span class="w"> </span><span class="nf">_init</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">                </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">                 It is used to initialize randomly the positions of</span>
+<span class="sd">                 discrete &#39;integer&#39; data blocks.</span>
+
+<span class="sd">                :return: a new random (int) position within range.</span>
+<span class="sd">                &quot;&quot;&quot;</span>
+                <span class="k">return</span> <span class="n">c_rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="n">lower_bound</span><span class="p">,</span>
+                                      <span class="n">upper_bound</span><span class="p">,</span>
+                                      <span class="n">endpoint</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+            <span class="c1"># _end_def_</span>
+        <span class="k">case</span> <span class="n">BlockType</span><span class="o">.</span><span class="n">BINARY</span><span class="p">:</span>
+            <span class="k">def</span><span class="w"> </span><span class="nf">_init</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">                </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">                It is used to initialize randomly the positions of</span>
+<span class="sd">                discrete &#39;binary&#39; data blocks.</span>
+
+<span class="sd">                :return: a new random (int) position within range.</span>
+<span class="sd">                &quot;&quot;&quot;</span>
+                <span class="k">return</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">c_rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.5</span> <span class="k">else</span> <span class="mi">0</span>
+            <span class="c1"># _end_def_</span>
+        <span class="k">case</span> <span class="n">BlockType</span><span class="o">.</span><span class="n">CATEGORICAL</span><span class="p">:</span>
+            <span class="c1"># Precompute the uniform probability vector once.</span>
+            <span class="n">uniform_probs</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n_vars</span><span class="p">,</span>
+                                             <span class="mf">1.0</span> <span class="o">/</span> <span class="n">n_vars</span><span class="p">,</span>
+                                             <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="k">def</span><span class="w"> </span><span class="nf">_init</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
+<span class="w">                </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">                It is used to initialize randomly the positions of</span>
+<span class="sd">                discrete &#39;categorical&#39; data blocks.</span>
+<span class="sd">                &quot;&quot;&quot;</span>
+                <span class="k">return</span> <span class="n">uniform_probs</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="c1"># _end_def_</span>
+        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unsupported BlockType: </span><span class="si">{</span><span class="n">btype</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_init</span>
 <span class="c1"># _end_def_</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">upd_binary</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    It is used to update the positions of discrete</span>
-<span class="sd">    &#39;binary&#39; data blocks.</span>
-
-<span class="sd">    :param kwargs: contains the required parameters.</span>
-
-<span class="sd">    :return: a new (binary) value.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># Compute the sigmoid function value.</span>
-    <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;v_new&quot;</span><span class="p">]))</span>
-
-    <span class="c1"># Assign the binary value using U(0,1).</span>
-    <span class="k">return</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">threshold</span> <span class="o">&gt;</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;rng&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="k">else</span> <span class="mi">0</span>
-<span class="c1"># _end_def_</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">upd_categorical</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ArrayLike</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    It is used to update the positions of discrete</span>
-<span class="sd">    &#39;categorical&#39; data blocks.</span>
-
-<span class="sd">    :param kwargs: contains the required parameters.</span>
-
-<span class="sd">    :return: a new array like with probabilities.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># Ensure the velocities are within limits.</span>
-    <span class="n">v_new</span> <span class="o">=</span> <span class="n">nb_clip_array</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;v_new&quot;</span><span class="p">],</span>
-                          <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span>
-                          <span class="o">+</span><span class="mf">0.5</span><span class="p">)</span>
-
-    <span class="c1"># Ensure the positions are within limits.</span>
-    <span class="n">x_new</span> <span class="o">=</span> <span class="n">nb_clip_array</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;x_old&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">v_new</span><span class="p">,</span>
-                          <span class="mf">0.0</span><span class="p">,</span>
-                          <span class="mf">1.0</span><span class="p">)</span>
-
-    <span class="c1"># Sum all the new variables.</span>
-    <span class="n">total</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x_new</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-
-    <span class="c1"># Check if the new values are very small.</span>
-    <span class="k">if</span> <span class="n">total</span> <span class="o">&lt;=</span> <span class="mf">1.0e-12</span><span class="p">:</span>
-        <span class="c1"># Ensure there will be at least one</span>
-        <span class="c1"># element with positive probability.</span>
-        <span class="n">x_new</span><span class="p">[</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;rng&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x_new</span><span class="p">))]</span> <span class="o">=</span> <span class="mf">1.0</span>
-
-        <span class="k">return</span> <span class="n">x_new</span>
-    <span class="c1"># _end_if_</span>
-
-    <span class="c1"># Normalize (to account for probabilities).</span>
-    <span class="k">return</span> <span class="n">x_new</span> <span class="o">/</span> <span class="n">total</span>
-<span class="c1"># _end_def_</span>
-
-<span class="c1"># Early binding of all the update methods.</span>
-<span class="n">_upd_methods</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">BlockType</span><span class="p">,</span> <span class="n">Callable</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="n">BlockType</span><span class="o">.</span><span class="n">FLOAT</span><span class="p">:</span> <span class="n">upd_float</span><span class="p">,</span>
-    <span class="n">BlockType</span><span class="o">.</span><span class="n">BINARY</span><span class="p">:</span> <span class="n">upd_binary</span><span class="p">,</span>
-    <span class="n">BlockType</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">:</span> <span class="n">upd_integer</span><span class="p">,</span>
-    <span class="n">BlockType</span><span class="o">.</span><span class="n">CATEGORICAL</span><span class="p">:</span> <span class="n">upd_categorical</span>
-<span class="p">}</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">init_float</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    It is used to initialize randomly the positions</span>
-<span class="sd">    of continuous &#39;float&#39; data blocks.</span>
-
-<span class="sd">    :param kwargs: contains the required parameters.</span>
-
-<span class="sd">    :return: a new random (float) position.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># Ensure the random position stays within bounds.</span>
-    <span class="k">return</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;rng&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;lower_bound&quot;</span><span class="p">],</span>
-                                 <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;upper_bound&quot;</span><span class="p">])</span>
-<span class="c1"># _end_def_</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">init_integer</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    It is used to initialize randomly the positions</span>
-<span class="sd">    of discrete &#39;integer&#39; data blocks.</span>
-
-<span class="sd">    :param kwargs: contains the required parameters.</span>
-
-<span class="sd">    :return: a new random (integer) position.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># Ensure the random position stays within bounds.</span>
-    <span class="k">return</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;rng&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;lower_bound&quot;</span><span class="p">],</span>
-                                  <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;upper_bound&quot;</span><span class="p">],</span>
-                                  <span class="n">endpoint</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
-<span class="c1"># _end_def_</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">init_binary</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    It is used to initialize randomly the positions</span>
-<span class="sd">    of discrete &#39;binary&#39; data blocks.</span>
-
-<span class="sd">    :param kwargs: contains the required parameters.</span>
-
-<span class="sd">    :return: a new random (binary) position.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># Fast alternative for a single bit generation.</span>
-    <span class="k">return</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;rng&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.5</span> <span class="k">else</span> <span class="mi">0</span>
-<span class="c1"># _end_def_</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">init_categorical</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    It is used to initialize randomly the positions</span>
-<span class="sd">    of discrete &#39;categorical&#39; data blocks.</span>
-
-<span class="sd">    :param kwargs: contains the required parameters.</span>
-
-<span class="sd">    :return: a new array like with equal probabilities.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># Get the number of variables.</span>
-    <span class="n">n_vars</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;n_vars&quot;</span><span class="p">]</span>
-
-    <span class="c1"># Set the variables uniformly.</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n_vars</span><span class="p">)</span><span class="o">/</span><span class="n">n_vars</span>
-<span class="c1"># _end_def_</span>
-
-<span class="c1"># Early binding of all the init methods.</span>
-<span class="n">_init_methods</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">BlockType</span><span class="p">,</span> <span class="n">Callable</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="n">BlockType</span><span class="o">.</span><span class="n">FLOAT</span><span class="p">:</span> <span class="n">init_float</span><span class="p">,</span>
-    <span class="n">BlockType</span><span class="o">.</span><span class="n">BINARY</span><span class="p">:</span> <span class="n">init_binary</span><span class="p">,</span>
-    <span class="n">BlockType</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">:</span> <span class="n">init_integer</span><span class="p">,</span>
-    <span class="n">BlockType</span><span class="o">.</span><span class="n">CATEGORICAL</span><span class="p">:</span> <span class="n">init_categorical</span>
-<span class="p">}</span>
 
 <span class="c1"># Public interface.</span>
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;DataBlock&quot;</span><span class="p">]</span>
@@ -314,7 +330,15 @@
 
         <span class="c1"># Sanity check.</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">btype</span><span class="p">,</span> <span class="n">BlockType</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: Unknown Block Type </span><span class="si">{</span><span class="n">btype</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: &quot;</span>
+                            <span class="sa">f</span><span class="s2">&quot;Unknown Block Type </span><span class="si">{</span><span class="n">btype</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+        <span class="c1"># _end_if_</span>
+
+        <span class="c1"># Sanity check.</span>
+        <span class="k">if</span> <span class="n">btype</span> <span class="ow">in</span> <span class="p">(</span><span class="n">BlockType</span><span class="o">.</span><span class="n">FLOAT</span><span class="p">,</span> <span class="n">BlockType</span><span class="o">.</span><span class="n">INTEGER</span><span class="p">,</span> <span class="n">BlockType</span><span class="o">.</span><span class="n">BINARY</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">position</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: &quot;</span>
+                                 <span class="sa">f</span><span class="s2">&quot;BlockType.</span><span class="si">{</span><span class="n">btype</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> requires a scalar position.&quot;</span><span class="p">)</span>
         <span class="c1"># _end_if_</span>
 
         <span class="c1"># Assign the data block type.</span>
@@ -328,6 +352,9 @@
 
             <span class="c1"># Simple copy to scalar method.</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_copy_best</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copy_to_scalar</span>
+
+            <span class="c1"># Number of variables.</span>
+            <span class="n">_n_vars</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># Make array copies.</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_position</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -335,6 +362,9 @@
 
             <span class="c1"># Get a local reference of the copy-to.</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_copy_best</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copy_to_array</span>
+
+            <span class="c1"># Number of variables.</span>
+            <span class="n">_n_vars</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>
         <span class="c1"># _end_if_</span>
 
         <span class="c1"># Check if the lower and upper bounds are set.</span>
@@ -361,10 +391,17 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_valid_set</span> <span class="o">=</span> <span class="n">valid_set</span>
 
         <span class="c1"># Early bind of update method.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_upd_method</span> <span class="o">=</span> <span class="n">_upd_methods</span><span class="p">[</span><span class="n">btype</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_upd_method</span> <span class="o">=</span> <span class="n">make_upd_method</span><span class="p">(</span><span class="n">btype</span><span class="p">,</span>
+                                           <span class="n">DataBlock</span><span class="o">.</span><span class="n">rng</span><span class="p">,</span>
+                                           <span class="bp">self</span><span class="o">.</span><span class="n">_lower_bound</span><span class="p">,</span>
+                                           <span class="bp">self</span><span class="o">.</span><span class="n">_upper_bound</span><span class="p">)</span>
 
         <span class="c1"># Early bind of initialization method.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_init_method</span> <span class="o">=</span> <span class="n">_init_methods</span><span class="p">[</span><span class="n">btype</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_init_method</span> <span class="o">=</span> <span class="n">make_init_method</span><span class="p">(</span><span class="n">btype</span><span class="p">,</span>
+                                             <span class="n">DataBlock</span><span class="o">.</span><span class="n">rng</span><span class="p">,</span>
+                                             <span class="n">_n_vars</span><span class="p">,</span>
+                                             <span class="bp">self</span><span class="o">.</span><span class="n">_lower_bound</span><span class="p">,</span>
+                                             <span class="bp">self</span><span class="o">.</span><span class="n">_upper_bound</span><span class="p">)</span>
     <span class="c1"># _end_def_</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_copy_to_scalar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Number</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -396,14 +433,16 @@
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">set_seed</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">new_seed</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Sets a new seed for the random number generator.</span>
+<span class="sd">        Sets a new seed for the random number generator</span>
+<span class="sd">        in-place, so all existing DataBlock closures</span>
+<span class="sd">        immediately reflect the new seed.</span>
 
 <span class="sd">        :param new_seed: New seed value (default=None).</span>
 
 <span class="sd">        :return: None.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Re-initialize the class variable.</span>
-        <span class="bp">cls</span><span class="o">.</span><span class="n">rng</span> <span class="o">=</span> <span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">new_seed</span><span class="p">)</span></div>
+        <span class="c1"># Re-seed the class variable in-place.</span>
+        <span class="bp">cls</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">bit_generator</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">new_seed</span><span class="p">)</span><span class="o">.</span><span class="n">bit_generator</span><span class="o">.</span><span class="n">state</span></div>
 
     <span class="c1"># _end_def_</span>
 
@@ -426,13 +465,8 @@
 
 <span class="sd">        :return: None.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Differentiate between scalar and vector data block.</span>
-        <span class="n">n_vars</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_position</span><span class="p">)</span> <span class="k">else</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_position</span><span class="p">)</span>
-
-        <span class="c1"># Assign the function value to the new position.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_position</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_init_method</span><span class="p">(</span><span class="n">rng</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="p">,</span> <span class="n">n_vars</span><span class="o">=</span><span class="n">n_vars</span><span class="p">,</span>
-                                           <span class="n">lower_bound</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_lower_bound</span><span class="p">,</span>
-                                           <span class="n">upper_bound</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_upper_bound</span><span class="p">)</span></div>
+        <span class="c1"># Sample a new value to the new position.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_position</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_init_method</span><span class="p">()</span></div>
 
     <span class="c1"># _end_def_</span>
 
@@ -457,11 +491,7 @@
 <span class="sd">        :return: None.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># Update the position with the new values.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_position</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_upd_method</span><span class="p">(</span><span class="n">rng</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="p">,</span>
-                                          <span class="n">v_new</span><span class="o">=</span><span class="n">v_new</span><span class="p">,</span>
-                                          <span class="n">x_old</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_position</span><span class="p">,</span>
-                                          <span class="n">lower_bound</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_lower_bound</span><span class="p">,</span>
-                                          <span class="n">upper_bound</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_upper_bound</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_position</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_upd_method</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_position</span><span class="p">,</span> <span class="n">v_new</span><span class="p">)</span>
     <span class="c1"># _end_def_</span>
 
     <span class="nd">@property</span>
