@@ -1,4 +1,5 @@
 import unittest
+from copy import deepcopy
 
 import numpy as np
 from star_pso.utils.auxiliary import BlockType
@@ -20,11 +21,10 @@ class TestDataBlock(unittest.TestCase):
 
     def test_init(self):
         """
-        Check if the DataBlock has a valid BlockType.
+        Check if the DataBlock validates BlockType and bounds properly.
 
         :return: None.
         """
-
         # Check if btype is valid.
         with self.assertRaises(TypeError):
             _ = DataBlock(position=0.01,
@@ -38,27 +38,30 @@ class TestDataBlock(unittest.TestCase):
                           btype=BlockType.FLOAT,
                           lower_bound=[-1.0, +2.0],
                           upper_bound=[+1.0, -2.0])
+
+        # Check that captured bounds are read-only.
+        blk = DataBlock(position=[0.1, 0.2],
+                        btype=BlockType.FLOAT,
+                        lower_bound=[-1.0, -1.0],
+                        upper_bound=[+1.0, +1.0])
+        with self.assertRaises(ValueError):
+            blk._lower_bound[0] = -5.0
     # _end_def_
 
     def test_set_seed(self):
         """
-        Test the (re)-setting of the random number generator.
+        Test the in-place (re)-setting of the random number generator
+        and verify that existing DataBlock closures stay synchronized.
         """
-        # Create a test data block (FLOAT).
-        blk = DataBlock(position=self.rng.random(),
-                        btype=BlockType.FLOAT,
-                        lower_bound=0.0,
-                        upper_bound=1.0)
+        # Create a test data block BEFORE setting the seed (BINARY uses RNG in closure).
+        blk = DataBlock(position=0, btype=BlockType.BINARY)
+
         # Set the seed.
         blk.set_seed(100)
-
-        # Get a random number.
         x1 = blk.rng.random()
 
         # Change the seed.
         blk.set_seed(101)
-
-        # Get a new random number.
         x2 = blk.rng.random()
 
         # These numbers should NOT BE equal.
@@ -66,170 +69,209 @@ class TestDataBlock(unittest.TestCase):
 
         # Change the seed back to 100.
         blk.set_seed(100)
-
-        # Get a new random number.
         x3 = blk.rng.random()
 
         # These numbers should BE equal.
         self.assertEqual(x1, x3)
+
+        # Verify existing closure reflects set_seed() determinism.
+        blk.set_seed(42)
+        seq_a = []
+        for _ in range(10):
+            blk.position = 0.0  # sigmoid(0.0) = 0.5 -> uses closure RNG
+            seq_a.append(blk.position)
+
+        blk.set_seed(42)
+        seq_b = []
+        for _ in range(10):
+            blk.position = 0.0
+            seq_b.append(blk.position)
+
+        self.assertEqual(seq_a, seq_b)
     # _end_def_
 
     def test_position_float(self):
         """
-        Test whether the upd_float() returns a float variable.
+        Test whether the FLOAT update closure returns a clipped float variable.
 
         :return: None.
         """
-
-        # Create a test data block (FLOAT).
-        blk = DataBlock(position=self.rng.random(),
+        blk = DataBlock(position=0.5,
                         btype=BlockType.FLOAT,
                         lower_bound=0.0,
                         upper_bound=1.0)
 
-        # Here we test the upd_float().
-        blk.position = self.rng.random()
-        self.assertTrue(isinstance(blk.position, float))
+        blk.position = 0.1
+        self.assertIsInstance(blk.position, float)
+        self.assertAlmostEqual(blk.position, 0.6)
+
+        # Verify captured upper and lower bounds clip properly.
+        blk.position = 5.0
+        self.assertEqual(blk.position, 1.0)
+
+        blk.position = -5.0
+        self.assertEqual(blk.position, 0.0)
     # _end_def_
 
     def test_position_integer(self):
         """
-        Test whether the upd_integer() returns an integer variable.
+        Test whether the INTEGER update closure returns a clipped integer variable.
 
         :return: None.
         """
-
-        # Create a test data block (INTEGER).
-        blk = DataBlock(position=self.rng.integers(-5, 5),
+        blk = DataBlock(position=0,
                         btype=BlockType.INTEGER,
                         lower_bound=-10,
                         upper_bound=+10)
 
-        # Here we test the upd_integer().
-        blk.position = self.rng.random()
-        self.assertTrue(isinstance(blk.position, int))
+        blk.position = 2.6
+        self.assertIsInstance(blk.position, int)
+        self.assertEqual(blk.position, 3)
+
+        # Verify captured upper and lower bounds clip properly.
+        blk.position = 50.0
+        self.assertEqual(blk.position, 10)
+
+        blk.position = -50.0
+        self.assertEqual(blk.position, -10)
     # _end_def_
 
     def test_position_binary(self):
         """
-        Test whether the upd_binary() returns a binary variable.
+        Test whether the BINARY update closure returns a binary variable.
 
         :return: None.
         """
-
-        # Create a test data block (BINARY).
         blk = DataBlock(position=self.rng.integers(0, 2),
                         btype=BlockType.BINARY)
 
-        # Here we test the upd_binary().
         blk.position = self.rng.random()
-        self.assertTrue(blk.position in (0, 1))
+        self.assertIn(blk.position, (0, 1))
+        self.assertIsInstance(blk.position, int)
     # _end_def_
 
     def test_position_categorical(self):
         """
-        Test whether the upd_categorical() returns
-        a vector of probabilities that sum to one.
+        Test whether the CATEGORICAL update closure returns
+        a vector of probabilities that sum to one, including the near-zero fallback.
 
         :return: None.
         """
-        # Test variable set.
         var_set = ["a", "b", "c"]
-
-        # Get the size of the vector.
         n_var = len(var_set)
 
-        # Create a test data block (CATEGORICAL).
         blk = DataBlock(BlockType.CATEGORICAL,
-                        np.ones(n_var)/n_var,
+                        np.full(n_var, 1.0 / n_var, dtype=float),
                         valid_set=var_set)
 
-        # Here we test the upd_categorical().
         blk.position = self.rng.random(n_var)
         self.assertAlmostEqual(np.sum(blk.position), 1.0)
+
+        # Force all elements to clip to 0.0 so total <= 1e-12 triggers fallback.
+        blk.position = np.full(n_var, -10.0)
+        self.assertAlmostEqual(np.sum(blk.position), 1.0)
+        self.assertEqual(np.count_nonzero(blk.position == 1.0), 1)
     # _end_def_
 
     def test_reset_position_float(self):
         """
-        Test whether the init_float() returns a float variable.
+        Test whether the FLOAT init closure returns a float within bounds.
 
         :return: None.
         """
-
-        # Create a test data block (FLOAT).
         blk = DataBlock(position=self.rng.random(),
                         btype=BlockType.FLOAT,
                         lower_bound=0.0,
                         upper_bound=1.0)
 
-        # Here we test the init_float().
         blk.reset_position()
 
         self.assertTrue(0.0 <= blk.position <= 1.0)
-        self.assertTrue(isinstance(blk.position, float))
+        self.assertIsInstance(blk.position, float)
     # _end_def_
 
     def test_reset_position_integer(self):
         """
-        Test whether the init_integer() returns
-        an integer variable within its limits.
+        Test whether the INTEGER init closure returns an integer within limits.
 
         :return: None.
         """
-        # Create a test data block (INTEGER).
         blk = DataBlock(position=self.rng.integers(-5, 5),
                         btype=BlockType.INTEGER,
                         lower_bound=-10,
                         upper_bound=+10)
 
-        # Here we test the init_integer().
         blk.reset_position()
 
         self.assertTrue(-10 <= blk.position <= 10)
-        self.assertTrue(isinstance(blk.position, int))
+        self.assertIsInstance(blk.position, int)
     # _end_def_
 
     def test_reset_position_binary(self):
         """
-        Test whether the init_binary() returns
-        a binary variable, within (0, 1).
+        Test whether the BINARY init closure returns a binary variable in (0, 1).
 
         :return: None.
         """
-
-        # Create a test data block (BINARY).
-        blk = DataBlock(position=self.rng.integers(0, 2, dtype=int),
+        blk = DataBlock(position=int(self.rng.integers(0, 2)),
                         btype=BlockType.BINARY)
 
-        # Here we test the init_binary().
         blk.reset_position()
 
-        self.assertTrue(blk.position in (0, 1))
-        self.assertTrue(isinstance(blk.position, int))
+        self.assertIn(blk.position, (0, 1))
+        self.assertIsInstance(blk.position, int)
     # _end_def_
 
-    def test_rest_position_categorical(self):
+    def test_reset_position_categorical(self):
         """
-        Test whether the init_categorical() returns
-        a vector of probabilities that sum to one.
+        Test whether the CATEGORICAL init closure returns
+        a fresh vector of uniform probabilities that sum to one.
 
         :return: None.
         """
-        # Test variable set.
         var_set = ["a", "b", "c"]
-
-        # Get the size of the vector.
         n_var = len(var_set)
 
-        # Create a test data block (CATEGORICAL).
         blk = DataBlock(BlockType.CATEGORICAL,
-                        np.ones(n_var)/n_var,
+                        np.full(n_var, 1.0 / n_var, dtype=float),
                         valid_set=var_set)
 
-        # Here we test the init_categorical().
         blk.reset_position()
+        first_reset = blk.position
 
+        self.assertAlmostEqual(np.sum(first_reset), 1.0)
+
+        # Mutate the array and reset again to verify a fresh copy is returned.
+        first_reset[0] = 99.0
+        blk.reset_position()
         self.assertAlmostEqual(np.sum(blk.position), 1.0)
+        self.assertAlmostEqual(blk.position[0], 1.0 / n_var)
+    # _end_def_
+
+    def test_deepcopy_and_reset(self):
+        """
+        Test __deepcopy__ and full reset(new_position=...) behavior.
+
+        :return: None.
+        """
+        blk = DataBlock(BlockType.FLOAT,
+                        position=0.2,
+                        lower_bound=-1.0,
+                        upper_bound=+1.0)
+
+        clone = deepcopy(blk)
+        self.assertEqual(blk, clone)
+
+        # Updating clone position should not affect original block.
+        clone.position = 0.5
+        self.assertNotEqual(blk, clone)
+        self.assertAlmostEqual(blk.position, 0.2)
+        self.assertAlmostEqual(clone.position, 0.7)
+
+        # Explicit reset updates both position and best_position.
+        clone.reset(new_position=-0.1)
+        self.assertAlmostEqual(clone.position, -0.1)
+        self.assertAlmostEqual(clone.best_position, -0.1)
     # _end_def_
 
     def test_equals(self):
@@ -238,57 +280,35 @@ class TestDataBlock(unittest.TestCase):
 
         :return: None.
         """
-        # Test variable set.
         var_set = ["a", "b", "c", "d"]
-
-        # Size of the vector.
         n_var = len(var_set)
 
-        # DataBlock 1.
         p1 = DataBlock(BlockType.FLOAT,
                        9.0,
                        lower_bound=-10.0,
                        upper_bound=+10.0)
-
-        # Should be TRUE.
         self.assertTrue(p1 == p1)
 
-        # DataBlock 2.
         p2 = DataBlock(BlockType.INTEGER,
                        1,
                        lower_bound=-3,
                        upper_bound=+3)
-
-        # Should be TRUE.
         self.assertTrue(p2 == p2)
 
-        # DataBlock 3.
         p3 = DataBlock(BlockType.CATEGORICAL,
-                       np.ones(n_var) / n_var,
+                       np.full(n_var, 1.0 / n_var, dtype=float),
                        valid_set=var_set)
-
-        # Should be TRUE.
         self.assertTrue(p3 == p3)
 
-        # DataBlock 4 (identical to p2).
         p4 = DataBlock(BlockType.INTEGER,
                        1,
                        lower_bound=-3,
                        upper_bound=+3)
-
-        # Should be TRUE.
         self.assertTrue(p4 == p4)
-
-        # Should be TRUE.
         self.assertTrue(p4 == p2)
 
-        # Should be FALSE.
         self.assertFalse(p1 == p2)
-
-        # Should be FALSE.
         self.assertFalse(p2 == p3)
-
-        # Should be FALSE.
         self.assertFalse(p3 == p1)
     # _end_def_
 
