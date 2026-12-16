@@ -25,7 +25,7 @@ from typing import (Optional, Callable)
 
 import numpy as np
 from numpy import array, rint
-from numpy.typing import (ArrayLike, NDArray)
+from numpy.typing import NDArray
 from numpy.random import (default_rng, Generator)
 
 from star_pso.utils import ScalarOrArray
@@ -33,164 +33,180 @@ from star_pso.utils.auxiliary import (BlockType,
                                       nb_clip_item,
                                       nb_clip_array)
 
-# Auxiliary functions.
-def upd_float(**kwargs) -> float:
+# Factory functions that return specialized closures.
+def make_upd_method(btype: BlockType,
+                    c_rng: Generator,
+                    lower_bound: NDArray | None = None,
+                    upper_bound: NDArray | None = None) -> Callable:
     """
-    It is used to update the positions of continuous
-    'float' data blocks.
+    Create a specialized position update closure for the given
+    BlockType, capturing fixed bounds once at initialization.
 
-    :param kwargs: contains the required parameters.
+    :param btype: BlockType.
+    :param c_rng: random number generator.
+    :param lower_bound: lower bound.
+    :param upper_bound: upper bound.
 
-    :return: a new (float) position.
+    :return: a specialized position update closure.
     """
-    # Ensure the new position stays within bounds.
-    return nb_clip_item(kwargs["x_old"] + kwargs["v_new"],
-                        kwargs["lower_bound"],
-                        kwargs["upper_bound"])
+    match btype:
+        case BlockType.FLOAT:
+            def _upd(x_old: Number, v_new: Number) -> float:
+                """
+                It is used to update the positions
+                of continuous 'float' data blocks.
+
+                :param x_old: old position.
+                :param v_new: new velocity.
+                :return: new float position.
+                """
+                # Ensure the new position stays within bounds.
+                return nb_clip_item(x_old + v_new,
+                                    lower_bound,
+                                    upper_bound)
+            # _end_def_
+        case BlockType.INTEGER:
+            def _upd(x_old: Number, v_new: Number) -> int:
+                """
+                It is used to update the positions
+                of discrete 'integer' data blocks.
+
+                :param x_old: old position.
+                :param v_new: new velocity.
+                :return: new integer position.
+                """
+                # Round the new position.
+                x_new = rint(x_old + v_new)
+
+                # Ensure the new position stays within bounds.
+                return nb_clip_item(x_new.astype(int),
+                                    lower_bound,
+                                    upper_bound)
+            # _end_def_
+        case BlockType.BINARY:
+            def _upd(_, v_new: Number) -> int:
+                """
+                It is used to update the positions
+                of discrete 'binary' data blocks.
+
+                :param _: Unused first parameter.
+                :param v_new: new velocity.
+                :return: new binary position.
+                """
+                # Compute the sigmoid function value.
+                threshold: float = 1.0 / (1.0 + exp(-v_new))
+
+                # Return a binary value using U(0,1).
+                return 1 if threshold > c_rng.random() else 0
+            # _end_def_
+        case BlockType.CATEGORICAL:
+            def _upd(x_old: Number, v_new: Number) -> NDArray:
+                """
+                It is used to update the positions
+                of discrete 'categorical' data blocks.
+
+                :param x_old: old position.
+                :param v_new: new velocity.
+                :return: new categorical position.
+                """
+                # Ensure the velocities are within limits.
+                v_clipped = nb_clip_array(v_new,
+                                          -0.5,
+                                          +0.5)
+                # Ensure the positions are within limits.
+                x_new = nb_clip_array(x_old + v_clipped,
+                                      0.0,
+                                      1.0)
+                # Sum all the new variables.
+                total: float = np.sum(x_new, dtype=float)
+
+                # Check if the new values are very small.
+                if total <= 1.0e-12:
+                    # Ensure there will be at least one
+                    # element with positive probability.
+                    x_new[c_rng.integers(len(x_new))] = 1.0
+
+                    return x_new
+                # _end_if_
+
+                # Normalize
+                return x_new / total
+            # _end_def_
+        case _:
+            raise ValueError(f"Unsupported BlockType: {btype}")
+    # _end_def_
+    return _upd
 # _end_def_
 
-def upd_integer(**kwargs) -> int:
+# Factory functions that return specialized closures.
+def make_init_method(btype: BlockType,
+                     c_rng: Generator,
+                     n_vars: int = 1,
+                     lower_bound: NDArray | None = None,
+                     upper_bound: NDArray | None = None) -> Callable[[], ScalarOrArray]:
     """
-    It is used to update the positions of discrete
-    'integer' data blocks.
+    Create a specialized position initialization closure for the given
+    BlockType, capturing fixed bounds, dimension, and RNG at initialization.
 
-    :param kwargs: contains the required parameters.
+    :param btype: BlockType.
+    :param c_rng: random number generator.
+    :param n_vars: number of variables in the block.
+    :param lower_bound: lower bound(s).
+    :param upper_bound: upper bound(s).
 
-    :return: a new (int) position.
+    :return: a zero-argument initialization closure.
     """
-    # Round the new position.
-    x_new = rint(kwargs["x_old"] + kwargs["v_new"])
+    match btype:
+        case BlockType.FLOAT:
+            def _init() -> float:
+                """
+                It is used to initialize randomly the positions of
+                continuous 'float' data blocks.
 
-    # Ensure the new position stays within bounds.
-    return nb_clip_item(x_new.astype(int),
-                        kwargs["lower_bound"],
-                        kwargs["upper_bound"])
+                :return: a new random (float) position within range.
+                """
+                return c_rng.uniform(lower_bound,
+                                     upper_bound)
+            # _end_def_
+        case BlockType.INTEGER:
+            def _init() -> int:
+                """
+                 It is used to initialize randomly the positions of
+                 discrete 'integer' data blocks.
+
+                :return: a new random (int) position within range.
+                """
+                return c_rng.integers(lower_bound,
+                                      upper_bound,
+                                      endpoint=True, dtype=int)
+            # _end_def_
+        case BlockType.BINARY:
+            def _init() -> int:
+                """
+                It is used to initialize randomly the positions of
+                discrete 'binary' data blocks.
+
+                :return: a new random (int) position within range.
+                """
+                return 1 if c_rng.random() < 0.5 else 0
+            # _end_def_
+        case BlockType.CATEGORICAL:
+            # Precompute the uniform probability vector once.
+            uniform_probs: NDArray = np.full(n_vars,
+                                             1.0 / n_vars,
+                                             dtype=float)
+            def _init() -> NDArray:
+                """
+                It is used to initialize randomly the positions of
+                discrete 'categorical' data blocks.
+                """
+                return uniform_probs.copy()
+            # _end_def_
+        case _:
+            raise ValueError(f"Unsupported BlockType: {btype}")
+
+    return _init
 # _end_def_
-
-def upd_binary(**kwargs) -> int:
-    """
-    It is used to update the positions of discrete
-    'binary' data blocks.
-
-    :param kwargs: contains the required parameters.
-
-    :return: a new (binary) value.
-    """
-    # Compute the sigmoid function value.
-    threshold: float = 1.0 / (1.0 + exp(-kwargs["v_new"]))
-
-    # Assign the binary value using U(0,1).
-    return 1 if threshold > kwargs["rng"].random() else 0
-# _end_def_
-
-def upd_categorical(**kwargs) -> ArrayLike:
-    """
-    It is used to update the positions of discrete
-    'categorical' data blocks.
-
-    :param kwargs: contains the required parameters.
-
-    :return: a new array like with probabilities.
-    """
-    # Ensure the velocities are within limits.
-    v_new = nb_clip_array(kwargs["v_new"],
-                          -0.5,
-                          +0.5)
-
-    # Ensure the positions are within limits.
-    x_new = nb_clip_array(kwargs["x_old"] + v_new,
-                          0.0,
-                          1.0)
-
-    # Sum all the new variables.
-    total = np.sum(x_new, dtype=float)
-
-    # Check if the new values are very small.
-    if total <= 1.0e-12:
-        # Ensure there will be at least one
-        # element with positive probability.
-        x_new[kwargs["rng"].integers(len(x_new))] = 1.0
-
-        return x_new
-    # _end_if_
-
-    # Normalize (to account for probabilities).
-    return x_new / total
-# _end_def_
-
-# Early binding of all the update methods.
-_upd_methods: dict[BlockType, Callable] = {
-    BlockType.FLOAT: upd_float,
-    BlockType.BINARY: upd_binary,
-    BlockType.INTEGER: upd_integer,
-    BlockType.CATEGORICAL: upd_categorical
-}
-
-def init_float(**kwargs) -> float:
-    """
-    It is used to initialize randomly the positions
-    of continuous 'float' data blocks.
-
-    :param kwargs: contains the required parameters.
-
-    :return: a new random (float) position.
-    """
-    # Ensure the random position stays within bounds.
-    return kwargs["rng"].uniform(kwargs["lower_bound"],
-                                 kwargs["upper_bound"])
-# _end_def_
-
-def init_integer(**kwargs) -> int:
-    """
-    It is used to initialize randomly the positions
-    of discrete 'integer' data blocks.
-
-    :param kwargs: contains the required parameters.
-
-    :return: a new random (integer) position.
-    """
-    # Ensure the random position stays within bounds.
-    return kwargs["rng"].integers(kwargs["lower_bound"],
-                                  kwargs["upper_bound"],
-                                  endpoint=True, dtype=int)
-# _end_def_
-
-def init_binary(**kwargs) -> int:
-    """
-    It is used to initialize randomly the positions
-    of discrete 'binary' data blocks.
-
-    :param kwargs: contains the required parameters.
-
-    :return: a new random (binary) position.
-    """
-    # Fast alternative for a single bit generation.
-    return 1 if kwargs["rng"].random() < 0.5 else 0
-# _end_def_
-
-def init_categorical(**kwargs) -> NDArray:
-    """
-    It is used to initialize randomly the positions
-    of discrete 'categorical' data blocks.
-
-    :param kwargs: contains the required parameters.
-
-    :return: a new array like with equal probabilities.
-    """
-    # Get the number of variables.
-    n_vars: int = kwargs["n_vars"]
-
-    # Set the variables uniformly.
-    return np.ones(n_vars)/n_vars
-# _end_def_
-
-# Early binding of all the init methods.
-_init_methods: dict[BlockType, Callable] = {
-    BlockType.FLOAT: init_float,
-    BlockType.BINARY: init_binary,
-    BlockType.INTEGER: init_integer,
-    BlockType.CATEGORICAL: init_categorical
-}
 
 # Public interface.
 __all__ = ["DataBlock"]
@@ -239,7 +255,15 @@ class DataBlock:
 
         # Sanity check.
         if not isinstance(btype, BlockType):
-            raise TypeError(f"{self.__class__.__name__}: Unknown Block Type {btype}.")
+            raise TypeError(f"{self.__class__.__name__}: "
+                            f"Unknown Block Type {btype}.")
+        # _end_if_
+
+        # Sanity check.
+        if btype in (BlockType.FLOAT, BlockType.INTEGER, BlockType.BINARY):
+            if not np.isscalar(position):
+                raise ValueError(f"{self.__class__.__name__}: "
+                                 f"BlockType.{btype.name} requires a scalar position.")
         # _end_if_
 
         # Assign the data block type.
@@ -253,6 +277,9 @@ class DataBlock:
 
             # Simple copy to scalar method.
             self._copy_best = self._copy_to_scalar
+
+            # Number of variables.
+            _n_vars: int = 1
         else:
             # Make array copies.
             self._position = array(position, copy=True)
@@ -260,6 +287,9 @@ class DataBlock:
 
             # Get a local reference of the copy-to.
             self._copy_best = self._copy_to_array
+
+            # Number of variables.
+            _n_vars: int = len(position)
         # _end_if_
 
         # Check if the lower and upper bounds are set.
@@ -286,10 +316,17 @@ class DataBlock:
         self._valid_set = valid_set
 
         # Early bind of update method.
-        self._upd_method = _upd_methods[btype]
+        self._upd_method = make_upd_method(btype,
+                                           DataBlock.rng,
+                                           self._lower_bound,
+                                           self._upper_bound)
 
         # Early bind of initialization method.
-        self._init_method = _init_methods[btype]
+        self._init_method = make_init_method(btype,
+                                             DataBlock.rng,
+                                             _n_vars,
+                                             self._lower_bound,
+                                             self._upper_bound)
     # _end_def_
 
     def _copy_to_scalar(self, x: Number) -> None:
@@ -319,14 +356,16 @@ class DataBlock:
     @classmethod
     def set_seed(cls, new_seed=None) -> None:
         """
-        Sets a new seed for the random number generator.
+        Sets a new seed for the random number generator
+        in-place, so all existing DataBlock closures
+        immediately reflect the new seed.
 
         :param new_seed: New seed value (default=None).
 
         :return: None.
         """
-        # Re-initialize the class variable.
-        cls.rng = default_rng(seed=new_seed)
+        # Re-seed the class variable in-place.
+        cls.rng.bit_generator.state = default_rng(seed=new_seed).bit_generator.state
     # _end_def_
 
     @property
@@ -346,13 +385,8 @@ class DataBlock:
 
         :return: None.
         """
-        # Differentiate between scalar and vector data block.
-        n_vars = 1 if np.isscalar(self._position) else len(self._position)
-
-        # Assign the function value to the new position.
-        self._position = self._init_method(rng=self.rng, n_vars=n_vars,
-                                           lower_bound=self._lower_bound,
-                                           upper_bound=self._upper_bound)
+        # Sample a new value to the new position.
+        self._position = self._init_method()
     # _end_def_
 
     @property
@@ -376,11 +410,7 @@ class DataBlock:
         :return: None.
         """
         # Update the position with the new values.
-        self._position = self._upd_method(rng=self.rng,
-                                          v_new=v_new,
-                                          x_old=self._position,
-                                          lower_bound=self._lower_bound,
-                                          upper_bound=self._upper_bound)
+        self._position = self._upd_method(self._position, v_new)
     # _end_def_
 
     @property
