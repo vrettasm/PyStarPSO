@@ -40,7 +40,7 @@ class TestDataBlock(unittest.TestCase):
                           upper_bound=[+1.0, -2.0])
 
         # Check that captured bounds are read-only.
-        blk = DataBlock(position=[0.1, 0.2],
+        blk = DataBlock(position=0.1,
                         btype=BlockType.FLOAT,
                         lower_bound=[-1.0, -1.0],
                         upper_bound=[+1.0, +1.0])
