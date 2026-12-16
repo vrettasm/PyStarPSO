@@ -54,13 +54,15 @@ class TestSwarm(unittest.TestCase):
         n_particles = 10
 
         # Initialize the JAT particle population.
-        swarm_b = Swarm([JatParticle([DataBlock(self.rng.uniform(-10.0, +10.0),
-                                                BlockType.FLOAT,
-                                                lower_bound=-10.0,
-                                                upper_bound=+10.0),
-                                      DataBlock(np.ones(n_dim) / n_dim,
-                                                BlockType.CATEGORICAL,
-                                                valid_set=var_set)]) for _ in range(n_particles)])
+        swarm_b = Swarm([
+            JatParticle([DataBlock(BlockType.FLOAT,
+                                   self.rng.uniform(-10.0, +10.0),
+                                   lower_bound=-10.0, upper_bound=+10.0),
+                         DataBlock(BlockType.CATEGORICAL,
+                                   np.ones(n_dim) / n_dim,
+                                   valid_set=var_set)])
+            for _ in range(n_particles)
+        ])
         # Check if it has categorical variables.
         self.assertTrue(swarm_b.has_categorical)
     # _end_def_

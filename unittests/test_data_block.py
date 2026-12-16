@@ -140,8 +140,8 @@ class TestDataBlock(unittest.TestCase):
         n_var = len(var_set)
 
         # Create a test data block (CATEGORICAL).
-        blk = DataBlock(np.ones(n_var)/n_var,
-                        BlockType.CATEGORICAL,
+        blk = DataBlock(BlockType.CATEGORICAL,
+                        np.ones(n_var)/n_var,
                         valid_set=var_set)
 
         # Here we test the upd_categorical().
@@ -222,8 +222,8 @@ class TestDataBlock(unittest.TestCase):
         n_var = len(var_set)
 
         # Create a test data block (CATEGORICAL).
-        blk = DataBlock(np.ones(n_var)/n_var,
-                        BlockType.CATEGORICAL,
+        blk = DataBlock(BlockType.CATEGORICAL,
+                        np.ones(n_var)/n_var,
                         valid_set=var_set)
 
         # Here we test the init_categorical().
@@ -245,8 +245,8 @@ class TestDataBlock(unittest.TestCase):
         n_var = len(var_set)
 
         # DataBlock 1.
-        p1 = DataBlock(9.0,
-                       BlockType.FLOAT,
+        p1 = DataBlock(BlockType.FLOAT,
+                       9.0,
                        lower_bound=-10.0,
                        upper_bound=+10.0)
 
@@ -254,8 +254,8 @@ class TestDataBlock(unittest.TestCase):
         self.assertTrue(p1 == p1)
 
         # DataBlock 2.
-        p2 = DataBlock(1,
-                       BlockType.INTEGER,
+        p2 = DataBlock(BlockType.INTEGER,
+                       1,
                        lower_bound=-3,
                        upper_bound=+3)
 
@@ -263,16 +263,16 @@ class TestDataBlock(unittest.TestCase):
         self.assertTrue(p2 == p2)
 
         # DataBlock 3.
-        p3 = DataBlock(np.ones(n_var) / n_var,
-                       BlockType.CATEGORICAL,
+        p3 = DataBlock(BlockType.CATEGORICAL,
+                       np.ones(n_var) / n_var,
                        valid_set=var_set)
 
         # Should be TRUE.
         self.assertTrue(p3 == p3)
 
         # DataBlock 4 (identical to p2).
-        p4 = DataBlock(1,
-                       BlockType.INTEGER,
+        p4 = DataBlock(BlockType.INTEGER,
+                       1,
                        lower_bound=-3,
                        upper_bound=+3)
 

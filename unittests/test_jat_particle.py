@@ -33,32 +33,32 @@ class TestJatParticle(unittest.TestCase):
         n_dim = len(var_set)
 
         # Particle 1.
-        p1 = JatParticle([DataBlock(9.0,
-                                    BlockType.FLOAT,
+        p1 = JatParticle([DataBlock(BlockType.FLOAT,
+                                    9.0,
                                     lower_bound=-10.0,
                                     upper_bound=+10.0),
-                          DataBlock(1,
-                                    BlockType.INTEGER,
+                          DataBlock(BlockType.INTEGER,
+                                    1,
                                     lower_bound=-3,
                                     upper_bound=+3),
-                          DataBlock(np.ones(n_dim)/n_dim,
-                                    BlockType.CATEGORICAL,
+                          DataBlock(BlockType.CATEGORICAL,
+                                    np.ones(n_dim)/n_dim,
                                     valid_set=var_set)])
 
         # Should be TRUE.
         self.assertTrue(p1 == p1)
 
         # Particle 2 (identical to p1).
-        p2 = JatParticle([DataBlock(9.0,
-                                    BlockType.FLOAT,
+        p2 = JatParticle([DataBlock(BlockType.FLOAT,
+                                    9.0,
                                     lower_bound=-10.0,
                                     upper_bound=+10.0),
-                          DataBlock(1,
-                                    BlockType.INTEGER,
+                          DataBlock(BlockType.INTEGER,
+                                    1,
                                     lower_bound=-3,
                                     upper_bound=+3),
-                          DataBlock(np.ones(n_dim)/n_dim,
-                                    BlockType.CATEGORICAL,
+                          DataBlock(BlockType.CATEGORICAL,
+                                    np.ones(n_dim)/n_dim,
                                     valid_set=var_set)])
 
         # Should be TRUE.
@@ -68,16 +68,16 @@ class TestJatParticle(unittest.TestCase):
         self.assertTrue(p1 == p2)
 
         # Particle 3.
-        p3 = JatParticle([DataBlock(5.0,
-                                    BlockType.FLOAT,
+        p3 = JatParticle([DataBlock(BlockType.FLOAT,
+                                    5.0,
                                     lower_bound=-10.0,
                                     upper_bound=+10.0),
-                          DataBlock(1,
-                                    BlockType.INTEGER,
+                          DataBlock(BlockType.INTEGER,
+                                    1,
                                     lower_bound=-3,
                                     upper_bound=+3),
-                          DataBlock(np.ones(n_dim)/n_dim,
-                                    BlockType.CATEGORICAL,
+                          DataBlock(BlockType.CATEGORICAL,
+                                    np.ones(n_dim)/n_dim,
                                     valid_set=var_set)])
         # Should be TRUE.
         self.assertTrue(p3 == p3)
@@ -101,16 +101,16 @@ class TestJatParticle(unittest.TestCase):
         n_dim = len(var_set)
 
         # Particle 1.
-        p1 = JatParticle([DataBlock(9.0,
-                                    BlockType.FLOAT,
+        p1 = JatParticle([DataBlock(BlockType.FLOAT,
+                                    9.0,
                                     lower_bound=-10.0,
                                     upper_bound=+10.0),
-                          DataBlock(1,
-                                    BlockType.INTEGER,
+                          DataBlock(BlockType.INTEGER,
+                                    1,
                                     lower_bound=-3,
                                     upper_bound=+3),
-                          DataBlock(np.ones(n_dim)/n_dim,
-                                    BlockType.CATEGORICAL,
+                          DataBlock(BlockType.CATEGORICAL,
+                                    np.ones(n_dim)/n_dim,
                                     valid_set=var_set)])
         # Initial boolean flag.
         positions_are_equal = True
@@ -128,16 +128,16 @@ class TestJatParticle(unittest.TestCase):
         self.assertTrue(positions_are_equal)
 
         # Particle 2.
-        p2 = JatParticle([DataBlock(5.0,
-                                    BlockType.FLOAT,
+        p2 = JatParticle([DataBlock(BlockType.FLOAT,
+                                    5.0,
                                     lower_bound=-10.0,
                                     upper_bound=+10.0),
-                          DataBlock(1,
-                                    BlockType.INTEGER,
+                          DataBlock(BlockType.INTEGER,
+                                    1,
                                     lower_bound=-3,
                                     upper_bound=+3),
-                          DataBlock(np.ones(n_dim)/n_dim,
-                                    BlockType.CATEGORICAL,
+                          DataBlock(BlockType.CATEGORICAL,
+                                    np.ones(n_dim)/n_dim,
                                     valid_set=var_set)])
 
         # Update the 'p1' best position.
