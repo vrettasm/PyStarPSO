@@ -37,6 +37,7 @@ Step 1: Import python libraries and StarPSO classes
     from functools import lru_cache
     from matplotlib import pyplot as plt
     from star_pso.population.swarm import Swarm
+    from star_pso.utils.run_config import RunConfig
     from star_pso.population.particle import Particle
     from star_pso.engines.standard_pso import StandardPSO
     from star_pso.utils.auxiliary import pareto_front, cost_function
@@ -112,9 +113,13 @@ Step 4: Run the optimization
 
 .. code-block:: python
 
-    test_PSO.run(max_it = 1500,
-                 options = {"w0": 0.70, "c1": 1.50, "c2": 1.50, "mode": "g_best"},
-                 reset_swarm = False, verbose = False, adapt_params = False)
+    test_PSO.run(config=RunConfig(max_it = 1500,
+                                  options = {"w0": 0.70,
+                                             "c1": 1.50,
+                                             "c2": 1.50,
+                                             "mode": "g_best"},
+                                  reset_swarm = False,
+                                  verbose = False))
 
 Step 5: Extract the data for analysis and plotting
 --------------------------------------------------

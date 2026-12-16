@@ -29,6 +29,7 @@ Step 1: Import python libraries and StarPSO classes
 
     import numpy as np
     from star_pso.population.swarm import Swarm
+    from star_pso.utils.run_config import RunConfig
     from star_pso.population.particle import Particle
     from star_pso.engines.binary_pso import BinaryPSO
     from star_pso.utils.auxiliary import cost_function
@@ -81,9 +82,13 @@ Step 4: Run the optimization
 
 .. code-block:: python
 
-    test_PSO.run(max_it = 1000,
-                 options = {"w0": 0.70, "c1": 1.50, "c2": 1.50, "mode": "g_best"},
-                 reset_swarm = False, verbose = False, adapt_params = False)
+    test_PSO.run(config=RunConfig(max_it = 1000,
+                                  options = {"w0": 0.70,
+                                             "c1": 1.50,
+                                             "c2": 1.50,
+                                             "mode": "g_best"},
+                                 reset_swarm = False,
+                                 verbose = False))
 
 Step 5: Final output
 --------------------
