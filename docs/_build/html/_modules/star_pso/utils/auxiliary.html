@@ -90,7 +90,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Integral</span><span class="p">,</span> <span class="n">Real</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">fabs</span><span class="p">,</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">isclose</span><span class="p">,</span> <span class="n">isfinite</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span>  <span class="p">(</span><span class="n">fabs</span><span class="p">,</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">isfinite</span><span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">wraps</span><span class="p">,</span> <span class="n">partial</span><span class="p">,</span> <span class="n">lru_cache</span><span class="p">)</span>
 
 <span class="c1"># Third party imports.</span>
@@ -183,7 +183,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">pareto_front</span><span class="p">(</span><span class="n">points</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Simple function that calculates the pareto (optimal)</span>
-<span class="sd">    front points from a given input points numpy array.</span>
+<span class="sd">    front points from a given input points NumPy array.</span>
 
 <span class="sd">    :param points: array of points as [(fx1, fx2, ..., fxn),</span>
 <span class="sd">                                       (fy1, fy2, ..., fyn),</span>
@@ -519,7 +519,7 @@
 
 <div class="viewcode-block" id="nb_median_hamming_distance">
 <a class="viewcode-back" href="../../../star_pso.utils.html#star_pso.utils.auxiliary.nb_median_hamming_distance">[docs]</a>
-<span class="nd">@njit</span><span class="p">(</span><span class="n">fastmath</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nogil</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fastmath</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nogil</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">nb_median_hamming_distance</span><span class="p">(</span><span class="n">x_pos</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span>
                                <span class="n">normal</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -527,7 +527,7 @@
 <span class="sd">    It is assumed that the input &#39;x_pos&#39;, represents the 2D</span>
 <span class="sd">    array of particle binary positions {0, 1}.</span>
 
-<span class="sd">    :param x_pos: (array) A 2D numpy array (n_particles, n_features)</span>
+<span class="sd">    :param x_pos: (array) A 2D NumPy array (n_particles, n_features)</span>
 <span class="sd">                  representing the positions of the swarm.</span>
 
 <span class="sd">    :param normal: whether to compute the normalized average</span>
@@ -587,13 +587,13 @@
 
 <div class="viewcode-block" id="nb_centroid">
 <a class="viewcode-back" href="../../../star_pso.utils.html#star_pso.utils.auxiliary.nb_centroid">[docs]</a>
-<span class="nd">@njit</span><span class="p">(</span><span class="n">fastmath</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nogil</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fastmath</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nogil</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">nb_centroid</span><span class="p">(</span><span class="n">x_pos</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Provides an auxiliary optimized function that calculate</span>
 <span class="sd">    the centroid (i.e. x_pos.mean(axis=0)) for the input array.</span>
 
-<span class="sd">    :param x_pos: (array) A 2D numpy array (n_particles, n_features)</span>
+<span class="sd">    :param x_pos: (array) A 2D NumPy array (n_particles, n_features)</span>
 <span class="sd">                  representing the positions of the swarm.</span>
 
 <span class="sd">    :return: the mean values.</span>
@@ -605,9 +605,7 @@
     <span class="c1"># (one value per column).</span>
     <span class="n">centroid</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_cols</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">x_pos</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
 
-    <span class="c1"># We could parallelize the outer loop across</span>
-    <span class="c1"># columns, with prange(), but for the moment</span>
-    <span class="c1"># we use the normal range.</span>
+    <span class="c1"># Use the normal range.</span>
     <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cols</span><span class="p">):</span>
         <span class="n">col_sum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
 
@@ -622,7 +620,7 @@
 
 <div class="viewcode-block" id="nb_median_euclidean_distance">
 <a class="viewcode-back" href="../../../star_pso.utils.html#star_pso.utils.auxiliary.nb_median_euclidean_distance">[docs]</a>
-<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fastmath</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nogil</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">nb_median_euclidean_distance</span><span class="p">(</span><span class="n">x_pos</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span>
                                  <span class="n">normal</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -632,7 +630,7 @@
 <span class="sd">    from all the particles. To get an estimate in [0,1] we can divide</span>
 <span class="sd">    them with the maximum distance (optional).</span>
 
-<span class="sd">    :param x_pos: (array) A 2D numpy array (n_particles, n_features)</span>
+<span class="sd">    :param x_pos: (array) A 2D NumPy array (n_particles, n_features)</span>
 <span class="sd">                  representing the positions of the swarm.</span>
 
 <span class="sd">    :param normal: (bool) if &quot;True&quot;, normalize the distances by their</span>
@@ -649,8 +647,12 @@
     <span class="c1"># Pre-allocate distances array.</span>
     <span class="n">x_dist</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n_rows</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
+    <span class="c1"># Auxiliary variable.</span>
+    <span class="n">d_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
     <span class="c1"># Calculate Euclidean distances in a single loop.</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_rows</span><span class="p">):</span>
+        <span class="c1"># Reset to zero for each row.</span>
         <span class="n">sq_sum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
 
         <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cols</span><span class="p">):</span>
@@ -658,20 +660,27 @@
             <span class="n">sq_sum</span> <span class="o">+=</span> <span class="n">diff</span> <span class="o">*</span> <span class="n">diff</span>
         <span class="c1"># _end_for_</span>
 
-        <span class="n">x_dist</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">sq_sum</span><span class="p">)</span>
+        <span class="c1"># Local temporary value.</span>
+        <span class="n">tmp_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">sq_sum</span><span class="p">)</span>
+
+        <span class="c1"># Store it to x_dist.</span>
+        <span class="n">x_dist</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">tmp_d</span>
+
+        <span class="c1"># Update d_max.</span>
+        <span class="k">if</span> <span class="n">tmp_d</span> <span class="o">&gt;</span> <span class="n">d_max</span><span class="p">:</span>
+            <span class="n">d_max</span> <span class="o">=</span> <span class="n">tmp_d</span>
     <span class="c1"># _end_for_</span>
 
-    <span class="c1"># Handle normalization and max distance.</span>
-    <span class="k">if</span> <span class="n">normal</span><span class="p">:</span>
-        <span class="c1"># Find the max value.</span>
-        <span class="n">d_max</span> <span class="o">=</span> <span class="n">x_dist</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+    <span class="c1"># Compute the median value.</span>
+    <span class="n">x_dist_median</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">x_dist</span><span class="p">))</span>
 
-        <span class="k">if</span> <span class="n">d_max</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
-            <span class="n">x_dist</span> <span class="o">/=</span> <span class="n">d_max</span>
-    <span class="c1"># _end_if_</span>
+    <span class="c1"># Handle normalization.</span>
+    <span class="k">if</span> <span class="n">normal</span> <span class="ow">and</span> <span class="n">d_max</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="c1"># Normalize x_dist.</span>
+        <span class="k">return</span> <span class="n">x_dist_median</span> <span class="o">/</span> <span class="n">d_max</span>
 
     <span class="c1"># Return median value.</span>
-    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">x_dist</span><span class="p">))</span></div>
+    <span class="k">return</span> <span class="n">x_dist_median</span></div>
 
 <span class="c1"># _end_def_</span>
 
@@ -687,7 +696,7 @@
 <span class="sd">    from all the particles. To get an estimate in [0,1] we can divide</span>
 <span class="sd">    them with the maximum distance (optional).</span>
 
-<span class="sd">    :param x_pos: (array) A 2D numpy array (n_particles, n_features)</span>
+<span class="sd">    :param x_pos: (array) A 2D NumPy array (n_particles, n_features)</span>
 <span class="sd">                  representing the positions of the swarm.</span>
 
 <span class="sd">    :param normal: (bool) if &quot;True&quot;, normalize the distances by their</span>
@@ -704,6 +713,9 @@
     <span class="c1"># Pre-allocate distances array.</span>
     <span class="n">x_dist</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n_rows</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
+    <span class="c1"># Auxiliary variable.</span>
+    <span class="n">d_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
     <span class="c1"># Calculate Taxicab distances:</span>
     <span class="c1"># L1 norm: sum(|pi - qi|)</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_rows</span><span class="p">):</span>
@@ -713,20 +725,24 @@
             <span class="n">abs_sum</span> <span class="o">+=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x_pos</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">x_centroid</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
         <span class="c1"># _end_for_</span>
 
+        <span class="c1"># Local assignment.</span>
         <span class="n">x_dist</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">abs_sum</span>
+
+        <span class="c1"># Keep track of max distance.</span>
+        <span class="k">if</span> <span class="n">abs_sum</span> <span class="o">&gt;</span> <span class="n">d_max</span><span class="p">:</span>
+            <span class="n">d_max</span> <span class="o">=</span> <span class="n">abs_sum</span>
     <span class="c1"># _end_for_</span>
 
-    <span class="c1"># Handle normalization and max distance.</span>
-    <span class="k">if</span> <span class="n">normal</span><span class="p">:</span>
-        <span class="c1"># Find the max value.</span>
-        <span class="n">d_max</span> <span class="o">=</span> <span class="n">x_dist</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+    <span class="c1"># Compute the median value.</span>
+    <span class="n">x_dist_median</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">x_dist</span><span class="p">))</span>
 
-        <span class="k">if</span> <span class="n">d_max</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
-            <span class="n">x_dist</span> <span class="o">/=</span> <span class="n">d_max</span>
-    <span class="c1"># _end_if_</span>
+    <span class="c1"># Handle normalization.</span>
+    <span class="k">if</span> <span class="n">normal</span> <span class="ow">and</span> <span class="n">d_max</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="c1"># Normalize x_dist.</span>
+        <span class="k">return</span> <span class="n">x_dist_median</span> <span class="o">/</span> <span class="n">d_max</span>
 
-    <span class="c1"># Return the median value.</span>
-    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">x_dist</span><span class="p">))</span></div>
+    <span class="c1"># Return median value.</span>
+    <span class="k">return</span> <span class="n">x_dist_median</span></div>
 
 <span class="c1"># _end_def_</span>
 
@@ -739,7 +755,7 @@
 <span class="sd">    Calculate the &#39;median KL divergence&#39; value of the input array.</span>
 <span class="sd">    It is assumed that each row is a distribution (i.e. sum to 1).</span>
 
-<span class="sd">    :param x_pos: (array) A 2D numpy array (n_particles, n_features)</span>
+<span class="sd">    :param x_pos: (array) A 2D NumPy array (n_particles, n_features)</span>
 <span class="sd">                  representing the positions of the swarm.</span>
 
 <span class="sd">    :param normal: If enabled the KL values will be normalized using</span>
@@ -753,26 +769,59 @@
     <span class="c1"># Get the sum of the centroid.</span>
     <span class="n">total_sum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">x_centroid</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 
-    <span class="k">if</span> <span class="n">isclose</span><span class="p">(</span><span class="n">total_sum</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">):</span>
+    <span class="c1"># Sanity check.</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">total_sum</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">1.0E-12</span><span class="p">:</span>
         <span class="k">return</span> <span class="mf">0.0</span>
 
-    <span class="c1"># In-place normalization using multiplication.</span>
-    <span class="n">x_centroid</span> <span class="o">*=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">total_sum</span><span class="p">)</span>
+    <span class="c1"># Compute the inverse of the total sum.</span>
+    <span class="n">inv_sum</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">total_sum</span>
 
-    <span class="c1"># Compute the distances from the centroid.</span>
-    <span class="n">kl_dist</span> <span class="o">=</span> <span class="n">kl_divergence_array</span><span class="p">(</span><span class="n">x_pos</span><span class="p">,</span> <span class="n">x_centroid</span><span class="p">)</span>
+    <span class="c1"># Get the shape of input array.</span>
+    <span class="n">n_rows</span><span class="p">,</span> <span class="n">n_cols</span> <span class="o">=</span> <span class="n">x_pos</span><span class="o">.</span><span class="n">shape</span>
+
+    <span class="c1"># Normalize the centroid (in-place).</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cols</span><span class="p">):</span>
+        <span class="n">x_centroid</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*=</span> <span class="n">inv_sum</span>
+
+    <span class="c1"># Directly compute KL against 1D x_centroid.</span>
+    <span class="n">kl_dist</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n_rows</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+    <span class="c1"># Max value of KL.</span>
+    <span class="n">kl_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_rows</span><span class="p">):</span>
+        <span class="c1"># Reset row sum to zero.</span>
+        <span class="n">row_sum</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cols</span><span class="p">):</span>
+            <span class="n">pi</span> <span class="o">=</span> <span class="n">x_pos</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">pi</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+                <span class="n">qi</span> <span class="o">=</span> <span class="n">x_centroid</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">qi</span> <span class="o">&lt;=</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="n">row_sum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+                    <span class="k">break</span>
+                <span class="n">row_sum</span> <span class="o">+=</span> <span class="n">pi</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">pi</span> <span class="o">/</span> <span class="n">qi</span><span class="p">)</span>
+        <span class="c1"># _end_for_</span>
+
+        <span class="c1"># Assign the KL value.</span>
+        <span class="n">kl_dist</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">row_sum</span>
+
+        <span class="c1"># Check for max.</span>
+        <span class="k">if</span> <span class="n">row_sum</span> <span class="o">&gt;</span> <span class="n">kl_max</span><span class="p">:</span>
+            <span class="n">kl_max</span> <span class="o">=</span> <span class="n">row_sum</span>
+    <span class="c1"># _end_for_</span>
+
+    <span class="c1"># Compute the median value.</span>
+    <span class="n">kl_dist_median</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">kl_dist</span><span class="p">))</span>
 
     <span class="c1"># Check for normalization.</span>
-    <span class="k">if</span> <span class="n">normal</span><span class="p">:</span>
-        <span class="c1"># Find the maximum KL.</span>
-        <span class="n">kl_max</span> <span class="o">=</span> <span class="n">kl_dist</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
-
-        <span class="k">if</span> <span class="n">kl_max</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
-            <span class="n">kl_dist</span> <span class="o">/=</span> <span class="n">kl_max</span>
+    <span class="k">if</span> <span class="n">normal</span> <span class="ow">and</span> <span class="n">kl_max</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">:</span>
+        <span class="c1"># Return the normalized kl_dist.</span>
+        <span class="k">return</span> <span class="n">kl_dist_median</span> <span class="o">/</span> <span class="n">kl_max</span>
     <span class="c1"># _end_if_</span>
 
     <span class="c1"># Return the median value.</span>
-    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">kl_dist</span><span class="p">))</span></div>
+    <span class="k">return</span> <span class="n">kl_dist_median</span></div>
 
 <span class="c1"># _end_def_</span>
 
@@ -836,14 +885,14 @@
 
 <div class="viewcode-block" id="nb_cdist">
 <a class="viewcode-back" href="../../../star_pso.utils.html#star_pso.utils.auxiliary.nb_cdist">[docs]</a>
-<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fastmath</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nogil</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">nb_cdist</span><span class="p">(</span><span class="n">x_pos</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">scaled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    This is equivalent to the scipy.spatial.distance.cdist method</span>
 <span class="sd">    with Euclidean distance metric. It is a tailored version for</span>
 <span class="sd">    the purposes of the multimodal operation mode.</span>
 
-<span class="sd">    :param x_pos: a numpy array of positions. The dimensions of the</span>
+<span class="sd">    :param x_pos: a NumPy array of positions. The dimensions of the</span>
 <span class="sd">                  input array should [n_rows, n_cols], where n_rows</span>
 <span class="sd">                  is the number of particles and n_cols are the number</span>
 <span class="sd">                  of positions.</span>
@@ -852,7 +901,7 @@
 <span class="sd">                   scaled, using the MaxAbsScaler, before computing</span>
 <span class="sd">                   the distances.</span>
 
-<span class="sd">    :return: a square [n_rows, n_rows] numpy array of distances.</span>
+<span class="sd">    :return: a square [n_rows, n_rows] NumPy array of distances.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="c1"># Get the number of rows/cols.</span>
     <span class="n">n_rows</span><span class="p">,</span> <span class="n">n_cols</span> <span class="o">=</span> <span class="n">x_pos</span><span class="o">.</span><span class="n">shape</span>
@@ -875,13 +924,25 @@
     <span class="c1"># Create a square matrix with zeros.</span>
     <span class="n">dist_x</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_rows</span><span class="p">,</span> <span class="n">n_rows</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
 
-    <span class="c1"># Iterate through all vectors.</span>
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_rows</span><span class="p">):</span>
-        <span class="c1"># Compute the Euclidean norm of the &#39;i-th&#39; element with the rest of them.</span>
-        <span class="n">dist_x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">data</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:,</span> <span class="p">:])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+    <span class="c1"># Zero-allocation triple loop.</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_rows</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
 
-        <span class="c1"># Since the array is symmetric store the result in the &#39;i-th&#39; column too.</span>
-        <span class="n">dist_x</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">dist_x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n_rows</span><span class="p">):</span>
+            <span class="c1"># Reset the square sum to zero.</span>
+            <span class="n">sq_sum</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cols</span><span class="p">):</span>
+                <span class="n">diff</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">data</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+                <span class="n">sq_sum</span> <span class="o">+=</span> <span class="n">diff</span> <span class="o">*</span> <span class="n">diff</span>
+
+            <span class="c1"># Compute the square root.</span>
+            <span class="n">d_k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">sq_sum</span><span class="p">)</span>
+
+            <span class="c1"># Since the array is symmetric store</span>
+            <span class="c1"># the result in the &#39;i-th&#39; column too.</span>
+            <span class="n">dist_x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">d_k</span>
+            <span class="n">dist_x</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">d_k</span>
+    <span class="c1"># _end_for_</span>
 
     <span class="k">return</span> <span class="n">dist_x</span></div>
 
@@ -896,7 +957,7 @@
 <span class="sd">    Local auxiliary function that is used</span>
 <span class="sd">    to sum the values of input array &#39;x&#39;.</span>
 
-<span class="sd">    :param x: the numpy array we want to sum.</span>
+<span class="sd">    :param x: the NumPy array we want to sum.</span>
 
 <span class="sd">    :return: the sum(x).</span>
 <span class="sd">    &quot;&quot;&quot;</span>
@@ -904,7 +965,7 @@
 
 <span class="c1"># _end_def_</span>
 
-<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nogil</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@njit</span><span class="p">(</span><span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fastmath</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">nogil</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">_reflect_columns</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">lo</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">,</span> <span class="n">hi</span><span class="p">:</span> <span class="n">NDArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Fast (numba optimized) function that reflect the values</span>
@@ -918,27 +979,26 @@
     <span class="c1"># Get the dimensions of &#39;x&#39;.</span>
     <span class="n">n_rows</span><span class="p">,</span> <span class="n">n_cols</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
 
-    <span class="c1"># Row-loop.</span>
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_rows</span><span class="p">):</span>
-        <span class="c1"># Column-loop.</span>
-        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cols</span><span class="p">):</span>
-            <span class="c1"># Compute the range.</span>
-            <span class="n">width</span> <span class="o">=</span> <span class="n">hi</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">lo</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+    <span class="c1"># Outer loop over columns hoists width and</span>
+    <span class="c1"># period calculations out of the row loop.</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cols</span><span class="p">):</span>
+        <span class="n">lo_j</span> <span class="o">=</span> <span class="n">lo</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+        <span class="n">width</span> <span class="o">=</span> <span class="n">hi</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">lo_j</span>
 
-            <span class="c1"># If both &#39;lo&#39; and &#39;hi&#39;</span>
-            <span class="c1"># are equal, set it to &#39;lo&#39;.</span>
-            <span class="k">if</span> <span class="n">width</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">lo</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
-                <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">width</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_rows</span><span class="p">):</span>
+                <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">lo_j</span>
+            <span class="k">continue</span>
 
-            <span class="c1"># Compute the bouncing period.</span>
-            <span class="n">period</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">width</span>
-            <span class="n">r</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">lo</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="o">%</span> <span class="n">period</span>
+        <span class="c1"># Compute the bouncing period.</span>
+        <span class="n">period</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">width</span>
 
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_rows</span><span class="p">):</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">lo_j</span><span class="p">)</span> <span class="o">%</span> <span class="n">period</span>
             <span class="k">if</span> <span class="n">r</span> <span class="o">&lt;=</span> <span class="n">width</span><span class="p">:</span>
-                <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">lo</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">r</span>
+                <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">lo_j</span> <span class="o">+</span> <span class="n">r</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">lo</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">period</span> <span class="o">-</span> <span class="n">r</span>
+                <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">lo_j</span> <span class="o">+</span> <span class="n">period</span> <span class="o">-</span> <span class="n">r</span>
     <span class="c1"># _end_for_</span>
 <span class="c1"># _end_def_</span>
 

@@ -88,8 +88,8 @@
 <span class="sd">&quot;&quot;&quot;</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">isnan</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Union</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Union</span><span class="p">,</span> <span class="n">Callable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">operator</span><span class="w"> </span><span class="kn">import</span> <span class="n">attrgetter</span><span class="p">,</span> <span class="n">itemgetter</span>
 
@@ -117,6 +117,8 @@
 <span class="sd">        for holding and organizing the individual solutions (i.e. particles),</span>
 <span class="sd">        of the optimization problem during the optimization process.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Define once at the class level to avoid recreation per call.</span>
+    <span class="n">_KEY_SORT</span><span class="p">:</span> <span class="n">Callable</span> <span class="o">=</span> <span class="n">attrgetter</span><span class="p">(</span><span class="s2">&quot;value&quot;</span><span class="p">)</span>
 
     <span class="c1"># Object variables.</span>
     <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;_population&quot;</span><span class="p">,</span> <span class="s2">&quot;_has_categorical&quot;</span><span class="p">)</span>
@@ -230,7 +232,7 @@
         <span class="c1"># Find the best particle.</span>
         <span class="n">best</span><span class="p">:</span> <span class="n">SwarmParticle</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
             <span class="p">(</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_population</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">isnan</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">value</span><span class="p">)),</span>
-            <span class="n">key</span><span class="o">=</span><span class="n">attrgetter</span><span class="p">(</span><span class="s2">&quot;value&quot;</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span>
+            <span class="n">key</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_KEY_SORT</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span>
         <span class="p">)</span>
 
         <span class="c1"># Sanity check.</span>
@@ -267,13 +269,10 @@
                              <span class="sa">f</span><span class="s2">&quot;Best </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> exceeds swarm size.&quot;</span><span class="p">)</span>
         <span class="c1"># _end_if_</span>
 
-        <span class="c1"># Extract the key.</span>
-        <span class="n">key_sort</span> <span class="o">=</span> <span class="n">attrgetter</span><span class="p">(</span><span class="s2">&quot;value&quot;</span><span class="p">)</span>
-
         <span class="c1"># Sort the swarm in descending order.</span>
         <span class="n">sorted_swarm</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">SwarmParticle</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
             <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_population</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">isnan</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">value</span><span class="p">)],</span>
-            <span class="n">key</span><span class="o">=</span><span class="n">key_sort</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span>
+            <span class="n">key</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_KEY_SORT</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span>
         <span class="p">)</span>
 
         <span class="c1"># Return the best &#39;n&#39; particles.</span>
@@ -287,7 +286,7 @@
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get the objectives function values of all the swarm.</span>
 
-<span class="sd">        :return: A numpy array (vector) with all the values.</span>
+<span class="sd">        :return: A NumPy array (vector) with all the values.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="n">array</span><span class="p">([</span><span class="n">p</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_population</span><span class="p">])</span></div>
 
@@ -327,7 +326,7 @@
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get the particle positions of all the swarm.</span>
 
-<span class="sd">        :return: A numpy array with all the positions.</span>
+<span class="sd">        :return: A NumPy array with all the positions.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="n">array</span><span class="p">([</span><span class="n">p</span><span class="o">.</span><span class="n">position</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_population</span><span class="p">])</span></div>
 
@@ -339,7 +338,7 @@
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Get the particle best positions of all the swarm.</span>
 
-<span class="sd">        :return: A numpy array with all the best positions.</span>
+<span class="sd">        :return: A NumPy array with all the best positions.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="n">array</span><span class="p">([</span><span class="n">p</span><span class="o">.</span><span class="n">best_position</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_population</span><span class="p">])</span></div>
 

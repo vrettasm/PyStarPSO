@@ -413,7 +413,7 @@
 <span class="sd">                         to estimate the new weighted best position. False means</span>
 <span class="sd">                         that only the current position is used.</span>
 
-<span class="sd">        :return: the weighted best position &#39;w_best&#39; (as numpy array).</span>
+<span class="sd">        :return: the weighted best position &#39;w_best&#39; (as NumPy array).</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># Check if we pass array with indices.</span>
         <span class="k">if</span> <span class="n">idx</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -430,7 +430,7 @@
             <span class="n">get_key</span> <span class="o">=</span> <span class="n">attrgetter</span><span class="p">(</span><span class="s2">&quot;best_value&quot;</span><span class="p">)</span>
 
             <span class="c1"># Extract the best positions and convert</span>
-            <span class="c1"># to numpy array, with &#39;C&#39; order style.</span>
+            <span class="c1"># to NumPy array, with &#39;C&#39; order style.</span>
             <span class="n">all_positions</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
                 <span class="n">item</span><span class="o">.</span><span class="n">best_position</span>
                 <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">local_population</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">get_key</span><span class="p">)</span>
@@ -440,7 +440,7 @@
             <span class="n">get_key</span> <span class="o">=</span> <span class="n">attrgetter</span><span class="p">(</span><span class="s2">&quot;value&quot;</span><span class="p">)</span>
 
             <span class="c1"># Extract the positions and convert</span>
-            <span class="c1"># to numpy array, with &#39;C&#39; order style.</span>
+            <span class="c1"># to NumPy array, with &#39;C&#39; order style.</span>
             <span class="n">all_positions</span><span class="p">:</span> <span class="n">NDArray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
                 <span class="n">item</span><span class="o">.</span><span class="n">position</span>
                 <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">local_population</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">get_key</span><span class="p">)</span>
@@ -490,7 +490,7 @@
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Accessor method that returns the lower bound value(s).</span>
 
-<span class="sd">        :return: (numpy array).</span>
+<span class="sd">        :return: (NumPy array).</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lower_bound</span>
     <span class="c1"># _end_def_</span>
@@ -500,7 +500,7 @@
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Accessor method that returns the upper bound value(s).</span>
 
-<span class="sd">        :return: (numpy array).</span>
+<span class="sd">        :return: (NumPy array).</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_upper_bound</span>
     <span class="c1"># _end_def_</span>
@@ -510,7 +510,7 @@
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Accessor method that returns the velocity values.</span>
 
-<span class="sd">        :return: (numpy array).</span>
+<span class="sd">        :return: (NumPy array).</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_velocities</span>
     <span class="c1"># _end_def_</span>
@@ -868,7 +868,7 @@
 <span class="sd">                               value is set to be the &#39;g_best&#39; because it works</span>
 <span class="sd">                               with all the PSO implementations.</span>
 
-<span class="sd">        :return: the local best positions (as numpy array).</span>
+<span class="sd">        :return: the local best positions (as NumPy array).</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="c1"># Size of the population.</span>
         <span class="n">swarm_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">size</span>

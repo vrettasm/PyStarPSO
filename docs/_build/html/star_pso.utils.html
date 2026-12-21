@@ -212,7 +212,7 @@ is False.</p></li>
 to sum the values of input array ‘x’.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>x</strong> – the numpy array we want to sum.</p>
+<dd class="field-odd"><p><strong>x</strong> – the NumPy array we want to sum.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>the sum(x).</p>
@@ -318,7 +318,7 @@ the purposes of the multimodal operation mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>x_pos</strong> – a numpy array of positions. The dimensions of the
+<li><p><strong>x_pos</strong> – a NumPy array of positions. The dimensions of the
 input array should [n_rows, n_cols], where n_rows
 is the number of particles and n_cols are the number
 of positions.</p></li>
@@ -328,7 +328,7 @@ the distances.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>a square [n_rows, n_rows] numpy array of distances.</p>
+<dd class="field-even"><p>a square [n_rows, n_rows] NumPy array of distances.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -340,7 +340,7 @@ the distances.</p></li>
 the centroid (i.e. x_pos.mean(axis=0)) for the input array.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>x_pos</strong> – (array) A 2D numpy array (n_particles, n_features)
+<dd class="field-odd"><p><strong>x_pos</strong> – (array) A 2D NumPy array (n_particles, n_features)
 representing the positions of the swarm.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -400,7 +400,7 @@ them with the maximum distance (optional).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>x_pos</strong> – (array) A 2D numpy array (n_particles, n_features)
+<li><p><strong>x_pos</strong> – (array) A 2D NumPy array (n_particles, n_features)
 representing the positions of the swarm.</p></li>
 <li><p><strong>normal</strong> – (bool) if “True”, normalize the distances by their
 maximum distance.</p></li>
@@ -421,7 +421,7 @@ array of particle binary positions {0, 1}.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>x_pos</strong> – (array) A 2D numpy array (n_particles, n_features)
+<li><p><strong>x_pos</strong> – (array) A 2D NumPy array (n_particles, n_features)
 representing the positions of the swarm.</p></li>
 <li><p><strong>normal</strong> – whether to compute the normalized average
 Hamming distance. This will yield a value
@@ -449,7 +449,7 @@ It is assumed that each row is a distribution (i.e. sum to 1).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>x_pos</strong> – (array) A 2D numpy array (n_particles, n_features)
+<li><p><strong>x_pos</strong> – (array) A 2D NumPy array (n_particles, n_features)
 representing the positions of the swarm.</p></li>
 <li><p><strong>normal</strong> – If enabled the KL values will be normalized using
 the maximum KL divergence from the data.</p></li>
@@ -472,7 +472,7 @@ them with the maximum distance (optional).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>x_pos</strong> – (array) A 2D numpy array (n_particles, n_features)
+<li><p><strong>x_pos</strong> – (array) A 2D NumPy array (n_particles, n_features)
 representing the positions of the swarm.</p></li>
 <li><p><strong>normal</strong> – (bool) if “True”, normalize the distances by their
 maximum distance.</p></li>
@@ -488,7 +488,7 @@ maximum distance.</p></li>
 <dt class="sig sig-object py" id="star_pso.utils.auxiliary.pareto_front">
 <span class="sig-prename descclassname"><span class="pre">star_pso.utils.auxiliary.</span></span><span class="sig-name descname"><span class="pre">pareto_front</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">points</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">_ScalarType_co</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dtype</span><span class="p"><span class="pre">[</span></span><span class="pre">_ScalarType_co</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/star_pso/utils/auxiliary.html#pareto_front"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#star_pso.utils.auxiliary.pareto_front" title="Link to this definition"></a></dt>
 <dd><p>Simple function that calculates the pareto (optimal)
-front points from a given input points numpy array.</p>
+front points from a given input points NumPy array.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>points</strong> – array of points as [(fx1, fx2, …, fxn),
@@ -638,7 +638,7 @@ of the new positions, for all types of data blocks.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="star_pso.utils.data_block.DataBlock.rng">
-<span class="sig-name descname"><span class="pre">rng</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Generator</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Generator(PCG64)</span> <span class="pre">at</span> <span class="pre">0x1456EC200</span></em><a class="headerlink" href="#star_pso.utils.data_block.DataBlock.rng" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">rng</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Generator</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Generator(PCG64)</span> <span class="pre">at</span> <span class="pre">0x12BAEC040</span></em><a class="headerlink" href="#star_pso.utils.data_block.DataBlock.rng" title="Link to this definition"></a></dt>
 <dd><p>Random Number Generator for the whole class.</p>
 </dd></dl>
 
