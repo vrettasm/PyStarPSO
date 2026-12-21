@@ -6,7 +6,6 @@ from star_pso.utils.auxiliary import (nb_cdist,
                                       nb_clip_item, pareto_front,
                                       linear_rank_probabilities)
 
-
 class TestAuxiliary(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
