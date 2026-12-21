@@ -16,8 +16,8 @@ Metadata:
 """
 
 from math import isnan
-from typing import Union
 from copy import deepcopy
+from typing import Union, Callable
 from collections.abc import Iterator
 from operator import attrgetter, itemgetter
 
@@ -43,6 +43,8 @@ class Swarm:
         for holding and organizing the individual solutions (i.e. particles),
         of the optimization problem during the optimization process.
     """
+    # Define once at the class level to avoid recreation per call.
+    _KEY_SORT: Callable = attrgetter("value")
 
     # Object variables.
     __slots__ = ("_population", "_has_categorical")
@@ -154,7 +156,7 @@ class Swarm:
         # Find the best particle.
         best: SwarmParticle | None = max(
             (p for p in self._population if not isnan(p.value)),
-            key=attrgetter("value"), default=None
+            key=self._KEY_SORT, default=None
         )
 
         # Sanity check.
@@ -188,13 +190,10 @@ class Swarm:
                              f"Best {n} exceeds swarm size.")
         # _end_if_
 
-        # Extract the key.
-        key_sort = attrgetter("value")
-
         # Sort the swarm in descending order.
         sorted_swarm: list[SwarmParticle] = sorted(
             [p for p in self._population if not isnan(p.value)],
-            key=key_sort, reverse=True
+            key=self._KEY_SORT, reverse=True
         )
 
         # Return the best 'n' particles.
