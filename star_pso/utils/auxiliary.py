@@ -422,7 +422,7 @@ def nb_median_hamming_distance(x_pos: NDArray,
     It is assumed that the input 'x_pos', represents the 2D
     array of particle binary positions {0, 1}.
 
-    :param x_pos: (array) A 2D numpy array (n_particles, n_features)
+    :param x_pos: (array) A 2D NumPy array (n_particles, n_features)
                   representing the positions of the swarm.
 
     :param normal: whether to compute the normalized average
