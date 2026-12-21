@@ -538,6 +538,7 @@ def nb_median_euclidean_distance(x_pos: NDArray,
 
     # Calculate Euclidean distances in a single loop.
     for i in range(n_rows):
+        # Reset to zero for each row.
         sq_sum: float = 0.0
 
         for j in range(n_cols):
