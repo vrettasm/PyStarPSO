@@ -497,9 +497,7 @@ def nb_centroid(x_pos: NDArray) -> NDArray:
     # (one value per column).
     centroid: NDArray = np.zeros(n_cols, dtype=x_pos.dtype)
 
-    # We could parallelize the outer loop across
-    # columns, with prange(), but for the moment
-    # we use the normal range.
+    # Use the normal range.
     for j in range(n_cols):
         col_sum: float = 0.0
 
