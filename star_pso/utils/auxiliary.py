@@ -332,7 +332,7 @@ def linear_rank_probabilities(pop_size: Integral, eta: Real = 1.5) -> tuple:
     return probs, fsum(probs)
 # _end_def_
 
-@njit(cache=True)
+@njit(cache=True, fastmath=True, nogil=True)
 def kl_divergence_item(p: NDArray, q: NDArray) -> float:
     """
     Calculates the Kullback-Leibler divergence between two distributions.
@@ -369,7 +369,7 @@ def kl_divergence_item(p: NDArray, q: NDArray) -> float:
     return res
 # _end_def_
 
-@njit(cache=True)
+@njit(cache=True, fastmath=True, nogil=True)
 def kl_divergence_array(p: NDArray, q: NDArray) -> NDArray:
     """
     Calculates the Kullback-Leibler divergence between two distributions.
@@ -572,7 +572,7 @@ def nb_median_euclidean_distance(x_pos: NDArray,
     return x_dist_median
 # _end_def_
 
-@njit(cache=True)
+@njit(cache=True, fastmath=True, nogil=True)
 def nb_median_taxicab_distance(x_pos: NDArray,
                                normal: bool = False) -> float:
     """
@@ -631,7 +631,7 @@ def nb_median_taxicab_distance(x_pos: NDArray,
     return x_dist_median
 # _end_def_
 
-@njit(cache=True)
+@njit(cache=True, fastmath=True, nogil=True)
 def nb_median_kl_divergence(x_pos: NDArray,
                             normal: bool = False) -> float:
     """
@@ -707,7 +707,7 @@ def nb_median_kl_divergence(x_pos: NDArray,
     return kl_dist_median
 # _end_def_
 
-@njit(cache=True)
+@njit(cache=True, fastmath=True, nogil=True)
 def nb_clip_array(x_new: NDArray,
                   lower_limit: float | NDArray,
                   upper_limit: float | NDArray) -> NDArray:
@@ -728,7 +728,7 @@ def nb_clip_array(x_new: NDArray,
                       upper_limit)
 # _end_def_
 
-@njit(cache=True)
+@njit(cache=True, fastmath=True, nogil=True)
 def nb_clip_item(x_new: float | NDArray,
                  lower_limit: float | NDArray,
                  upper_limit: float | NDArray) -> int | float:
