@@ -767,7 +767,7 @@ def fast_sum(x: NDArray) -> float:
     Local auxiliary function that is used
     to sum the values of input array 'x'.
 
-    :param x: the numpy array we want to sum.
+    :param x: the NumPy array we want to sum.
 
     :return: the sum(x).
     """
