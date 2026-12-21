@@ -208,7 +208,7 @@ class JatParticle:
                     f"got {len(new_position)}."
                 )
 
-            # Reset each block separatelty.
+            # Reset each block separately.
             for block, pos in zip(self._container, new_position):
                 block.reset(pos)
         # _end_if_
