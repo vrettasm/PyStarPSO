@@ -223,7 +223,7 @@ class DataBlock:
     """
 
     # Make a random number generator (class variable).
-    rng: Generator = default_rng()
+    _rng: Generator = default_rng()
     """
     Random Number Generator for the whole class.
     """
@@ -317,13 +317,13 @@ class DataBlock:
 
         # Early bind of update method.
         self._upd_method = make_upd_method(btype,
-                                           DataBlock.rng,
+                                           DataBlock._rng,
                                            self._lower_bound,
                                            self._upper_bound)
 
         # Early bind of initialization method.
         self._init_method = make_init_method(btype,
-                                             DataBlock.rng,
+                                             DataBlock._rng,
                                              _n_vars,
                                              self._lower_bound,
                                              self._upper_bound)
@@ -365,7 +365,7 @@ class DataBlock:
         :return: None.
         """
         # Re-seed the class variable in-place.
-        cls.rng.bit_generator.state = default_rng(seed=new_seed).bit_generator.state
+        cls._rng.bit_generator.state = default_rng(seed=new_seed).bit_generator.state
     # _end_def_
 
     @property
