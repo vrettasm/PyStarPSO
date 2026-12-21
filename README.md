@@ -87,7 +87,7 @@ setting this option to the default (False), will have the best results.
 
 In the latest version StarPSO includes:
   1. Several bug fixes
-  2. Optimizations for further speed ups (using in-place array operations)
+  2. Optimizations for further speed-ups (using in-place array operations)
   3. RunConig class has been refactored in a separate module
   4. DataBlock has been refactored for improved performance
   5. Unittests have been brought up to date with the changes in the code 
