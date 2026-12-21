@@ -17,7 +17,7 @@ import time
 from enum import Enum
 from typing import Callable
 from numbers import Integral, Real
-from math import (fabs, fsum, isclose, isfinite)
+from math import  (fabs, fsum, isfinite)
 from functools import (wraps, partial, lru_cache)
 
 # Third party imports.
@@ -414,7 +414,7 @@ def kl_divergence_array(p: NDArray, q: NDArray) -> NDArray:
     return results
 # _end_def_
 
-@njit(fastmath=True, nogil=True)
+@njit(cache=True, fastmath=True, nogil=True)
 def nb_median_hamming_distance(x_pos: NDArray,
                                normal: bool = False) -> float:
     """
@@ -479,7 +479,7 @@ def nb_median_hamming_distance(x_pos: NDArray,
     return float(np.median(x_diff))
 # _end_def_
 
-@njit(fastmath=True, nogil=True)
+@njit(cache=True, fastmath=True, nogil=True)
 def nb_centroid(x_pos: NDArray) -> NDArray:
     """
     Provides an auxiliary optimized function that calculate
@@ -636,7 +636,8 @@ def nb_median_kl_divergence(x_pos: NDArray,
     # Get the sum of the centroid.
     total_sum: float = x_centroid.sum()
 
-    if isclose(total_sum, 0.0):
+    # Sanity check.
+    if abs(total_sum) <= 1.0E-12:
         return 0.0
 
     # In-place normalization using multiplication.
