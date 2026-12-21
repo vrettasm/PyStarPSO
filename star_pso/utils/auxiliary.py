@@ -99,7 +99,7 @@ def time_it(func: Callable):
 def pareto_front(points: NDArray) -> NDArray:
     """
     Simple function that calculates the pareto (optimal)
-    front points from a given input points numpy array.
+    front points from a given input points NumPy array.
 
     :param points: array of points as [(fx1, fx2, ..., fxn),
                                        (fy1, fy2, ..., fyn),
