@@ -204,7 +204,7 @@ class Swarm:
         """
         Get the objectives function values of all the swarm.
 
-        :return: A numpy array (vector) with all the values.
+        :return: A NumPy array (vector) with all the values.
         """
         return array([p.value for p in self._population])
     # _end_def_
@@ -235,7 +235,7 @@ class Swarm:
         """
         Get the particle positions of all the swarm.
 
-        :return: A numpy array with all the positions.
+        :return: A NumPy array with all the positions.
         """
         return array([p.position for p in self._population])
     # _end_def_
@@ -244,7 +244,7 @@ class Swarm:
         """
         Get the particle best positions of all the swarm.
 
-        :return: A numpy array with all the best positions.
+        :return: A NumPy array with all the best positions.
         """
         return array([p.best_position for p in self._population])
     # _end_def_

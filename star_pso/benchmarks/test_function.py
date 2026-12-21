@@ -89,7 +89,7 @@ class TestFunction:
         """
         Accessor (getter) of the lower bounds of the test function.
 
-        :return: numpy array with minimum values.
+        :return: NumPy array with minimum values.
         """
         return self._x_min
     # _end_def_
@@ -99,7 +99,7 @@ class TestFunction:
         """
         Accessor (getter) of the upper bounds of the test function.
 
-        :return: numpy array with maximum values.
+        :return: NumPy array with maximum values.
         """
         return self._x_max
     # _end_def_

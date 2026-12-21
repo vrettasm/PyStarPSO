@@ -328,7 +328,7 @@ class GenericPSO:
                          to estimate the new weighted best position. False means
                          that only the current position is used.
 
-        :return: the weighted best position 'w_best' (as numpy array).
+        :return: the weighted best position 'w_best' (as NumPy array).
         """
         # Check if we pass array with indices.
         if idx is None:
@@ -345,7 +345,7 @@ class GenericPSO:
             get_key = attrgetter("best_value")
 
             # Extract the best positions and convert
-            # to numpy array, with 'C' order style.
+            # to NumPy array, with 'C' order style.
             all_positions: NDArray = np.array([
                 item.best_position
                 for item in sorted(local_population, key=get_key)
@@ -355,7 +355,7 @@ class GenericPSO:
             get_key = attrgetter("value")
 
             # Extract the positions and convert
-            # to numpy array, with 'C' order style.
+            # to NumPy array, with 'C' order style.
             all_positions: NDArray = np.array([
                 item.position
                 for item in sorted(local_population, key=get_key)
@@ -404,7 +404,7 @@ class GenericPSO:
         """
         Accessor method that returns the lower bound value(s).
 
-        :return: (numpy array).
+        :return: (NumPy array).
         """
         return self._lower_bound
     # _end_def_
@@ -414,7 +414,7 @@ class GenericPSO:
         """
         Accessor method that returns the upper bound value(s).
 
-        :return: (numpy array).
+        :return: (NumPy array).
         """
         return self._upper_bound
     # _end_def_
@@ -424,7 +424,7 @@ class GenericPSO:
         """
         Accessor method that returns the velocity values.
 
-        :return: (numpy array).
+        :return: (NumPy array).
         """
         return self._velocities
     # _end_def_
@@ -759,7 +759,7 @@ class GenericPSO:
                                value is set to be the 'g_best' because it works
                                with all the PSO implementations.
 
-        :return: the local best positions (as numpy array).
+        :return: the local best positions (as NumPy array).
         """
         # Size of the population.
         swarm_size: int = self.swarm.size
