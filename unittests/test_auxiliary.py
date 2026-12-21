@@ -125,6 +125,27 @@ class TestAuxiliary(unittest.TestCase):
         # same number of columns.
         self.assertTrue(x_points.shape[1] == 3)
     # _end_def_
+
+    def test_nb_cdist(self) -> None:
+        """
+        Check the behavior of the nb_cdist function.
+
+        :return: None.
+        """
+        # Generate a random array.
+        xa = np.random.randn(40, 3)
+
+        # Use scipy cdist as reference values.
+        k_ref = cdist(xa, xa, "euclidean")
+
+        # New implementation.
+        k_new = nb_cdist(xa)
+
+        # Get their absolute difference.
+        diff_x = np.sum(np.abs(k_ref - k_new))
+
+        # They should be close enough.
+        self.assertAlmostEqual(diff_x, 0.0, places=8)
 # _end_class_
 
 
