@@ -729,14 +729,23 @@ class GenericPSO:
         # Compute the pairwise distances.
         pairwise_dists: NDArray = nb_cdist(x_pos, scaled=True)
 
-        # Get the indices of the sorted distances.
-        # This way we can have the nearest neighbors first.
-        x_sorted: NDArray = np.argsort(pairwise_dists, axis=1)
+        # Extract variables.
+        n: int = pairwise_dists.shape[0]
+        k: int = num_neighbors
 
-        # Make a view of the entries we are interested in.
-        # NB:  Since the first index 0 refers to the same
-        # particle we skip it and start counting from 1.
-        x_partial: NDArray = x_sorted[:, 1:num_neighbors + 1]
+        # Exclude each particle itself
+        # (even when other particles share its position).
+        np.fill_diagonal(pairwise_dists, np.inf)
+
+        # Select the k nearest indices per row;
+        # (their order here is unspecified).
+        candidates = np.argpartition(pairwise_dists,
+                                     kth=k - 1, axis=1)[:, :k]
+
+        # Order only those 'k' candidates by distance.
+        rows = np.arange(n)[:, None]
+        order = np.argsort(pairwise_dists[rows, candidates], axis=1)
+        neighbors = candidates[rows, order]
 
         # Local copy of fully_informed function.
         _fipso = partial(GenericPSO.fully_informed,
@@ -747,7 +756,7 @@ class GenericPSO:
         # particle  compute it's best neighborhood  position as a
         # weighted average of their best positions, weighted with
         # their linear ranked probabilities.
-        return [_fipso(idx=row) for row in x_partial]
+        return [_fipso(idx=row) for row in neighbors]
     # _end_def_
 
     def get_local_best_positions(self, operating_mode: str = "g_best") -> NDArray:
