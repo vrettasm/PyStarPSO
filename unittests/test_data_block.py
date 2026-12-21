@@ -58,18 +58,18 @@ class TestDataBlock(unittest.TestCase):
 
         # Set the seed.
         blk.set_seed(100)
-        x1 = blk.rng.random()
+        x1 = blk._rng.random()
 
         # Change the seed.
         blk.set_seed(101)
-        x2 = blk.rng.random()
+        x2 = blk._rng.random()
 
         # These numbers should NOT BE equal.
         self.assertNotEqual(x1, x2)
 
         # Change the seed back to 100.
         blk.set_seed(100)
-        x3 = blk.rng.random()
+        x3 = blk._rng.random()
 
         # These numbers should BE equal.
         self.assertEqual(x1, x3)
