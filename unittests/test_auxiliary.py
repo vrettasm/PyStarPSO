@@ -147,6 +147,35 @@ class TestAuxiliary(unittest.TestCase):
 
         # They should be close enough.
         self.assertAlmostEqual(diff_x, 0.0, places=8)
+    # _end_def_
+
+    def test_nb_cdist_normal(self) -> None:
+        """
+        Check the behavior of the nb_cdist(..., scaled=True) function.
+
+        :return: None.
+        """
+        # Generate a random array.
+        xa = np.random.randn(40, 3)
+
+        # Normalize the array BEFORE call cdist.
+        col_max = np.abs(xa).max(axis=0)
+        col_max = np.where(col_max == 0, 1.0, col_max)
+        xa_norm = xa / col_max
+
+        # Use scipy cdist as reference values.
+        k_ref = cdist(xa_norm, xa_norm, "euclidean")
+
+        # New implementation (with scaled=True).
+        k_new = nb_cdist(xa, scaled=True)
+
+        # Get their absolute difference.
+        diff_x = np.sum(np.abs(k_ref - k_new))
+
+        # They should be close enough.
+        self.assertAlmostEqual(diff_x, 0.0, places=8)
+    # _end_def_
+
 # _end_class_
 
 
