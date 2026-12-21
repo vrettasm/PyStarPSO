@@ -1,6 +1,8 @@
 import unittest
 import numpy as np
-from star_pso.utils.auxiliary import (cost_function,
+from scipy.spatial.distance import cdist
+from star_pso.utils.auxiliary import (nb_cdist,
+                                      cost_function,
                                       nb_clip_item, pareto_front,
                                       linear_rank_probabilities)
 
