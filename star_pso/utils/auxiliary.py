@@ -485,7 +485,7 @@ def nb_centroid(x_pos: NDArray) -> NDArray:
     Provides an auxiliary optimized function that calculate
     the centroid (i.e. x_pos.mean(axis=0)) for the input array.
 
-    :param x_pos: (array) A 2D numpy array (n_particles, n_features)
+    :param x_pos: (array) A 2D NumPy array (n_particles, n_features)
                   representing the positions of the swarm.
 
     :return: the mean values.
@@ -509,7 +509,7 @@ def nb_centroid(x_pos: NDArray) -> NDArray:
     return centroid
 # _end_for_
 
-@njit(cache=True)
+@njit(cache=True, fastmath=True, nogil=True)
 def nb_median_euclidean_distance(x_pos: NDArray,
                                  normal: bool = False) -> float:
     """
@@ -519,7 +519,7 @@ def nb_median_euclidean_distance(x_pos: NDArray,
     from all the particles. To get an estimate in [0,1] we can divide
     them with the maximum distance (optional).
 
-    :param x_pos: (array) A 2D numpy array (n_particles, n_features)
+    :param x_pos: (array) A 2D NumPy array (n_particles, n_features)
                   representing the positions of the swarm.
 
     :param normal: (bool) if "True", normalize the distances by their
@@ -536,6 +536,9 @@ def nb_median_euclidean_distance(x_pos: NDArray,
     # Pre-allocate distances array.
     x_dist: NDArray = np.empty(n_rows, dtype=float)
 
+    # Auxiliary variable.
+    d_max: float = 0.0
+
     # Calculate Euclidean distances in a single loop.
     for i in range(n_rows):
         # Reset to zero for each row.
@@ -546,20 +549,27 @@ def nb_median_euclidean_distance(x_pos: NDArray,
             sq_sum += diff * diff
         # _end_for_
 
-        x_dist[i] = np.sqrt(sq_sum)
+        # Local temporary value.
+        tmp_d = np.sqrt(sq_sum)
+
+        # Store it to x_dist.
+        x_dist[i] = tmp_d
+
+        # Update d_max.
+        if tmp_d > d_max:
+            d_max = tmp_d
     # _end_for_
 
-    # Handle normalization and max distance.
-    if normal:
-        # Find the max value.
-        d_max = x_dist.max()
+    # Compute the median value.
+    x_dist_median: float = float(np.median(x_dist))
 
-        if d_max > 0.0:
-            x_dist /= d_max
-    # _end_if_
+    # Handle normalization.
+    if normal and d_max > 0.0:
+        # Normalize x_dist.
+        return x_dist_median / d_max
 
     # Return median value.
-    return float(np.median(x_dist))
+    return x_dist_median
 # _end_def_
 
 @njit(cache=True)
@@ -572,7 +582,7 @@ def nb_median_taxicab_distance(x_pos: NDArray,
     from all the particles. To get an estimate in [0,1] we can divide
     them with the maximum distance (optional).
 
-    :param x_pos: (array) A 2D numpy array (n_particles, n_features)
+    :param x_pos: (array) A 2D NumPy array (n_particles, n_features)
                   representing the positions of the swarm.
 
     :param normal: (bool) if "True", normalize the distances by their
@@ -589,6 +599,9 @@ def nb_median_taxicab_distance(x_pos: NDArray,
     # Pre-allocate distances array.
     x_dist: NDArray = np.empty(n_rows, dtype=float)
 
+    # Auxiliary variable.
+    d_max: float = 0.0
+
     # Calculate Taxicab distances:
     # L1 norm: sum(|pi - qi|)
     for i in range(n_rows):
@@ -598,20 +611,24 @@ def nb_median_taxicab_distance(x_pos: NDArray,
             abs_sum += abs(x_pos[i, j] - x_centroid[j])
         # _end_for_
 
+        # Local assignment.
         x_dist[i] = abs_sum
+
+        # Keep track of max distance.
+        if abs_sum > d_max:
+            d_max = abs_sum
     # _end_for_
 
-    # Handle normalization and max distance.
-    if normal:
-        # Find the max value.
-        d_max = x_dist.max()
+    # Compute the median value.
+    x_dist_median: float = float(np.median(x_dist))
 
-        if d_max > 0.0:
-            x_dist /= d_max
-    # _end_if_
+    # Handle normalization.
+    if normal and d_max > 0.0:
+        # Normalize x_dist.
+        return x_dist_median / d_max
 
-    # Return the median value.
-    return float(np.median(x_dist))
+    # Return median value.
+    return x_dist_median
 # _end_def_
 
 @njit(cache=True)
@@ -621,7 +638,7 @@ def nb_median_kl_divergence(x_pos: NDArray,
     Calculate the 'median KL divergence' value of the input array.
     It is assumed that each row is a distribution (i.e. sum to 1).
 
-    :param x_pos: (array) A 2D numpy array (n_particles, n_features)
+    :param x_pos: (array) A 2D NumPy array (n_particles, n_features)
                   representing the positions of the swarm.
 
     :param normal: If enabled the KL values will be normalized using
@@ -639,23 +656,55 @@ def nb_median_kl_divergence(x_pos: NDArray,
     if abs(total_sum) <= 1.0E-12:
         return 0.0
 
-    # In-place normalization using multiplication.
-    x_centroid *= (1.0 / total_sum)
+    # Compute the inverse of the total sum.
+    inv_sum: float = 1.0 / total_sum
 
-    # Compute the distances from the centroid.
-    kl_dist = kl_divergence_array(x_pos, x_centroid)
+    # Get the shape of input array.
+    n_rows, n_cols = x_pos.shape
+
+    # Normalize the centroid (in-place).
+    for j in range(n_cols):
+        x_centroid[j] *= inv_sum
+
+    # Directly compute KL against 1D x_centroid.
+    kl_dist: NDArray = np.empty(n_rows, dtype=float)
+
+    # Max value of KL.
+    kl_max: float = 0.0
+
+    for i in range(n_rows):
+        # Reset row sum to zero.
+        row_sum = 0.0
+
+        for j in range(n_cols):
+            pi = x_pos[i, j]
+            if pi > 0.0:
+                qi = x_centroid[j]
+                if qi <= 0.0:
+                    row_sum = np.nan
+                    break
+                row_sum += pi * np.log(pi / qi)
+        # _end_for_
+
+        # Assign the KL value.
+        kl_dist[i] = row_sum
+
+        # Check for max.
+        if row_sum > kl_max:
+            kl_max = row_sum
+    # _end_for_
+
+    # Compute the median value.
+    kl_dist_median: float = float(np.median(kl_dist))
 
     # Check for normalization.
-    if normal:
-        # Find the maximum KL.
-        kl_max = kl_dist.max()
-
-        if kl_max > 0.0:
-            kl_dist /= kl_max
+    if normal and kl_max > 0.0:
+        # Return the normalized kl_dist.
+        return kl_dist_median / kl_max
     # _end_if_
 
     # Return the median value.
-    return float(np.median(kl_dist))
+    return kl_dist_median
 # _end_def_
 
 @njit(cache=True)
@@ -710,14 +759,14 @@ Create a dictionary with block types as keys and their
 corresponding spread estimation methods as values.
 """
 
-@njit(cache=True)
+@njit(cache=True, fastmath=True, nogil=True)
 def nb_cdist(x_pos: NDArray, scaled: bool = False) -> NDArray:
     """
     This is equivalent to the scipy.spatial.distance.cdist method
     with Euclidean distance metric. It is a tailored version for
     the purposes of the multimodal operation mode.
 
-    :param x_pos: a numpy array of positions. The dimensions of the
+    :param x_pos: a NumPy array of positions. The dimensions of the
                   input array should [n_rows, n_cols], where n_rows
                   is the number of particles and n_cols are the number
                   of positions.
@@ -726,7 +775,7 @@ def nb_cdist(x_pos: NDArray, scaled: bool = False) -> NDArray:
                    scaled, using the MaxAbsScaler, before computing
                    the distances.
 
-    :return: a square [n_rows, n_rows] numpy array of distances.
+    :return: a square [n_rows, n_rows] NumPy array of distances.
     """
     # Get the number of rows/cols.
     n_rows, n_cols = x_pos.shape
@@ -749,13 +798,25 @@ def nb_cdist(x_pos: NDArray, scaled: bool = False) -> NDArray:
     # Create a square matrix with zeros.
     dist_x: NDArray = np.zeros((n_rows, n_rows), dtype=np.float64)
 
-    # Iterate through all vectors.
-    for i in range(n_rows):
-        # Compute the Euclidean norm of the 'i-th' element with the rest of them.
-        dist_x[i, i + 1:] = np.sqrt(np.sum((data[i] - data[i + 1:, :]) ** 2, axis=1))
+    # Zero-allocation triple loop.
+    for i in range(n_rows - 1):
 
-        # Since the array is symmetric store the result in the 'i-th' column too.
-        dist_x[:, i] = dist_x[i, :]
+        for k in range(i + 1, n_rows):
+            # Reset the square sum to zero.
+            sq_sum = 0.0
+
+            for j in range(n_cols):
+                diff = data[i, j] - data[k, j]
+                sq_sum += diff * diff
+
+            # Compute the square root.
+            d_k = np.sqrt(sq_sum)
+
+            # Since the array is symmetric store
+            # the result in the 'i-th' column too.
+            dist_x[i, k] = d_k
+            dist_x[k, i] = d_k
+    # _end_for_
 
     return dist_x
 # _end_def_
@@ -774,7 +835,7 @@ def fast_sum(x: NDArray) -> float:
     return np.sum(x)
 # _end_def_
 
-@njit(cache=True, nogil=True)
+@njit(cache=True, fastmath=True, nogil=True)
 def _reflect_columns(x: NDArray, lo: NDArray, hi: NDArray) -> None:
     """
     Fast (numba optimized) function that reflect the values
@@ -788,27 +849,26 @@ def _reflect_columns(x: NDArray, lo: NDArray, hi: NDArray) -> None:
     # Get the dimensions of 'x'.
     n_rows, n_cols = x.shape
 
-    # Row-loop.
-    for i in range(n_rows):
-        # Column-loop.
-        for j in range(n_cols):
-            # Compute the range.
-            width = hi[j] - lo[j]
+    # Outer loop over columns hoists width and
+    # period calculations out of the row loop.
+    for j in range(n_cols):
+        lo_j = lo[j]
+        width = hi[j] - lo_j
 
-            # If both 'lo' and 'hi'
-            # are equal, set it to 'lo'.
-            if width == 0:
-                x[i, j] = lo[j]
-                continue
+        if width == 0.0:
+            for i in range(n_rows):
+                x[i, j] = lo_j
+            continue
 
-            # Compute the bouncing period.
-            period = 2 * width
-            r = (x[i, j] - lo[j]) % period
+        # Compute the bouncing period.
+        period = 2 * width
 
+        for i in range(n_rows):
+            r = (x[i, j] - lo_j) % period
             if r <= width:
-                x[i, j] = lo[j] + r
+                x[i, j] = lo_j + r
             else:
-                x[i, j] = lo[j] + period - r
+                x[i, j] = lo_j + period - r
     # _end_for_
 # _end_def_
 
